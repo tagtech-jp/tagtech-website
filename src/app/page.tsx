@@ -92,14 +92,14 @@ export default function Home() {
             配信者の判断を AI で支える
           </h1>
           <p className="text-subheading leading-subheading tracking-subheading text-ash mb-8">
-            TagTech は、配信中のコメント対応、リスナー管理、イベント分析、配信後の動画展開をまとめて支援するプロダクトを開発しています。
+            <span className="keep">TagTech は、</span><span className="keep">配信中のコメント対応、</span><span className="keep">リスナー管理、</span><span className="keep">イベント分析、</span><span className="keep">配信後の動画展開を</span><span className="keep">まとめて支援する</span><span className="keep">プロダクトを</span><span className="keep">開発しています。</span>
           </p>
-          <Link
-            href="/tagdeck"
+          <a
+            href="https://tagdeck.jp/"
             className={`${body} inline-block rounded-full bg-snow px-6 py-3 font-medium text-void hover:opacity-90 transition-opacity`}
           >
             TagDeck の詳細を見る →
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -120,7 +120,10 @@ export default function Home() {
 
       {/* Targets */}
       <section className="max-w-[var(--page-max-width)] mx-auto px-4 py-24">
-        <h2 className={h2}>対象ユーザー</h2>
+        <h2 className={`${h2} mb-4`}>対象ユーザー</h2>
+        <p className={`${body} text-ash text-center mb-10`}>
+          <span className="keep">全プラン、</span><span className="keep">オープンベータ・</span><span className="keep">無料公開中</span>
+        </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {targets.map(({ label, sub, planName, color }) => {
             const plan = PLANS.find((p) => p.name === planName)!
@@ -128,7 +131,7 @@ export default function Home() {
               <div key={label} className={`${card} ${color}`}>
                 <p className={`${body} font-semibold text-snow mb-1`}>{label}</p>
                 <p className={`${body} text-ash mb-3`}>{sub}</p>
-                <p className="text-caption leading-caption tracking-caption font-semibold text-snow">{plan.name} — {plan.price}</p>
+                <p className="text-caption leading-caption tracking-caption font-semibold text-snow">{plan.name}</p>
               </div>
             )
           })}
@@ -150,14 +153,13 @@ export default function Home() {
                 <span className="text-subheading leading-subheading tracking-subheading font-semibold text-snow">TagDeck</span>
                 <span className={`${chip} text-snow bg-electric-iris/20`}>オープンベータ</span>
               </div>
-              <p className={`${body} font-medium text-snow mb-2`}>配信者向け AI 収益管理ダッシュボード</p>
+              <p className={`${body} font-medium text-snow mb-2`}>ふわっちイベント作戦盤</p>
               <p className={`${body} text-ash mb-4`}>
-                配信中の AI 接客・リアルタイム収益管理・イベント勝率シミュレーターを一画面に集約。
-                配信者が数字を見ながら戦略的に配信できる。
+                <span className="keep">イベントで</span><span className="keep">「あと何pt・</span><span className="keep">どのペースか」が</span><span className="keep">一目で分かる。</span><span className="keep">目標ポイント・順位・</span><span className="keep">残り時間から、</span><span className="keep">いま取るべき</span><span className="keep">配信判断を</span><span className="keep">その場で</span><span className="keep">確認できる。</span>
               </p>
-              <Link href="/tagdeck" className={link}>
-                詳細を見る →
-              </Link>
+              <a href="https://tagdeck.jp/" className={link}>
+                TagDeckを開く →
+              </a>
             </div>
 
             <div className={card}>
@@ -175,6 +177,24 @@ export default function Home() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* AI配信者プロジェクト */}
+      <section className="max-w-[var(--page-max-width)] mx-auto px-4 py-24" aria-labelledby="yui-h">
+        <h2 id="yui-h" className={h2}>
+          <span className="keep">AI配信者プロジェクト</span><span className="keep">「星宮ゆい」</span>
+        </h2>
+        <div className={`${card} text-center`}>
+          <p className={`${body} text-ash mb-4`}>
+            <span className="keep">銀髪ツインテールの</span><span className="keep">AIキャラクターが、</span><span className="keep">関西弁で</span><span className="keep">コメント雑談をする</span><span className="keep">配信プロジェクト。</span><span className="keep">推しスイーツ1位は</span><span className="keep">モンブラン🌰</span><span className="keep">近日デビュー。</span>
+          </p>
+          <p className={`${body} text-ash mb-6`}>
+            <span className="keep">コメントへの</span><span className="keep">即時反応と</span><span className="keep">リアルライブ感を、</span><span className="keep">TagTechの</span><span className="keep">AIサポート技術で</span><span className="keep">支えています。</span>
+          </p>
+          <a href="https://yui.tagtech.jp/" className={link}>
+            星宮ゆいのページを見る →
+          </a>
         </div>
       </section>
     </main>
