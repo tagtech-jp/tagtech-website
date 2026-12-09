@@ -108,4 +108,20 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  /* 日本語の折り返し: 単語の途中で切らず、文節の切れ目で折る */
+  line-break: strict;
+  word-break: normal;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* 文節単位で割らないためのユーティリティ */
+.keep {
+  white-space: nowrap;
 }
