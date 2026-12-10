@@ -585,8 +585,11 @@ export default function Home() {
                 <span className="keep">ふわっちを主活動とする11名のメンバーが、</span>
                 <span className="keep">Kickを盛り上げるために集まった集団で、</span>
                 <span className="keep">活動内容・メンバー・ルールを掲載しています。</span>
-                <span className="keep">各メンバーのライブステータスは1分ごとに自動更新され、</span>
-                <span className="keep">今誰が配信中か一目で分かります。</span>
+                <span className="keep">各メンバーの</span>
+                <span className="keep">ライブステータスは</span>
+                <span className="keep">1分ごとに自動更新され、</span>
+                <span className="keep">今誰が配信中か</span>
+                <span className="keep">一目で分かります。</span>
               </p>
               <a href="https://urakick.vercel.app/" className={link}>
                 裏キック団 公式サイトを開く →
