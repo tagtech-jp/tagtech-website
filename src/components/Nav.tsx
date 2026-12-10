@@ -7,6 +7,7 @@ import { useState } from 'react'
 const links = [
   { href: '/', label: 'ホーム' },
   { href: '/tagdeck', label: 'TagDeck' },
+  { href: 'https://oborozuki.jp/', label: '朧月' },
   { href: '/business', label: '事業構造' },
   { href: '/org', label: '組織体制' },
   { href: '/about', label: 'About' },
@@ -21,7 +22,7 @@ export default function Nav() {
     <header className="border-b border-slate-edge bg-void">
       <nav className="max-w-[var(--page-max-width)] mx-auto px-4 h-14 flex items-center justify-between">
         <Link href="/" className="font-semibold text-subheading leading-subheading tracking-subheading text-snow">
-          TagTech
+          tagtech
         </Link>
 
         {/* Desktop */}

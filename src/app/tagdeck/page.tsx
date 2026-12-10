@@ -1,158 +1,188 @@
 import type { Metadata } from 'next'
-import { PLANS } from '@/lib/plans'
-import { PricingCard } from '@/components/PricingCard'
+import Link from 'next/link'
+import { Reveal } from '@/components/motion'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/tagdeck/' },
-  title: 'TagDeck',
-  description: '配信者向けセカンドスクリーン型 AI SaaS — リアルタイム CRM・イベント勝率シミュレーター・AI 接客カンペ',
+  title: 'TagDeck — ふわっちイベント作戦盤',
+  description:
+    'TagDeckは、ふわっちのイベントで「あと何pt・どのペースか」が一目で分かる作戦盤。ペース分析・ボーダーライン予測・リスナー貢献・時間帯最適化・ライバル分析・what-if・離脱シグナルまで。オープンベータ無料公開中、30秒デモあり。',
+  openGraph: {
+    title: 'TagDeck — ふわっちイベント作戦盤',
+    description:
+      'ふわっちのイベントで「あと何pt・どのペースか」が一目で分かる作戦盤。オープンベータ無料公開中。',
+    url: 'https://tagtech.jp/tagdeck/',
+  },
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'TagDeck',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: 'https://tagdeck.jp',
+  description:
+    'ふわっちイベント作戦盤。目標ポイント・順位・残り時間から「あと何pt・どのペースか」を示し、ペース分析・ボーダーライン予測・リスナー貢献・時間帯最適化・ライバル分析・what-if・離脱シグナルで配信判断を支援します。',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
+  publisher: { '@id': 'https://tagtech.jp/#org' },
 }
 
 const features = [
   {
-    title: 'リアルタイム CRM',
-    desc: '複数プラットフォームのリスナーを一元管理。過去のコメント・ポイント・参加履歴を瞬時に参照。',
+    title: '作戦盤',
+    desc: '目標ポイント・現在順位・残り時間から「あと何pt・どのペースか」をその場で表示。イベント中の判断を数字で支えます。',
   },
   {
-    title: 'イベント勝率シミュレーター',
-    desc: 'ふわっち・ニコ生のイベント目標達成確率をリアルタイムで計算。戦略的な配信判断を支援。',
+    title: 'ペース分析',
+    desc: '時間別のペース推移、ピーク、勢いと、着地シナリオを可視化。今のペースで届くかどうかが分かります。',
   },
   {
-    title: 'AI 接客カンペ',
-    desc: 'Gemini 連携でリスナー個別の対応を提案。「このリスナーには何を話せばいいか」を AI が答える。',
+    title: 'ボーダーライン追跡',
+    desc: '入賞ラインの推移と、終了時点の予測を表示。追うべき差が一目で分かります。',
   },
   {
-    title: '自動切り抜き & SNS 投稿',
-    desc: '配信中の盛り上がりを自動検知 → AI 編集 → TikTok / YouTube Shorts に自動投稿。',
+    title: 'リスナー貢献',
+    desc: '応援してくれたリスナーの貢献度、新規と常連の内訳、集中度、ギフト階層の分布を集計します。',
   },
   {
-    title: '横断ポイントシステム',
-    desc: 'ふわっち・ニコ生・Kick をまたいだリスナーロイヤリティを一元管理。プラットフォーム超えの定着を実現。',
+    title: '時間帯最適化',
+    desc: 'JSTの時間帯ごとに配信効率を集計し、伸びやすい時間帯を見つけます。データが少ない場合はその旨を表示します。',
+  },
+  {
+    title: 'ライバル分析',
+    desc: '前後5順位のライバルとの差の推移と、逆転の見通しを追えます。',
+  },
+  {
+    title: 'what-ifシミュレーション',
+    desc: 'ペースと応援者をスライダーで動かして、着地を試算。実際の転換率もあわせて表示します。',
+  },
+  {
+    title: '離脱シグナル',
+    desc: '最近応援のない常連を、7日・14日・30日の区分で事実ベースに一覧表示。声かけのきっかけに。',
+  },
+  {
+    title: 'SE自動割り当て連携',
+    desc: 'イベントの節目に合わせたSE・演出の割り当てを支援し、配信の盛り上がりづくりを助けます。',
   },
 ]
 
-const platforms = [
-  { name: 'ふわっち', method: '公開 API 5 秒ポーリング', phase: 'フェーズ 4a（2026-05）' },
-  { name: 'Kick', method: '公式 Pusher WebSocket', phase: 'フェーズ 4b' },
-  { name: 'ニコ生', method: '公式 NDGR ストリーミング', phase: 'フェーズ 4c' },
-  { name: 'YouTube Live', method: '公式 API', phase: 'フェーズ 5 以降' },
-  { name: 'Twitch', method: '公式 EventSub', phase: 'フェーズ 5 以降' },
-]
-
-const rivals = [
-  {
-    name: 'ソフト A',
-    area: 'コメントビューア＋簡易リスナー記憶',
-    diff: 'AI 戦術ツール・ふわっち特化イベント勝率シミュレーター・横断ポイント',
-  },
-  {
-    name: 'ソフト B',
-    area: '配信演出・寄付管理',
-    diff: '日本ローカル PF 完全対応（ふわっち・Kick・ニコ生）',
-  },
-  {
-    name: 'ソフト C',
-    area: '配信演出・チャットボット',
-    diff: 'CRM ＋ AI カンペ ＋ 自動切り抜きの統合',
-  },
-]
-
-const IRIS_20 = 'bg-[linear-gradient(rgba(86,131,218,0.2),rgba(86,131,218,0.2))]'
 const body = 'text-body leading-body tracking-body'
+const bodyLg = 'text-body-lg leading-body-lg tracking-body-lg'
 const h2 = 'text-heading-sm leading-heading-sm font-semibold text-snow mb-6'
-const card = 'bg-charcoal-card border border-slate-edge rounded-xl p-6'
-const th = 'text-left py-3 font-medium text-ash'
-const rowBorder = 'border-b border-slate-edge'
+const card = 'lift bg-charcoal-card border border-slate-edge rounded-xl p-6'
+const btnPrimary =
+  'inline-block rounded-full bg-snow px-6 py-3 font-medium text-void transition hover:opacity-90 hover:-translate-y-0.5'
 
 export default function TagDeckPage() {
   return (
     <main className="max-w-[var(--page-max-width)] mx-auto px-4 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* Hero */}
-      <div className="mb-24 text-center">
-        <p className={`${body} font-medium text-electric-iris mb-3`}>
-          配信者向けセカンドスクリーン型 AI SaaS
-        </p>
-        <h1 className="text-display-sm leading-display-sm tracking-display-sm font-semibold text-snow mb-4">TagDeck</h1>
-        <p className="text-body-lg leading-body-lg tracking-body-lg text-ash max-w-lg mx-auto">
-          複数プラットフォームのリスナー情報を一元管理し、AI が配信中の判断を全てサポート。
-        </p>
-      </div>
+      <Reveal>
+        <div className="mb-20 text-center">
+          <p className={`${body} font-medium text-electric-iris mb-3`}>ふわっちイベント作戦盤</p>
+          <h1 className="text-display-sm leading-display-sm tracking-display-sm font-semibold text-snow mb-4">
+            TagDeck
+          </h1>
+          <p className={`${bodyLg} text-ash max-w-2xl mx-auto mb-8`}>
+            <span className="keep">イベントで「あと何pt・どのペースか」が一目で分かる。</span>
+            <span className="keep">目標ポイント・順位・残り時間から、</span>
+            <span className="keep">いま取るべき配信判断をその場で確認できます。</span>
+          </p>
+          <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary}`}>
+            30秒デモを開く →
+          </a>
+          <p className="text-caption leading-caption tracking-caption text-smoke mt-4">
+            ログイン不要・オープンベータ無料公開中
+          </p>
+        </div>
+      </Reveal>
 
       {/* Features */}
-      <section className="mb-24">
-        <h2 className={h2}>コア機能</h2>
+      <section className="mb-20" aria-labelledby="features-h">
+        <Reveal>
+          <h2 id="features-h" className={h2}>できること</h2>
+        </Reveal>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {features.map(({ title, desc }) => (
-            <div key={title} className={card}>
-              <h3 className="text-body-lg leading-body-lg tracking-body-lg font-semibold text-snow mb-2">{title}</h3>
-              <p className={`${body} text-ash`}>{desc}</p>
-            </div>
+          {features.map(({ title, desc }, i) => (
+            <Reveal key={title} delay={(i % 3) * 80}>
+              <div className={`${card} h-full`}>
+                <h3 className={`${bodyLg} font-semibold text-snow mb-2`}>{title}</h3>
+                <p className={`${body} text-ash`}>{desc}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      {/* Platforms */}
-      <section className="mb-24">
-        <h2 className={h2}>対応プラットフォーム</h2>
-        <div className="overflow-x-auto">
-          <table className={`w-full ${body} border-collapse`}>
-            <thead>
-              <tr className={rowBorder}>
-                <th className={`${th} pr-6`}>プラットフォーム</th>
-                <th className={`${th} pr-6`}>取得方式</th>
-                <th className={th}>実装フェーズ</th>
-              </tr>
-            </thead>
-            <tbody>
-              {platforms.map(({ name, method, phase }) => (
-                <tr key={name} className={rowBorder}>
-                  <td className="py-3 pr-6 font-medium text-snow">{name}</td>
-                  <td className="py-3 pr-6 text-ash">{method}</td>
-                  <td className="py-3 text-ash">{phase}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {/* For listeners */}
+      <section className="mb-20" aria-labelledby="listeners-h">
+        <Reveal>
+          <h2 id="listeners-h" className={h2}>応援するリスナーの使い方</h2>
+          <div className={`${card}`}>
+            <p className={`${body} text-ash mb-3`}>
+              <span className="keep">TagDeckは配信者向けの作戦盤ですが、</span>
+              <span className="keep">推し活をするリスナーにも使えます。</span>
+              <span className="keep">推し配信者のイベント順位・ボーダーライン・残り時間を一緒に追えるので、</span>
+              <span className="keep">「あと少しで届く」タイミングに応援を届けられます。</span>
+            </p>
+            <p className={`${body} text-ash`}>
+              <span className="keep">複数プラットフォームを横断するフォローや配信通知は、</span>
+              <span className="keep">今後の拡張として検討中です。</span>
+              <span className="keep">まずは作戦盤で、</span>
+              <span className="keep">推しのイベントを数字で一緒に追ってみてください。</span>
+            </p>
+          </div>
+        </Reveal>
       </section>
 
-      {/* Plans */}
-      <section className="mb-24">
-        <h2 className={h2}>プラン</h2>
-        <div className={`mb-6 rounded-xl border border-slate-edge bg-charcoal-card ${IRIS_20} px-4 py-3 text-center`}>
-          <p className={`${body} font-medium text-snow`}>オープンベータ・無料公開中</p>
-          <p className={`${body} text-ash mt-1`}>オープンベータ期間中、すべての機能を無料でご利用いただけます</p>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {PLANS.map((plan) => (
-            <PricingCard key={plan.name} plan={plan} />
-          ))}
-        </div>
+      {/* Platform */}
+      <section className="mb-20" aria-labelledby="platform-h">
+        <Reveal>
+          <h2 id="platform-h" className={h2}>対応プラットフォーム</h2>
+          <div className={`${card}`}>
+            <p className={`${body} text-ash`}>
+              <span className="keep">現在はふわっちに特化しています。</span>
+              <span className="keep">ふわっちのイベント仕様に合わせて、</span>
+              <span className="keep">順位・ポイント・残り時間を扱います。</span>
+              <span className="keep">他プラットフォームへの対応は、</span>
+              <span className="keep">需要を見ながら検討します。</span>
+            </p>
+          </div>
+        </Reveal>
       </section>
 
-      {/* Rivals */}
-      <section>
-        <h2 className={h2}>競合との差別化</h2>
-        <div className="overflow-x-auto">
-          <table className={`w-full ${body} border-collapse`}>
-            <thead>
-              <tr className={rowBorder}>
-                <th className={`${th} pr-6`}>競合</th>
-                <th className={`${th} pr-6`}>領域</th>
-                <th className={th}>TagDeck の差別化</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rivals.map(({ name, area, diff }) => (
-                <tr key={name} className={rowBorder}>
-                  <td className="py-3 pr-6 font-medium text-snow">{name}</td>
-                  <td className="py-3 pr-6 text-ash">{area}</td>
-                  <td className="py-3 text-ash">{diff}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {/* Pricing */}
+      <section aria-labelledby="pricing-h">
+        <Reveal>
+          <h2 id="pricing-h" className={h2}>料金</h2>
+          <div className={`${card} text-center`}>
+            <p className="text-heading leading-heading font-semibold text-snow mb-2">
+              <span className="keep">オープンベータ期間中は</span>
+              <span className="keep grad-text">全機能無料</span>
+            </p>
+            <p className={`${body} text-ash mb-6`}>
+              <span className="keep">有料プランは内容が固まり次第、</span>
+              <span className="keep">このページで案内します。</span>
+              <span className="keep">ベータ期間中の利用に料金はかかりません。</span>
+            </p>
+            <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary}`}>
+              TagDeckを開く →
+            </a>
+            <p className={`${body} text-ash mt-6`}>
+              ご質問は{' '}
+              <Link href="/contact" className="text-electric-iris underline-offset-4 hover:underline">
+                お問い合わせ
+              </Link>{' '}
+              からどうぞ。
+            </p>
+          </div>
+        </Reveal>
       </section>
     </main>
   )

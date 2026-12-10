@@ -11,14 +11,13 @@ const routes = [
   { path: '/org', priority: 0.7 },
   { path: '/about', priority: 0.6 },
   { path: '/contact', priority: 0.6 },
-  { path: '/tagoshi', priority: 0.4 },
   { path: '/privacy', priority: 0.3 },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map(({ path, priority }) => ({
     url: `${baseUrl}${path}`,
-    lastModified: new Date('2026-10-08'),
+    lastModified: new Date('2026-12-10'),
     changeFrequency: 'weekly',
     priority,
   }))

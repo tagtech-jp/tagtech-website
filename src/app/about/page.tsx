@@ -3,12 +3,17 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   alternates: { canonical: '/about/' },
   title: 'About',
-  description: 'TagTech について — ミッション・ビジョン・事業概要',
+  description: 'tagtechについて — ミッション・ビジョン・事業概要。配信者・個人事業主のためのAI事業です。',
+  openGraph: {
+    title: 'About | tagtech',
+    description: 'tagtechについて — ミッション・ビジョン・事業概要。',
+    url: 'https://tagtech.jp/about/',
+  },
 }
 
 const body = 'text-body leading-body tracking-body'
 const h2 = 'text-heading-sm leading-heading-sm font-semibold text-snow'
-const link = `text-electric-iris underline-offset-4 hover:underline`
+const link = 'text-electric-iris underline-offset-4 hover:underline'
 
 export default function AboutPage() {
   return (
@@ -18,14 +23,14 @@ export default function AboutPage() {
       <section className="mb-10">
         <h2 className={`${h2} mb-3`}>ミッション</h2>
         <p className="text-body-lg leading-body-lg tracking-body-lg text-ash border-l-4 border-electric-iris pl-4">
-          AI で配信エコシステム全体を最適化し、配信者が孤独な戦いをしない世界を作る。
+          AIで配信エコシステム全体を最適化し、配信者が孤独な戦いをしない世界を作る。
         </p>
       </section>
 
       <section className="mb-10">
         <h2 className={`${h2} mb-3`}>ビジョン</h2>
         <p className="text-body-lg leading-body-lg tracking-body-lg text-ash border-l-4 border-slate-edge pl-4">
-          「配信を始めたら、まず TagDeck」が当たり前になる状態を 3 年以内に実現する。
+          「配信を始めたら、まずTagDeck」が当たり前になる状態を3年以内に実現する。
         </p>
       </section>
 
@@ -34,7 +39,7 @@ export default function AboutPage() {
         <dl className={`space-y-3 ${body}`}>
           <div className="flex gap-6">
             <dt className="w-28 shrink-0 text-smoke">屋号</dt>
-            <dd className="text-snow font-medium">TagTech</dd>
+            <dd className="text-snow font-medium">tagtech</dd>
           </div>
           <div className="flex gap-6">
             <dt className="w-28 shrink-0 text-smoke">事業形態</dt>
@@ -42,15 +47,13 @@ export default function AboutPage() {
           </div>
           <div className="flex gap-6">
             <dt className="w-28 shrink-0 text-smoke">開業</dt>
-            <dd className="text-snow">2026 年 4 月</dd>
-          </div>
-          <div className="flex gap-6">
-            <dt className="w-28 shrink-0 text-smoke">法人化予定</dt>
-            <dd className="text-snow">2026 年 11 月〜2027 年 1 月（予定）</dd>
+            <dd className="text-snow">2026年4月</dd>
           </div>
           <div className="flex gap-6">
             <dt className="w-28 shrink-0 text-smoke">事業内容</dt>
-            <dd className="text-snow">配信者向け AI SaaS「TagDeck」の開発・運営</dd>
+            <dd className="text-snow">
+              配信者向けAIツール「TagDeck」の開発・運営、占いサイト「朧月」の運営、AI配信者「星宮ゆい」とYouTube動画制作、個人事業主向けAI相談
+            </dd>
           </div>
         </dl>
       </section>

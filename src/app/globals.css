@@ -108,6 +108,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  overflow-x: clip;
   /* 日本語の折り返し: 単語の途中で切らず、文節の切れ目で折る */
   line-break: strict;
   word-break: normal;
@@ -124,4 +125,90 @@ p {
 /* 文節単位で割らないためのユーティリティ */
 .keep {
   white-space: nowrap;
+}
+
+/* --- Motion (2026-12-10 LP rebuild) --- */
+
+/* ヒーローのオーロラ: ゆっくり漂う光 */
+@keyframes aurora-drift {
+  0% { transform: translateX(-58%) rotate(-4deg); opacity: 0.55; }
+  50% { transform: translateX(-42%) rotate(3deg); opacity: 0.8; }
+  100% { transform: translateX(-58%) rotate(-4deg); opacity: 0.55; }
+}
+.aurora {
+  animation: aurora-drift 14s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.5; }
+}
+.glow-pulse {
+  animation: glow-pulse 7s ease-in-out infinite;
+}
+
+/* キーワードの横流れティッカー */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* スクロール誘導の矢印 */
+@keyframes cue-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(6px); opacity: 0.5; }
+}
+.cue-bounce {
+  animation: cue-bounce 1.8s ease-in-out infinite;
+}
+
+/* カードのホバー浮上 */
+.lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(86, 131, 218, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(86, 131, 218, 0.15);
+}
+
+/* グラデーション文字 */
+.grad-text {
+  background: linear-gradient(92deg, #8fb0ec 0%, #5683da 45%, #ff8964 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* パイプラインの流れ矢印 */
+@keyframes flow-dash {
+  to { stroke-dashoffset: -16; }
+}
+.flow-line {
+  stroke-dasharray: 4 4;
+  animation: flow-dash 1.2s linear infinite;
+}
+
+::selection {
+  background: rgba(86, 131, 218, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .glow-pulse, .marquee-track, .cue-bounce, .flow-line {
+    animation: none;
+  }
+  .lift {
+    transition: none;
+  }
+  .lift:hover {
+    transform: none;
+  }
 }
