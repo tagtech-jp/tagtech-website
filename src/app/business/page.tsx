@@ -6,10 +6,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/business/' },
   title: '事業構造',
   description:
-    'tagtechの事業構造 — 柱1「配信＋YouTube」、柱2「個人事業主向けAIサービス」、柱3「TagDeck」の3本柱と、占いサイト「朧月」。',
+    'tagtechの事業構造 — 柱1「配信と現場検証」、柱2「TagDeck」、柱3「朧月」の3本柱。',
   openGraph: {
     title: '事業構造 | tagtech',
-    description: 'tagtechの3本柱: 配信＋YouTube、個人事業主向けAIサービス、TagDeck。',
+    description: 'tagtechの3本柱: 配信と現場検証、TagDeck、朧月。',
     url: 'https://tagtech.jp/business/',
   },
 }
@@ -17,21 +17,21 @@ export const metadata: Metadata = {
 const pillars = [
   {
     no: '柱1',
-    name: '配信＋YouTube',
-    desc: 'ふわっち配信と、YouTube 3チャンネル（AI試食会・AI副業ラボ・星宮ゆい）の動画制作。現場の課題を拾い、プロダクトへ還元します。',
-    link: { href: 'https://www.youtube.com/@aishishokukai', label: 'AI試食会を見る →' },
+    name: '配信と現場検証',
+    desc: 'ふわっち配信とAI配信者「星宮ゆい」の運用。現場の課題を拾い、プロダクトへ還元します。動画制作パイプラインと分析基盤が、その検証を毎日回します。',
+    link: { href: 'https://yui.tagtech.jp/', label: '星宮ゆいのページ →' },
   },
   {
     no: '柱2',
-    name: '個人事業主向けAIサービス',
-    desc: 'AI活用の相談セッションから、エージェント構築の支援まで。配信と動画制作で実証したやり方を、個人事業主の業務に合わせて提供します。',
-    link: { href: 'https://note.com/erupi1022/n/n0aaf590f2d2d', label: '募集ページを見る →' },
-  },
-  {
-    no: '柱3',
     name: 'TagDeck',
     desc: 'ふわっちイベント作戦盤。配信者の判断を数字で支えるプロダクトで、オープンベータ無料公開中。次にふわっち会計ツールを開発予定です。',
     link: { href: '/tagdeck', label: 'TagDeckの詳細 →' },
+  },
+  {
+    no: '柱3',
+    name: '朧月',
+    desc: '12星座×毎日の運勢とタロット占いのサイト。無料の星座運勢とタロットで集客し、有料鑑定（¥2,980）を販売中です。',
+    link: { href: 'https://oborozuki.jp/', label: '朧月を開く →' },
   },
 ]
 
@@ -50,10 +50,10 @@ export default function BusinessPage() {
             事業構造
           </h1>
           <p className={`${bodyLg} text-ash`}>
-            <span className="keep">tagtechは3本柱で回っています。</span>
-            <span className="keep">現場で検証し、</span>
-            <span className="keep">プロダクトにし、</span>
-            <span className="keep">相談として届ける。</span>
+            <span className="keep"><span className="keep">tagtechは</span></span><wbr/><span className="keep">3本柱で</span><wbr/><span className="keep"><span className="keep">回っています。</span></span>
+            <span className="keep">現場で</span><wbr/><span className="keep">検証し、</span>
+            <span className="keep"><span className="keep">プロダクトにし、</span></span>
+            <span className="keep">公開して</span><wbr/><span className="keep">磨く。</span>
           </p>
         </div>
       </Reveal>
@@ -88,20 +88,24 @@ export default function BusinessPage() {
 
       <section className="mb-20" aria-labelledby="loop-h">
         <Reveal>
-          <h2 id="loop-h" className={h2}>柱のつながり</h2>
+          <h2 id="loop-h" className={h2}><span className="keep">柱の</span><wbr/><span className="keep">つながり</span></h2>
           <div className={card}>
             <p className={`${body} text-ash mb-3`}>
-              <span className="keep">配信の現場で「あと何ptか分からない」という課題に出会い、</span>
-              <span className="keep">TagDeckが生まれました。</span>
-              <span className="keep">YouTubeの解説動画は、</span>
-              <span className="keep">AIツールの検証と、</span>
-              <span className="keep">相談サービスの入口を兼ねます。</span>
+              <span className="keep">配信の</span><wbr/><span className="keep">現場で</span>
+              <span className="keep">「あと</span><wbr/><span className="keep">何ptか</span><wbr/><span className="keep"><span className="keep">分からない」と</span></span><wbr/><span className="keep">いう</span>
+              <span className="keep">課題に</span><wbr/><span className="keep">出会い、</span>
+              <span className="keep"><span className="keep">TagDeckが</span></span><wbr/><span className="keep"><span className="keep">生まれました。</span></span>
+              <span className="keep"><span className="keep">動画制作パイプラインと</span></span>
+              <span className="keep"><span className="keep">分析基盤は、</span></span>
+              <span className="keep">その検証を</span>
+              <span className="keep"><span className="keep">毎日回すための</span></span>
+              <span className="keep"><span className="keep">制作基盤です。</span></span>
             </p>
             <p className={`${body} text-ash`}>
-              <span className="keep">AI配信者「星宮ゆい」は、</span>
-              <span className="keep">コメント連携やSE連動といった技術の実証の場。</span>
-              <span className="keep">占いサイト「朧月」は、</span>
-              <span className="keep">公開プロダクトとして日々の運勢とタロットを提供しています。</span>
+              <span className="keep">AI配信者</span><wbr/><span className="keep"><span className="keep">「星宮ゆい」は、</span></span>
+              <span className="keep"><span className="keep">コメント連携や</span></span><wbr/><span className="keep">SE連動と</span><wbr/><span className="keep">いった</span><wbr/><span className="keep">技術の</span><wbr/><span className="keep">実証の</span><wbr/><span className="keep">場。</span>
+              <span className="keep">占い</span><wbr/><span className="keep">サイト</span><wbr/><span className="keep"><span className="keep">「朧月」は、</span></span>
+              <span className="keep"><span className="keep">公開プロダクトと</span></span><wbr/><span className="keep">して</span><wbr/><span className="keep">日々の</span><wbr/><span className="keep">運勢と</span><wbr/><span className="keep">タロットを</span><wbr/><span className="keep"><span className="keep">提供しています。</span></span>
             </p>
           </div>
         </Reveal>
@@ -109,24 +113,24 @@ export default function BusinessPage() {
 
       <section aria-labelledby="products-h">
         <Reveal>
-          <h2 id="products-h" className={h2}>公開中のプロダクト</h2>
+          <h2 id="products-h" className={h2}><span className="keep">公開中の</span><wbr/><span className="keep">プロダクト</span></h2>
           <div className="grid md:grid-cols-2 gap-6">
             <article className={card}>
               <h3 className={`${bodyLg} font-semibold text-snow mb-2`}>TagDeck</h3>
               <p className={`${body} text-ash mb-4`}>
-                ふわっちイベント作戦盤。オープンベータ・全機能無料。
+                <span className="keep">ふわっちイベント作戦盤。</span><wbr/><span className="keep">オープンベータ・全機能無料。</span>
               </p>
               <a href="https://tagdeck.jp/" className={linkCls}>
-                TagDeckを開く →
+                <span className="keep">TagDeckを</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
               </a>
             </article>
             <article className={card}>
               <h3 className={`${bodyLg} font-semibold text-snow mb-2`}>朧月</h3>
               <p className={`${body} text-ash mb-4`}>
-                霞がかった月をモチーフにした日本語占いサービス。12星座別に総合運・恋愛運・仕事運・健康運を毎日更新し、タロットは今日の1枚引きから78枚のカード意味、有料の7枚引き鑑定まで用意しています。占い結果は娯楽目的の参考情報として提供しています。
+                <span className="keep">霞がかった</span><wbr/><span className="keep">月を</span><wbr/><span className="keep">モチーフに</span><wbr/><span className="keep">した</span><wbr/><span className="keep">日本語占い</span><wbr/><span className="keep">サービス。</span><wbr/><span className="keep">12星座別に</span><wbr/><span className="keep">総合運・恋愛運・仕事運・健康運を</span><wbr/><span className="keep">毎日</span><wbr/><span className="keep">更新し、</span><wbr/><span className="keep">タロットは</span><wbr/><span className="keep">今日の</span><wbr/><span className="keep">1枚引きから</span><wbr/><span className="keep">78枚の</span><wbr/><span className="keep">カード意味、</span><wbr/><span className="keep">有料の</span><wbr/><span className="keep">7枚引き鑑定まで</span><wbr/><span className="keep">用意しています。</span><wbr/><span className="keep">占い</span><wbr/><span className="keep">結果は</span><wbr/><span className="keep">娯楽目的の</span><wbr/><span className="keep">参考情報と</span><wbr/><span className="keep">して</span><wbr/><span className="keep">提供しています。</span>
               </p>
               <a href="https://oborozuki.jp/" className={linkCls}>
-                朧月を開く →
+                <span className="keep">朧月を</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
               </a>
             </article>
           </div>

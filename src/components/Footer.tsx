@@ -13,8 +13,7 @@ const cols = [
     title: 'プロジェクト',
     items: [
       { href: 'https://yui.tagtech.jp/', label: '星宮ゆい' },
-      { href: 'https://www.youtube.com/@aishishokukai', label: 'AI試食会' },
-      { href: 'https://www.youtube.com/@aifukugyolab1022', label: 'AI副業ラボ' },
+      { href: 'https://urakick.vercel.app/', label: '裏キック団 公式サイト' },
     ],
   },
   {
@@ -22,7 +21,6 @@ const cols = [
     items: [
       { href: '/business', label: '事業構造' },
       { href: '/about', label: 'About' },
-      { href: 'https://note.com/erupi1022/n/n0aaf590f2d2d', label: 'AI相談の募集' },
       { href: 'https://x.com/tagtech_jp', label: 'X @tagtech_jp' },
       { href: '/contact', label: 'お問い合わせ' },
       { href: '/privacy', label: 'プライバシーポリシー' },
@@ -40,7 +38,7 @@ export default function Footer() {
               tagtech
             </p>
             <p className="text-body leading-body tracking-body text-smoke max-w-xs">
-              配信者・個人事業主のためのAI事業。配信の判断を、数字で支えます。
+              配信者のためのAI事業。配信の判断を、数字で支えます。
             </p>
           </div>
           {cols.map(({ title, items }) => (

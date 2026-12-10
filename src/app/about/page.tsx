@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   alternates: { canonical: '/about/' },
   title: 'About',
-  description: 'tagtechについて — ミッション・ビジョン・事業概要。配信者・個人事業主のためのAI事業です。',
+  description: 'tagtechについて — ミッション・ビジョン・事業概要。配信者のためのAI事業です。',
   openGraph: {
     title: 'About | tagtech',
     description: 'tagtechについて — ミッション・ビジョン・事業概要。',
@@ -23,14 +23,14 @@ export default function AboutPage() {
       <section className="mb-10">
         <h2 className={`${h2} mb-3`}>ミッション</h2>
         <p className="text-body-lg leading-body-lg tracking-body-lg text-ash border-l-4 border-electric-iris pl-4">
-          AIで配信エコシステム全体を最適化し、配信者が孤独な戦いをしない世界を作る。
+          <span className="keep">AIで</span><wbr/><span className="keep">配信エコシステム全体を</span><wbr/><span className="keep">最適化し、</span><wbr/><span className="keep">配信者が</span><wbr/><span className="keep">孤独な</span><wbr/><span className="keep">戦いを</span><wbr/><span className="keep">しない</span><wbr/><span className="keep">世界を</span><wbr/><span className="keep">作る。</span>
         </p>
       </section>
 
       <section className="mb-10">
         <h2 className={`${h2} mb-3`}>ビジョン</h2>
         <p className="text-body-lg leading-body-lg tracking-body-lg text-ash border-l-4 border-slate-edge pl-4">
-          「配信を始めたら、まずTagDeck」が当たり前になる状態を3年以内に実現する。
+          <span className="keep">「配信を</span><wbr/><span className="keep">始めたら、</span><wbr/><span className="keep">まず</span><wbr/><span className="keep">TagDeck」が</span><wbr/><span className="keep">当たり前に</span><wbr/><span className="keep">なる</span><wbr/><span className="keep">状態を</span><wbr/><span className="keep">3年以内に</span><wbr/><span className="keep">実現する。</span>
         </p>
       </section>
 
@@ -52,24 +52,24 @@ export default function AboutPage() {
           <div className="flex gap-6">
             <dt className="w-28 shrink-0 text-smoke">事業内容</dt>
             <dd className="text-snow">
-              配信者向けAIツール「TagDeck」の開発・運営、占いサイト「朧月」の運営、AI配信者「星宮ゆい」とYouTube動画制作、個人事業主向けAI相談
+              <span className="keep">配信者向けAIツール</span><wbr/><span className="keep">「TagDeck」の</span><wbr/><span className="keep">開発・運営、</span><wbr/><span className="keep">占い</span><wbr/><span className="keep">サイト</span><wbr/><span className="keep">「朧月」の</span><wbr/><span className="keep">運営、</span><wbr/><span className="keep">AI配信者</span><wbr/><span className="keep">「星宮ゆい」の</span><wbr/><span className="keep">配信プロジェクト、</span><wbr/><span className="keep">動画制作・分析基盤の</span><wbr/><span className="keep">開発</span>
             </dd>
           </div>
         </dl>
       </section>
 
       <section>
-        <h2 className={`${h2} mb-3`}>お問い合わせ</h2>
+        <h2 className={`${h2} mb-3`}><span className="keep">お問い合わせ</span></h2>
         <p className={`${body} text-ash`}>
-          ご質問・ご相談は{' '}
+          ご質問は{' '}
           <a href="/contact" className={link}>
-            お問い合わせフォーム
+            <span className="keep">お問い合わせフォーム</span>
           </a>
           {' '}またはメール（
           <a href="mailto:info@tagtech.jp" className={link}>
             info@tagtech.jp
           </a>
-          ）にてお気軽にどうぞ。
+          <span className="keep">）にてお気軽に</span><wbr/><span className="keep">どうぞ。</span>
         </p>
       </section>
     </main>
