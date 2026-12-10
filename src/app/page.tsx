@@ -572,6 +572,28 @@ export default function Home() {
             </Reveal>
           </div>
 
+          <Reveal delay={80}>
+            <article className={`${card} mt-6`}>
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow">
+                  裏キック団 公式サイト
+                </h3>
+                <span className={`${chip} text-snow bg-electric-iris/20`}>公開中</span>
+              </div>
+              <p className={`${body} text-ash mb-4`}>
+                <span className="keep">配信者集団「裏キック団」の公式サイト。</span>
+                <span className="keep">ふわっちを主活動とする11名のメンバーが、</span>
+                <span className="keep">Kickを盛り上げるために集まった集団で、</span>
+                <span className="keep">活動内容・メンバー・ルールを掲載しています。</span>
+                <span className="keep">各メンバーのライブステータスは1分ごとに自動更新され、</span>
+                <span className="keep">今誰が配信中か一目で分かります。</span>
+              </p>
+              <a href="https://urakick.vercel.app/" className={link}>
+                裏キック団 公式サイトを開く →
+              </a>
+            </article>
+          </Reveal>
+
           <NextCue href="#pricing" label="最後に、料金の話" />
         </div>
       </section>
