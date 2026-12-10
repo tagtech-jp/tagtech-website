@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: 'tagtech | 配信者のためのAI事業',
   description:
-    'tagtechは、ふわっちイベント作戦盤「TagDeck」、占いサイト「朧月」、AI配信者「星宮ゆい」を手がける個人事業です。配信の判断を、数字で支えます。',
+    'tagtechは、ふわっちイベント作戦盤「TagDeck」、占いサイト「朧月」、AI配信者「星宮ゆい」、YouTube動画制作を手がける個人事業です。配信の判断を、数字で支えます。',
 }
 
 const jsonLd = {
@@ -79,7 +79,7 @@ function NextCue({ href, label }: { href: string; label: string }) {
 
 const stats = [
   { to: 2, suffix: '', label: '公開中のプロダクト' },
-  { to: 78, suffix: '枚', label: 'タロットの意味解説' },
+  { to: 3, suffix: '', label: 'YouTubeチャンネル' },
   { to: 15, suffix: '', label: '競合チャンネルを日次計測' },
   { to: 30, suffix: '秒', label: 'で試せるTagDeckデモ' },
 ]
@@ -127,6 +127,27 @@ const tagdeckFeatures = [
   },
 ]
 
+const channels = [
+  {
+    name: 'AI試食会',
+    handle: '@aishishokukai',
+    href: 'https://www.youtube.com/@aishishokukai',
+    desc: 'AIツールを実際に触って、料金・制限・使い勝手を辛口で検証する解説チャンネル。',
+  },
+  {
+    name: 'AI副業ラボ',
+    handle: '@aifukugyolab1022',
+    href: 'https://www.youtube.com/@aifukugyolab1022',
+    desc: '市況の事実報道と、個人事業主・副業向けAIツールの実践解説。売買判断はせず、数字と出典で伝えます。',
+  },
+  {
+    name: '星宮ゆい',
+    handle: '@hoshimiya_yui77',
+    href: 'https://www.youtube.com/@hoshimiya_yui77',
+    desc: 'AI配信者・星宮ゆいの専用チャンネル。スイーツ深掘り、邦楽ロック解説、最新ニュース解説を制作中。',
+  },
+]
+
 const pipeline = [
   { step: '台本', desc: '一次情報で裏取りし、検索型タイトルと冒頭フックを設計' },
   { step: '音声', desc: 'TTSでナレーション生成、モーラ単位で字幕と同期' },
@@ -164,35 +185,26 @@ export default function Home() {
         <div className="relative max-w-[var(--page-max-width)] mx-auto text-center">
           <Reveal>
             <p className={`${body} font-medium text-electric-iris mb-4`}>
-              <span className="keep">配信者の</span><wbr/><span className="keep">ための</span>
-              <span className="keep">AI事業</span>
+              <span className="keep">配信者の</span><wbr/><span className="keep">ための</span><wbr/><span className="keep">AI事業</span>
             </p>
           </Reveal>
           <Reveal delay={100}>
             <h1 className="text-display-sm leading-display-sm tracking-display-sm md:text-display md:leading-display md:tracking-display font-semibold text-snow mb-6">
-              <span className="keep">配信の</span><wbr/><span className="keep">判断を、</span>
-              <span className="keep grad-text"><span className="keep">数字で</span><wbr/><span className="keep">支える。</span></span>
+              <span className="keep">配信の</span><wbr/><span className="keep">判断を、</span><wbr/><span className="keep grad-text"><span className="keep">数字で</span><wbr/><span className="keep">支える。</span></span>
             </h1>
           </Reveal>
           <Reveal delay={200}>
             <p className="text-subheading leading-subheading tracking-subheading text-ash max-w-2xl mx-auto mb-10">
-              <span className="keep"><span className="keep">tagtechは、</span></span>
-              <span className="keep"><span className="keep">ふわっちイベント作戦盤</span></span><wbr/><span className="keep"><span className="keep">「TagDeck」を</span></span><wbr/><span className="keep">中心に、</span>
-              <span className="keep">占い</span><wbr/><span className="keep">サイト</span><wbr/><span className="keep">「朧月」、</span>
-              <span className="keep">AI配信者</span><wbr/><span className="keep"><span className="keep">「星宮ゆい」、</span></span>
-              <span className="keep">一人で回す</span>
-              <span className="keep"><span className="keep">個人事業です。</span></span>
-              <span className="keep"><span className="keep">感覚ではなく、</span></span>
-              <span className="keep">実測と</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">作ります。</span>
+              <span className="keep"><span className="keep"><span className="keep">tagtechは、</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">ふわっちイベント作戦盤</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">「TagDeck」を</span></span></span><wbr/><span className="keep">中心に、</span><wbr/><span className="keep">占い</span><wbr/><span className="keep">サイト</span><wbr/><span className="keep">「朧月」、</span><wbr/><span className="keep">AI配信者</span><wbr/><span className="keep"><span className="keep"><span className="keep">「星宮ゆい」、</span></span></span><wbr/><span className="keep">YouTub</span><wbr/><span className="keep"><span className="keep">e動画制作までを</span></span><wbr/><span className="keep">一人で回す</span><wbr/><span className="keep"><span className="keep"><span className="keep">個人事業です。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">感覚ではなく、</span></span></span><wbr/><span className="keep">実測と</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">作ります。</span>
             </p>
           </Reveal>
           <Reveal delay={300}>
             <div className="flex flex-wrap justify-center gap-3 mb-16">
               <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary}`}>
-                <span className="keep">TagDeckを</span><wbr/><span className="keep">30秒で</span><wbr/><span className="keep">試す →</span>
+                <span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">30秒で</span><wbr/><span className="keep">試す →</span>
               </a>
               <a href="#products" className={`${body} ${btnGhost}`}>
-                <span className="keep">プロダクトを</span><wbr/><span className="keep">見る</span>
+                <span className="keep"><span className="keep">プロダクトを</span></span><wbr/><span className="keep">見る</span>
               </a>
             </div>
           </Reveal>
@@ -212,7 +224,7 @@ export default function Home() {
           </Reveal>
           <div className="mt-14">
             <a href="#products" className={`${body} text-smoke hover:text-snow transition-colors`}>
-              <span className="keep">まず</span><wbr/><span className="keep">プロダクトから</span> <span className="cue-bounce inline-block">↓</span>
+              <span className="keep">まず</span><wbr/><span className="keep"><span className="keep">プロダクトから</span></span> <span className="cue-bounce inline-block">↓</span>
             </a>
           </div>
         </div>
@@ -242,9 +254,7 @@ export default function Home() {
               <span className="keep">プロダクト</span>
             </SectionTitle>
             <SectionLead>
-              <span className="keep">公開中の</span><wbr/><span className="keep">2つと、</span>
-              <span className="keep">開発予定の</span><wbr/><span className="keep">1つ。</span>
-              <span className="keep">どれも</span><wbr/><span className="keep">「判断を</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">支える」が</span><wbr/><span className="keep">軸です。</span>
+              <span className="keep">公開中の</span><wbr/><span className="keep">2つと、</span><wbr/><span className="keep">開発予定の</span><wbr/><span className="keep">1つ。</span><wbr/><span className="keep">どれも</span><wbr/><span className="keep">「判断を</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">支える」が</span><wbr/><span className="keep">軸です。</span>
             </SectionLead>
           </Reveal>
 
@@ -254,19 +264,12 @@ export default function Home() {
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h3 className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow">
                   <span className="keep">TagDeck</span>{' '}
-                  <span className="keep text-ash font-medium"><span className="keep"><span className="keep">— ふわっちイベント作戦盤</span></span></span>
+                  <span className="keep text-ash font-medium"><span className="keep"><span className="keep">— </span><wbr/><span className="keep"><span className="keep">ふわっちイベント作戦盤</span></span></span></span>
                 </h3>
-                <span className={`${chip} text-snow bg-electric-iris/20`}><span className="keep">オープンベータ・無料</span></span>
+                <span className={`${chip} text-snow bg-electric-iris/20`}><span className="keep"><span className="keep">オープンベータ・</span></span><wbr/><span className="keep">無料</span></span>
               </div>
               <p className={`${bodyLg} text-ash mb-6`}>
-                <span className="keep">イベントで</span>
-                <span className="keep">「あと</span><wbr/><span className="keep">何pt・</span>
-                <span className="keep">どの</span><wbr/><span className="keep"><span className="keep">ペースか」が</span></span>
-                <span className="keep">一目で</span><wbr/><span className="keep">分かる</span><wbr/><span className="keep">作戦盤。</span>
-                <span className="keep"><span className="keep">ログイン不要の</span></span>
-                <span className="keep">30秒デモで、</span>
-                <span className="keep">実際の</span><wbr/><span className="keep">画面の</span><wbr/><span className="keep">動きを</span>
-                <span className="keep">そのまま</span><wbr/><span className="keep">試せます。</span>
+                <span className="keep">イベントで</span><wbr/><span className="keep">「あと</span><wbr/><span className="keep">何pt・</span><wbr/><span className="keep">どの</span><wbr/><span className="keep"><span className="keep"><span className="keep">ペースか」が</span></span></span><wbr/><span className="keep">一目で</span><wbr/><span className="keep">分かる</span><wbr/><span className="keep">作戦盤。</span><wbr/><span className="keep"><span className="keep"><span className="keep">ログイン不要の</span></span></span><wbr/><span className="keep">30秒デモで、</span><wbr/><span className="keep">実際の</span><wbr/><span className="keep">画面の</span><wbr/><span className="keep">動きを</span><wbr/><span className="keep">そのまま</span><wbr/><span className="keep">試せます。</span>
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                 {tagdeckFeatures.map(({ title, desc }) => (
@@ -278,29 +281,15 @@ export default function Home() {
               </div>
               <div className="rounded-lg border border-electric-iris/40 bg-electric-iris/10 p-4 mb-6">
                 <h4 className={`${body} font-semibold text-snow mb-1`}>
-                  <span className="keep">配信者だけでなく、</span><wbr/><span className="keep">応援する</span><wbr/><span className="keep">リスナー向けの</span><wbr/><span className="keep">公開プレビューも</span><wbr/><span className="keep">準備中です</span>
+                  <span className="keep"><span className="keep">配信者だけでなく、</span></span><wbr/><span className="keep">応援する</span><wbr/><span className="keep"><span className="keep">リスナー向けの</span></span><wbr/><span className="keep"><span className="keep">公開プレビューも</span></span><wbr/><span className="keep">準備中です</span>
                 </h4>
                 <p className={`${body} text-ash`}>
-                  <span className="keep"><span className="keep">ログイン不要の</span></span><wbr/><span className="keep"><span className="keep">公開プレビューで、</span></span>
-                  <span className="keep"><span className="keep">推し配信者の</span></span>
-                  <span className="keep"><span className="keep">イベント順位・</span></span>
-                  <span className="keep"><span className="keep">ボーダーライン・</span></span>
-                  <span className="keep">残り時間を</span>
-                  <span className="keep">一緒に</span><wbr/><span className="keep"><span className="keep">追えるよう、</span></span>
-                  <span className="keep"><span className="keep">現在開発中です</span></span><wbr/><span className="keep"><span className="keep">（近日公開）。</span></span>
-                  <span className="keep">目標までの</span><wbr/><span className="keep">進捗が</span><wbr/><span className="keep">分かる</span>
-                  <span className="keep"><span className="keep">リスナー向け応援ページも、</span></span>
-                  <span className="keep">次段で</span><wbr/><span className="keep"><span className="keep">提供予定です。</span></span>
-                  <span className="keep"><span className="keep">複数プラットフォームを</span></span>
-                  <span className="keep">横断する</span><wbr/><span className="keep">フォローや</span>
-                  <span className="keep">通知は、</span>
-                  <span className="keep">今後の</span><wbr/><span className="keep">拡張と</span><wbr/><span className="keep">して</span>
-                  <span className="keep"><span className="keep">検討中です。</span></span>
+                  <span className="keep"><span className="keep"><span className="keep">ログイン不要の</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">公開プレビューで、</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">推し配信者の</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">イベント順位・</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">ボーダーライン・</span></span></span><wbr/><span className="keep">残り時間を</span><wbr/><span className="keep">一緒に</span><wbr/><span className="keep"><span className="keep"><span className="keep">追えるよう、</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">現在開発中です</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">（近日公開）。</span></span></span><wbr/><span className="keep">目標までの</span><wbr/><span className="keep">進捗が</span><wbr/><span className="keep">分かる</span><wbr/><span className="keep"><span className="keep"><span className="keep">リスナー向け応援ページも</span></span><wbr/><span className="keep">、</span></span><wbr/><span className="keep">次段で</span><wbr/><span className="keep"><span className="keep"><span className="keep">提供予定です。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">複数プラットフォームを</span></span></span><wbr/><span className="keep">横断する</span><wbr/><span className="keep">フォローや</span><wbr/><span className="keep">通知は、</span><wbr/><span className="keep">今後の</span><wbr/><span className="keep">拡張と</span><wbr/><span className="keep">して</span><wbr/><span className="keep"><span className="keep"><span className="keep">検討中です。</span></span></span>
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary}`}>
-                  <span className="keep">TagDeckを</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
+                  <span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
                 </a>
                 <Link href="/tagdeck" className={`${body} ${btnGhost}`}>
                   機能の詳細
@@ -320,9 +309,7 @@ export default function Home() {
                   <span className={`${chip} text-snow bg-electric-iris/20`}>公開中</span>
                 </div>
                 <p className={`${body} text-ash mb-4`}>
-                  <span className="keep">12星座×毎日の</span><wbr/><span className="keep">運勢と</span><wbr/><span className="keep"><span className="keep">タロット占いの</span></span><wbr/><span className="keep">サイト。</span>
-                  <span className="keep">無料の</span><wbr/><span className="keep">星座運勢と</span><wbr/><span className="keep">タロットで</span><wbr/><span className="keep">集客し、</span>
-                  <span className="keep">有料鑑定</span><wbr/><span className="keep"><span className="keep">（¥2,980）を</span></span><wbr/><span className="keep">販売中。</span>
+                  <span className="keep">12星座×毎日の</span><wbr/><span className="keep">運勢と</span><wbr/><span className="keep"><span className="keep"><span className="keep">タロット占いの</span></span></span><wbr/><span className="keep">サイト。</span><wbr/><span className="keep">無料の</span><wbr/><span className="keep">星座運勢と</span><wbr/><span className="keep">タロットで</span><wbr/><span className="keep">集客し、</span><wbr/><span className="keep">有料鑑定</span><wbr/><span className="keep"><span className="keep"><span className="keep">（¥2,980）を</span></span></span><wbr/><span className="keep">販売中。</span>
                 </p>
                 <a href="https://oborozuki.jp/" className={link}>
                   <span className="keep">朧月を</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
@@ -335,16 +322,12 @@ export default function Home() {
               <article className={`${card} h-full`}>
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow">
-                    <span className="keep">ふわっち会計ツール</span>
+                    <span className="keep"><span className="keep">ふわっち会計ツール</span></span>
                   </h3>
                   <span className={`${chip} text-ash bg-ash/12`}>開発予定</span>
                 </div>
                 <p className={`${body} text-ash mb-4`}>
-                  <span className="keep">配信収入の</span><wbr/><span className="keep"><span className="keep">ポイント台帳、</span></span>
-                  <span className="keep">自動仕訳、</span>
-                  <span className="keep">青色申告に</span><wbr/><span className="keep">必要な</span><wbr/><span className="keep">数字出しを</span><wbr/><span className="keep">まとめる、</span>
-                  <span className="keep"><span className="keep">ふわっち配信者専用の</span></span><wbr/><span className="keep"><span className="keep">会計ツール。</span></span>
-                  <span className="keep"><span className="keep">TagDeckの</span></span><wbr/><span className="keep">次に</span><wbr/><span className="keep">作ります。</span>
+                  <span className="keep">配信収入の</span><wbr/><span className="keep"><span className="keep"><span className="keep">ポイント台帳、</span></span></span><wbr/><span className="keep">自動仕訳、</span><wbr/><span className="keep">青色申告に</span><wbr/><span className="keep">必要な</span><wbr/><span className="keep">数字出しを</span><wbr/><span className="keep">まとめる、</span><wbr/><span className="keep"><span className="keep"><span className="keep">ふわっち配信者専用の</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">会計ツール。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">TagDeckの</span></span></span><wbr/><span className="keep">次に</span><wbr/><span className="keep">作ります。</span>
                 </p>
                 <Link href="/contact" className={link}>
                   <span className="keep">興味が</span><wbr/><span className="keep">ある方は</span><wbr/><span className="keep">こちら →</span>
@@ -362,35 +345,45 @@ export default function Home() {
         <div className="max-w-[var(--page-max-width)] mx-auto px-4">
           <Reveal>
             <Eyebrow>Projects</Eyebrow>
-            <SectionTitle><span className="keep">プロジェクト</span></SectionTitle>
+            <SectionTitle><span className="keep"><span className="keep">プロジェクト</span></span></SectionTitle>
             <SectionLead>
-              <span className="keep"><span className="keep">プロダクトの</span></span><wbr/><span className="keep">技術を、</span>
-              <span className="keep">実際に</span><wbr/><span className="keep">配信で</span>
-              <span className="keep">回して</span><wbr/><span className="keep">検証する</span><wbr/><span className="keep">場です。</span>
+              <span className="keep"><span className="keep"><span className="keep">プロダクトの</span></span></span><wbr/><span className="keep">技術を、</span><wbr/><span className="keep">実際に</span><wbr/><span className="keep">配信と</span><wbr/><span className="keep">動画で</span><wbr/><span className="keep">回して</span><wbr/><span className="keep">検証する</span><wbr/><span className="keep">場です。</span>
             </SectionLead>
           </Reveal>
 
           <Reveal>
             <article className={`${card} mb-6 text-center`}>
               <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow mb-3">
-                <span className="keep">AI配信者プロジェクト</span><wbr/><span className="keep">「星宮ゆい」</span>
+                <span className="keep"><span className="keep">AI配信者プロジェクト</span></span><wbr/><span className="keep"><span className="keep">「星宮ゆい」</span></span>
               </h3>
               <p className={`${body} text-ash mb-3`}>
-                <span className="keep"><span className="keep">銀髪ツインテールの</span></span><wbr/><span className="keep"><span className="keep">AIキャラクターが、</span></span>
-                <span className="keep">関西弁で</span><wbr/><span className="keep"><span className="keep">コメント雑談を</span></span><wbr/><span className="keep">する</span><wbr/><span className="keep"><span className="keep">配信プロジェクト。</span></span>
-                <span className="keep"><span className="keep">推しスイーツ1位は</span></span><wbr/><span className="keep"><span className="keep">モンブラン🌰</span></span>
+                <span className="keep"><span className="keep"><span className="keep">銀髪ツインテールの</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">AIキャラクターが</span></span><wbr/><span className="keep">、</span></span><wbr/><span className="keep">関西弁で</span><wbr/><span className="keep"><span className="keep"><span className="keep">コメント雑談を</span></span></span><wbr/><span className="keep">する</span><wbr/><span className="keep"><span className="keep"><span className="keep">配信プロジェクト。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">推しスイーツ1位は</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">モンブラン🌰</span></span></span>
               </p>
               <p className={`${body} text-ash mb-6`}>
-                <span className="keep"><span className="keep">コメントへの</span></span><wbr/><span className="keep">即時反応と</span><wbr/><span className="keep"><span className="keep">リアルライブ感を、</span></span>
-                <span className="keep"><span className="keep">tagtechの</span></span><wbr/><span className="keep"><span className="keep">AIサポート技術で</span></span><wbr/><span className="keep"><span className="keep">支えています。</span></span>
-                <span className="keep"><span className="keep">TagDeckの</span></span><wbr/><span className="keep"><span className="keep">SE連携も、</span></span>
-                <span className="keep">この</span><wbr/><span className="keep">配信で</span><wbr/><span className="keep"><span className="keep">実証中です。</span></span>
+                <span className="keep"><span className="keep"><span className="keep">コメントへの</span></span></span><wbr/><span className="keep">即時反応と</span><wbr/><span className="keep"><span className="keep"><span className="keep">リアルライブ感を、</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">tagtechの</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">AIサポート技術で</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">支えています。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">TagDeckの</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">SE連携も、</span></span></span><wbr/><span className="keep">この</span><wbr/><span className="keep">配信で</span><wbr/><span className="keep"><span className="keep"><span className="keep">実証中です。</span></span></span>
               </p>
               <a href="https://yui.tagtech.jp/" className={`${body} ${btnPrimary}`}>
                 <span className="keep">星宮ゆいの</span><wbr/><span className="keep">ページを</span><wbr/><span className="keep">見る</span><wbr/><span className="keep"> →</span>
               </a>
             </article>
           </Reveal>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {channels.map(({ name, handle, href, desc }, i) => (
+              <Reveal key={handle} delay={i * 80}>
+                <article className={`${card} h-full`}>
+                  <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow mb-1">
+                    {name}
+                  </h3>
+                  <p className="text-caption leading-caption tracking-caption text-electric-iris mb-3">{handle}</p>
+                  <p className={`${body} text-ash mb-4`}>{desc}</p>
+                  <a href={href} className={link}>
+                    <span className="keep"><span className="keep">YouTubeで</span></span><wbr/><span className="keep">見る</span><wbr/><span className="keep"> →</span>
+                  </a>
+                </article>
+              </Reveal>
+            ))}
+          </div>
 
           <NextCue href="#works" label="次は、制作の裏側（成果物）" />
         </div>
@@ -403,22 +396,17 @@ export default function Home() {
             <Eyebrow>Works</Eyebrow>
             <SectionTitle><span className="keep">成果物・</span><wbr/><span className="keep">制作基盤</span></SectionTitle>
             <SectionLead>
-              <span className="keep">公開中の</span><wbr/><span className="keep"><span className="keep">ものだけを、</span></span>
-              <span className="keep">数字と</span><wbr/><span className="keep">仕組みで</span><wbr/><span className="keep"><span className="keep">紹介します。</span></span>
+              <span className="keep">公開中の</span><wbr/><span className="keep"><span className="keep"><span className="keep">ものだけを、</span></span></span><wbr/><span className="keep">数字と</span><wbr/><span className="keep">仕組みで</span><wbr/><span className="keep"><span className="keep"><span className="keep">紹介します。</span></span></span>
             </SectionLead>
           </Reveal>
 
           <Reveal>
             <article className={`${card} mb-6`}>
               <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow mb-2">
-                <span className="keep">動画制作パイプライン</span>
+                <span className="keep"><span className="keep">動画制作パイプライン</span></span>
               </h3>
               <p className={`${body} text-ash mb-6`}>
-                <span className="keep">台本から</span><wbr/><span className="keep">投稿までを</span><wbr/><span className="keep">自動化し、</span>
-                <span className="keep"><span className="keep">Shortsと</span></span><wbr/><span className="keep">長尺動画を</span>
-                <span className="keep">毎日</span><wbr/><span className="keep"><span className="keep">制作しています。</span></span>
-                <span className="keep">品質は</span><wbr/><span className="keep"><span className="keep">「安っぽくならない」を</span></span><wbr/><span className="keep">基準に、</span>
-                <span className="keep">機械QAで</span><wbr/><span className="keep">守ります。</span>
+                <span className="keep">台本から</span><wbr/><span className="keep">投稿までを</span><wbr/><span className="keep">自動化し、</span><wbr/><span className="keep">3チャンネル分の</span><wbr/><span className="keep"><span className="keep">Shortsと</span></span><wbr/><span className="keep">長尺を</span><wbr/><span className="keep">毎日</span><wbr/><span className="keep"><span className="keep"><span className="keep">制作しています。</span></span></span><wbr/><span className="keep">品質は</span><wbr/><span className="keep"><span className="keep"><span className="keep">「安っぽくならない」を</span></span></span><wbr/><span className="keep">基準に、</span><wbr/><span className="keep">機械QAで</span><wbr/><span className="keep">守ります。</span>
               </p>
               <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 {pipeline.map(({ step, desc }, i) => (
@@ -443,14 +431,10 @@ export default function Home() {
             <Reveal delay={80}>
               <article className={`${card} h-full`}>
                 <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow mb-2">
-                  <span className="keep">配信・YouTube分析基盤</span>
+                  <span className="keep">配信・</span><wbr/><span className="keep"><span className="keep">YouTube分析基盤</span></span>
                 </h3>
                 <p className={`${body} text-ash`}>
-                  <span className="keep"><span className="keep">ふわっち配信の</span></span><wbr/><span className="keep"><span className="keep">順位・ボーダー・バトル結果を</span></span><wbr/><span className="keep"><span className="keep">自動集計し、</span></span>
-                  <span className="keep">配信後に</span><wbr/><span className="keep"><span className="keep">レポート化。</span></span>
-                  <span className="keep"><span className="keep">YouTube側も</span></span>
-                  <span className="keep"><span className="keep">競合15チャンネルを</span></span><wbr/><span className="keep"><span className="keep">日次計測し、</span></span>
-                  <span className="keep">伸びた</span><wbr/><span className="keep">型を</span><wbr/><span className="keep">制作標準へ</span><wbr/><span className="keep"><span className="keep">反映します。</span></span>
+                  <span className="keep"><span className="keep"><span className="keep">ふわっち配信の</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">順位・ボーダー・</span></span><wbr/><span className="keep"><span className="keep">バトル結果を</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">自動集計し、</span></span></span><wbr/><span className="keep">配信後に</span><wbr/><span className="keep"><span className="keep"><span className="keep">レポート化。</span></span></span><wbr/><span className="keep"><span className="keep">YouTubeは</span></span><wbr/><span className="keep"><span className="keep">自チャンネル3つと</span></span><wbr/><span className="keep"><span className="keep"><span className="keep">競合15チャンネルを</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">日次計測し、</span></span></span><wbr/><span className="keep">伸びた</span><wbr/><span className="keep">型を</span><wbr/><span className="keep">制作標準へ</span><wbr/><span className="keep"><span className="keep"><span className="keep">反映します。</span></span></span>
                 </p>
               </article>
             </Reveal>
@@ -460,12 +444,7 @@ export default function Home() {
                   <span className="keep">配信支援の</span><wbr/><span className="keep">仕組み</span>
                 </h3>
                 <p className={`${body} text-ash`}>
-                  <span className="keep">投げ銭で</span><wbr/><span className="keep"><span className="keep">SE・映像が</span></span><wbr/><span className="keep">連動する</span><wbr/><span className="keep">仕組み、</span>
-                  <span className="keep"><span className="keep">ニュース速報bot、</span></span>
-                  <span className="keep"><span className="keep">コメント連携までを</span></span><wbr/><span className="keep">自作し、</span>
-                  <span className="keep">実際の</span><wbr/><span className="keep">配信で</span><wbr/><span className="keep"><span className="keep">運用しています。</span></span>
-                  <span className="keep"><span className="keep">TagDeckの</span></span><wbr/><span className="keep">機能は、</span>
-                  <span className="keep">この</span><wbr/><span className="keep">現場の</span><wbr/><span className="keep">課題から</span><wbr/><span className="keep"><span className="keep">生まれています。</span></span>
+                  <span className="keep">投げ銭で</span><wbr/><span className="keep"><span className="keep"><span className="keep">SE・映像が</span></span></span><wbr/><span className="keep">連動する</span><wbr/><span className="keep">仕組み、</span><wbr/><span className="keep"><span className="keep"><span className="keep">ニュース速報bot、</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">コメント連携までを</span></span></span><wbr/><span className="keep">自作し、</span><wbr/><span className="keep">実際の</span><wbr/><span className="keep">配信で</span><wbr/><span className="keep"><span className="keep"><span className="keep">運用しています。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">TagDeckの</span></span></span><wbr/><span className="keep">機能は、</span><wbr/><span className="keep">この</span><wbr/><span className="keep">現場の</span><wbr/><span className="keep">課題から</span><wbr/><span className="keep"><span className="keep"><span className="keep">生まれています。</span></span></span>
                 </p>
               </article>
             </Reveal>
@@ -475,23 +454,15 @@ export default function Home() {
             <article className={`${card} mt-6`}>
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow">
-                  <span className="keep">裏キック団 公式サイト</span>
+                  <span className="keep">裏キック団 </span><wbr/><span className="keep">公式サイト</span>
                 </h3>
                 <span className={`${chip} text-snow bg-electric-iris/20`}>公開中</span>
               </div>
               <p className={`${body} text-ash mb-4`}>
-                <span className="keep">配信者集団</span><wbr/><span className="keep"><span className="keep">「裏キック団」の</span></span><wbr/><span className="keep"><span className="keep">公式サイト。</span></span>
-                <span className="keep">ふわっちを</span><wbr/><span className="keep">主活動と</span><wbr/><span className="keep">する</span><wbr/><span className="keep">11名の</span><wbr/><span className="keep"><span className="keep">メンバーが、</span></span>
-                <span className="keep">Kickを</span><wbr/><span className="keep">盛り上げる</span><wbr/><span className="keep">ために</span><wbr/><span className="keep">集まった</span><wbr/><span className="keep">集団で、</span>
-                <span className="keep"><span className="keep">活動内容・メンバー・ルールを</span></span><wbr/><span className="keep"><span className="keep">掲載しています。</span></span>
-                <span className="keep"><span className="keep">各メンバーの</span></span>
-                <span className="keep"><span className="keep">ライブステータスは</span></span>
-                <span className="keep">1分ごとに</span><wbr/><span className="keep"><span className="keep">自動更新され、</span></span>
-                <span className="keep">今誰が</span><wbr/><span className="keep">配信中か</span>
-                <span className="keep">一目で</span><wbr/><span className="keep"><span className="keep">分かります。</span></span>
+                <span className="keep">配信者集団</span><wbr/><span className="keep"><span className="keep"><span className="keep">「裏キック団」の</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">公式サイト。</span></span></span><wbr/><span className="keep">ふわっちを</span><wbr/><span className="keep">主活動と</span><wbr/><span className="keep">する</span><wbr/><span className="keep">11名の</span><wbr/><span className="keep"><span className="keep"><span className="keep">メンバーが、</span></span></span><wbr/><span className="keep">Kickを</span><wbr/><span className="keep">盛り上げる</span><wbr/><span className="keep">ために</span><wbr/><span className="keep">集まった</span><wbr/><span className="keep">集団で、</span><wbr/><span className="keep"><span className="keep">活動内容・</span><wbr/><span className="keep"><span className="keep">メンバー・ルールを</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">掲載しています。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">各メンバーの</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">ライブステータスは</span></span></span><wbr/><span className="keep">1分ごとに</span><wbr/><span className="keep"><span className="keep"><span className="keep">自動更新され、</span></span></span><wbr/><span className="keep">今誰が</span><wbr/><span className="keep">配信中か</span><wbr/><span className="keep">一目で</span><wbr/><span className="keep"><span className="keep"><span className="keep">分かります。</span></span></span>
               </p>
               <a href="https://urakick.vercel.app/" className={link}>
-                <span className="keep">裏キック団 公式サイトを</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
+                <span className="keep">裏キック団 </span><wbr/><span className="keep"><span className="keep">公式サイトを</span></span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
               </a>
             </article>
           </Reveal>
@@ -510,18 +481,13 @@ export default function Home() {
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl mx-auto text-center`}>
               <p className="text-heading leading-heading font-semibold text-snow mb-2">
-                <span className="keep"><span className="keep">オープンベータ期間中は</span></span>
-                <span className="keep grad-text">全機能無料</span>
+                <span className="keep"><span className="keep"><span className="keep">オープンベータ期間中は</span></span></span><wbr/><span className="keep grad-text">全機能無料</span>
               </p>
               <p className={`${body} text-ash mb-6`}>
-                <span className="keep"><span className="keep">TagDeckは</span></span><wbr/><span className="keep"><span className="keep">現在オープンベータで、</span></span>
-                <span className="keep">すべての</span><wbr/><span className="keep">機能を</span><wbr/><span className="keep">無料で</span><wbr/><span className="keep"><span className="keep">公開しています。</span></span>
-                <span className="keep">朧月の</span><wbr/><span className="keep">星座運勢と</span><wbr/><span className="keep"><span className="keep">基本タロットは</span></span><wbr/><span className="keep">無料です。</span>
-                <span className="keep"><span className="keep">有料プランは</span></span><wbr/><span className="keep">内容が</span><wbr/><span className="keep">固まり</span><wbr/><span className="keep">次第、</span>
-                <span className="keep">この</span><wbr/><span className="keep">ページで</span><wbr/><span className="keep"><span className="keep">案内します。</span></span>
+                <span className="keep"><span className="keep"><span className="keep">TagDeckは</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">現在オープンベータで</span></span><wbr/><span className="keep">、</span></span><wbr/><span className="keep">すべての</span><wbr/><span className="keep">機能を</span><wbr/><span className="keep">無料で</span><wbr/><span className="keep"><span className="keep"><span className="keep">公開しています。</span></span></span><wbr/><span className="keep">朧月の</span><wbr/><span className="keep">星座運勢と</span><wbr/><span className="keep"><span className="keep"><span className="keep">基本タロットは</span></span></span><wbr/><span className="keep">無料です。</span><wbr/><span className="keep"><span className="keep"><span className="keep">有料プランは</span></span></span><wbr/><span className="keep">内容が</span><wbr/><span className="keep">固まり</span><wbr/><span className="keep">次第、</span><wbr/><span className="keep">この</span><wbr/><span className="keep">ページで</span><wbr/><span className="keep"><span className="keep"><span className="keep">案内します。</span></span></span>
               </p>
               <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary}`}>
-                <span className="keep">無料で</span><wbr/><span className="keep">TagDeckを</span><wbr/><span className="keep">試す →</span>
+                <span className="keep">無料で</span><wbr/><span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">試す →</span>
               </a>
             </div>
           </Reveal>
@@ -540,20 +506,17 @@ export default function Home() {
         <div className="relative max-w-[var(--page-max-width)] mx-auto px-4 text-center">
           <Reveal>
             <h2 className="text-heading leading-heading tracking-heading font-semibold text-snow mb-4">
-              <span className="keep">まずは</span><wbr/><span className="keep">30秒、</span>
-              <span className="keep">作戦盤を</span><wbr/><span className="keep"><span className="keep">触ってみてください。</span></span>
+              <span className="keep">まずは</span><wbr/><span className="keep">30秒、</span><wbr/><span className="keep">作戦盤を</span><wbr/><span className="keep"><span className="keep"><span className="keep">触ってみてください。</span></span></span>
             </h2>
             <p className={`${bodyLg} text-ash max-w-xl mx-auto mb-8`}>
-              <span className="keep">登録なしで</span><wbr/><span className="keep">デモが</span><wbr/><span className="keep">動きます。</span>
-              <span className="keep">配信の</span><wbr/><span className="keep">判断が</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">見える</span><wbr/><span className="keep">感覚を、</span>
-              <span className="keep">そのまま</span><wbr/><span className="keep"><span className="keep">体験できます。</span></span>
+              <span className="keep">登録なしで</span><wbr/><span className="keep">デモが</span><wbr/><span className="keep">動きます。</span><wbr/><span className="keep">配信の</span><wbr/><span className="keep">判断が</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">見える</span><wbr/><span className="keep">感覚を、</span><wbr/><span className="keep">そのまま</span><wbr/><span className="keep"><span className="keep"><span className="keep">体験できます。</span></span></span>
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary}`}>
-                <span className="keep">TagDeckの</span><wbr/><span className="keep">デモを</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
+                <span className="keep"><span className="keep">TagDeckの</span></span><wbr/><span className="keep">デモを</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
               </a>
               <Link href="/contact" className={`${body} ${btnGhost}`}>
-                <span className="keep">お問い合わせ</span>
+                <span className="keep"><span className="keep">お問い合わせ</span></span>
               </Link>
             </div>
           </Reveal>

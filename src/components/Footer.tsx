@@ -13,6 +13,8 @@ const cols = [
     title: 'プロジェクト',
     items: [
       { href: 'https://yui.tagtech.jp/', label: '星宮ゆい' },
+      { href: 'https://www.youtube.com/@aishishokukai', label: 'AI試食会' },
+      { href: 'https://www.youtube.com/@aifukugyolab1022', label: 'AI副業ラボ' },
       { href: 'https://urakick.vercel.app/', label: '裏キック団 公式サイト' },
     ],
   },
