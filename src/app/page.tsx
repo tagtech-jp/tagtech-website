@@ -322,17 +322,19 @@ export default function Home() {
               </div>
               <div className="rounded-lg border border-electric-iris/40 bg-electric-iris/10 p-4 mb-6">
                 <h4 className={`${body} font-semibold text-snow mb-1`}>
-                  配信者だけでなく、応援するリスナーも使えます
+                  配信者だけでなく、応援するリスナー向けの公開プレビューも準備中です
                 </h4>
                 <p className={`${body} text-ash`}>
+                  <span className="keep">ログイン不要の公開プレビューで、</span>
                   <span className="keep">推し配信者の</span>
                   <span className="keep">イベント順位・</span>
                   <span className="keep">ボーダーライン・</span>
                   <span className="keep">残り時間を</span>
-                  <span className="keep">一緒に追えるので、</span>
-                  <span className="keep">「あと少し」を</span>
-                  <span className="keep">応援のタイミングに</span>
-                  <span className="keep">変えられます。</span>
+                  <span className="keep">一緒に追えるよう、</span>
+                  <span className="keep">現在開発中です（近日公開）。</span>
+                  <span className="keep">目標までの進捗が分かる</span>
+                  <span className="keep">リスナー向け応援ページも、</span>
+                  <span className="keep">次段で提供予定です。</span>
                   <span className="keep">複数プラットフォームを</span>
                   <span className="keep">横断するフォローや</span>
                   <span className="keep">通知は、</span>

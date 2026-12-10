@@ -123,19 +123,22 @@ export default function TagDeckPage() {
       {/* For listeners */}
       <section className="mb-20" aria-labelledby="listeners-h">
         <Reveal>
-          <h2 id="listeners-h" className={h2}>応援するリスナーの使い方</h2>
+          <h2 id="listeners-h" className={h2}>応援するリスナー向けの公開プレビュー（準備中）</h2>
           <div className={`${card}`}>
             <p className={`${body} text-ash mb-3`}>
               <span className="keep">TagDeckは配信者向けの作戦盤ですが、</span>
-              <span className="keep">推し活をするリスナーにも使えます。</span>
-              <span className="keep">推し配信者のイベント順位・ボーダーライン・残り時間を一緒に追えるので、</span>
-              <span className="keep">「あと少しで届く」タイミングに応援を届けられます。</span>
+              <span className="keep">応援するリスナー向けに、</span>
+              <span className="keep">ログイン不要の公開プレビューを準備中です。</span>
+              <span className="keep">公開後は、推し配信者のイベント順位・ボーダーライン・残り時間を一緒に追って、</span>
+              <span className="keep">「あと少しで届く」タイミングに応援を届けられるようになります。</span>
+              <span className="keep">目標までの進捗が分かるリスナー向け応援ページも、</span>
+              <span className="keep">次段で提供予定です。</span>
             </p>
             <p className={`${body} text-ash`}>
               <span className="keep">複数プラットフォームを横断するフォローや配信通知は、</span>
               <span className="keep">今後の拡張として検討中です。</span>
-              <span className="keep">まずは作戦盤で、</span>
-              <span className="keep">推しのイベントを数字で一緒に追ってみてください。</span>
+              <span className="keep">公開までは、ログイン不要の30秒デモで</span>
+              <span className="keep">作戦盤の雰囲気を確かめてみてください。</span>
             </p>
           </div>
         </Reveal>
