@@ -126,7 +126,11 @@ p {
    keep-all で文節内を割らず、折り返しは <wbr/> の文節境界のみ。
    overflow-wrap: anywhere は、1文節が1行幅を超える場合の最終手段。 */
 .keep {
+  display: inline-block;
   word-break: keep-all;
+}
+.keep-long {
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
 

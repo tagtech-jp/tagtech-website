@@ -49,13 +49,10 @@ export default function OrgPage() {
       <Reveal>
         <div className="mb-10">
           <h1 className="text-display-sm leading-display-sm tracking-display-sm font-semibold text-snow mb-3">
-            <span className="keep">AIエージェント組織図</span>
+            <span className="keep"><span className="keep">AIエージェント組織図</span></span>
           </h1>
           <p className="text-body-lg leading-body-lg tracking-body-lg text-ash">
-            <span className="keep"><span className="keep">tagtechは、</span></span><wbr/><span className="keep">人間1名の</span><wbr/><span className="keep"><span className="keep">意思決定のもと、</span></span>
-            <span className="keep">役割ごとに</span><wbr/><span className="keep">分かれた</span><wbr/><span className="keep"><span className="keep">AIエージェントが</span></span><wbr/><span className="keep">実務を</span><wbr/><span className="keep">担う</span>
-            <span className="keep">仮想組織で</span><wbr/><span className="keep"><span className="keep">運営しています。</span></span>
-            <span className="keep"><span className="keep">配信・動画制作・開発・分析を</span></span><wbr/><span className="keep"><span className="keep">並行して回す</span></span><wbr/><span className="keep">ための</span><wbr/><span className="keep">体制です。</span>
+            <span className="keep"><span className="keep"><span className="keep">tagtechは、</span></span></span><wbr/><span className="keep">人間1名の</span><wbr/><span className="keep"><span className="keep"><span className="keep">意思決定のもと、</span></span></span><wbr/><span className="keep">役割ごとに</span><wbr/><span className="keep">分かれた</span><wbr/><span className="keep"><span className="keep"><span className="keep">AIエージェントが</span></span></span><wbr/><span className="keep">実務を</span><wbr/><span className="keep">担う</span><wbr/><span className="keep">仮想組織で</span><wbr/><span className="keep"><span className="keep"><span className="keep">運営しています。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">配信・動画制作・</span></span><wbr/><span className="keep"><span className="keep">開発・分析を</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">並行して回す</span></span></span><wbr/><span className="keep">ための</span><wbr/><span className="keep">体制です。</span>
           </p>
         </div>
       </Reveal>
@@ -90,7 +87,7 @@ export default function OrgPage() {
         <Reveal>
           <h2 id="cxo-h" className={`${h2} mb-2`}><span className="keep">経営幹部</span><wbr/><span className="keep">（CxO）</span><wbr/><span className="keep">ロール</span></h2>
           <p className={`${body} text-smoke mb-5`}>
-            <span className="keep">各ロールは</span><wbr/><span className="keep">担当領域の</span><wbr/><span className="keep">意思決定・実行・品質管理を</span><wbr/><span className="keep">一貫して</span><wbr/><span className="keep">担います。</span>
+            <span className="keep">各ロールは</span><wbr/><span className="keep">担当領域の</span><wbr/><span className="keep"><span className="keep">意思決定・実行・</span></span><wbr/><span className="keep">品質管理を</span><wbr/><span className="keep">一貫して</span><wbr/><span className="keep">担います。</span>
           </p>
         </Reveal>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -114,13 +111,10 @@ export default function OrgPage() {
           <h2 id="ops-h" className={`${h2} mb-4`}><span className="keep">運用の</span><wbr/><span className="keep">仕組み</span></h2>
           <div className="rounded-xl border border-slate-edge bg-charcoal-card p-6">
             <p className={`${body} text-ash mb-3`}>
-              <span className="keep">タスクが</span><wbr/><span className="keep">エラーで</span><wbr/><span className="keep">止まったら</span><wbr/><span className="keep">自動で</span><wbr/><span className="keep">検知して</span><wbr/><span className="keep">復帰させる</span><wbr/><span className="keep">見張り、</span>
-              <span className="keep">成果物を</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">検査する</span><wbr/><span className="keep"><span className="keep">QAゲート、</span></span>
-              <span className="keep">指示と</span><wbr/><span className="keep">結果を</span><wbr/><span className="keep">台帳で</span><wbr/><span className="keep">管理する</span><wbr/><span className="keep">仕組みを</span><wbr/><span className="keep"><span className="keep">組み合わせ、</span></span>
-              <span className="keep">人間は</span><wbr/><span className="keep">判断だけに</span><wbr/><span className="keep">集中できる</span><wbr/><span className="keep">形に</span><wbr/><span className="keep"><span className="keep">しています。</span></span>
+              <span className="keep">タスクが</span><wbr/><span className="keep">エラーで</span><wbr/><span className="keep">止まったら</span><wbr/><span className="keep">自動で</span><wbr/><span className="keep">検知して</span><wbr/><span className="keep">復帰させる</span><wbr/><span className="keep">見張り、</span><wbr/><span className="keep">成果物を</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">検査する</span><wbr/><span className="keep"><span className="keep"><span className="keep">QAゲート、</span></span></span><wbr/><span className="keep">指示と</span><wbr/><span className="keep">結果を</span><wbr/><span className="keep">台帳で</span><wbr/><span className="keep">管理する</span><wbr/><span className="keep">仕組みを</span><wbr/><span className="keep"><span className="keep"><span className="keep">組み合わせ、</span></span></span><wbr/><span className="keep">人間は</span><wbr/><span className="keep">判断だけに</span><wbr/><span className="keep">集中できる</span><wbr/><span className="keep">形に</span><wbr/><span className="keep"><span className="keep"><span className="keep">しています。</span></span></span>
             </p>
             <p className={`${body} text-smoke border-l-2 border-slate-edge pl-3`}>
-              <span className="keep">社外監査の</span><wbr/><span className="keep">役割は、</span><wbr/><span className="keep">忖度なしの</span><wbr/><span className="keep">レビューを</span><wbr/><span className="keep">担う</span><wbr/><span className="keep">独立した</span><wbr/><span className="keep">視点と</span><wbr/><span className="keep">して</span><wbr/><span className="keep">組み込んでいます。</span>
+              <span className="keep">社外監査の</span><wbr/><span className="keep">役割は、</span><wbr/><span className="keep">忖度なしの</span><wbr/><span className="keep">レビューを</span><wbr/><span className="keep">担う</span><wbr/><span className="keep">独立した</span><wbr/><span className="keep">視点と</span><wbr/><span className="keep">して</span><wbr/><span className="keep"><span className="keep">組み込んでいます。</span></span>
             </p>
           </div>
         </Reveal>
