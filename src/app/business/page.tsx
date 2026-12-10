@@ -18,8 +18,8 @@ const pillars = [
   {
     no: '柱1',
     name: '配信と現場検証',
-    desc: 'ふわっち配信とAI配信者「星宮ゆい」の運用。現場の課題を拾い、プロダクトへ還元します。動画制作パイプラインと分析基盤が、その検証を毎日回します。',
-    link: { href: 'https://yui.tagtech.jp/', label: '星宮ゆいのページ →' },
+    desc: 'ふわっち配信と、YouTube 3チャンネル（AI試食会・AI副業ラボ・星宮ゆい）の動画制作。現場の課題を拾い、プロダクトへ還元します。動画制作パイプラインと分析基盤が、その検証を毎日回します。',
+    link: { href: 'https://www.youtube.com/@aishishokukai', label: 'AI試食会を見る →' },
   },
   {
     no: '柱2',
@@ -50,10 +50,7 @@ export default function BusinessPage() {
             事業構造
           </h1>
           <p className={`${bodyLg} text-ash`}>
-            <span className="keep"><span className="keep">tagtechは</span></span><wbr/><span className="keep">3本柱で</span><wbr/><span className="keep"><span className="keep">回っています。</span></span>
-            <span className="keep">現場で</span><wbr/><span className="keep">検証し、</span>
-            <span className="keep"><span className="keep">プロダクトにし、</span></span>
-            <span className="keep">公開して</span><wbr/><span className="keep">磨く。</span>
+            <span className="keep"><span className="keep"><span className="keep">tagtechは</span></span></span><wbr/><span className="keep">3本柱で</span><wbr/><span className="keep"><span className="keep"><span className="keep">回っています。</span></span></span><wbr/><span className="keep">現場で</span><wbr/><span className="keep">検証し、</span><wbr/><span className="keep"><span className="keep"><span className="keep">プロダクトにし、</span></span></span><wbr/><span className="keep">公開して</span><wbr/><span className="keep">磨く。</span>
           </p>
         </div>
       </Reveal>
@@ -91,21 +88,10 @@ export default function BusinessPage() {
           <h2 id="loop-h" className={h2}><span className="keep">柱の</span><wbr/><span className="keep">つながり</span></h2>
           <div className={card}>
             <p className={`${body} text-ash mb-3`}>
-              <span className="keep">配信の</span><wbr/><span className="keep">現場で</span>
-              <span className="keep">「あと</span><wbr/><span className="keep">何ptか</span><wbr/><span className="keep"><span className="keep">分からない」と</span></span><wbr/><span className="keep">いう</span>
-              <span className="keep">課題に</span><wbr/><span className="keep">出会い、</span>
-              <span className="keep"><span className="keep">TagDeckが</span></span><wbr/><span className="keep"><span className="keep">生まれました。</span></span>
-              <span className="keep"><span className="keep">動画制作パイプラインと</span></span>
-              <span className="keep"><span className="keep">分析基盤は、</span></span>
-              <span className="keep">その検証を</span>
-              <span className="keep"><span className="keep">毎日回すための</span></span>
-              <span className="keep"><span className="keep">制作基盤です。</span></span>
+              <span className="keep">配信の</span><wbr/><span className="keep">現場で</span><wbr/><span className="keep">「あと</span><wbr/><span className="keep">何ptか</span><wbr/><span className="keep"><span className="keep"><span className="keep">分からない」と</span></span></span><wbr/><span className="keep">いう</span><wbr/><span className="keep">課題に</span><wbr/><span className="keep">出会い、</span><wbr/><span className="keep"><span className="keep"><span className="keep">TagDeckが</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">生まれました。</span></span></span><wbr/><span className="keep"><span className="keep">YouTubeの</span></span><wbr/><span className="keep">解</span><wbr/><span className="keep">説動画は、</span><wbr/><span className="keep"><span className="keep">AIツールの</span></span><wbr/><span className="keep">検証を</span><wbr/><span className="keep">公開する</span><wbr/><span className="keep">場です。</span><wbr/><span className="keep"><span className="keep"><span className="keep">動画制作パイプラインと</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">分析基盤は、</span></span></span><wbr/><span className="keep">その検証を</span><wbr/><span className="keep"><span className="keep"><span className="keep">毎日回すための</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">制作基盤です。</span></span></span>
             </p>
             <p className={`${body} text-ash`}>
-              <span className="keep">AI配信者</span><wbr/><span className="keep"><span className="keep">「星宮ゆい」は、</span></span>
-              <span className="keep"><span className="keep">コメント連携や</span></span><wbr/><span className="keep">SE連動と</span><wbr/><span className="keep">いった</span><wbr/><span className="keep">技術の</span><wbr/><span className="keep">実証の</span><wbr/><span className="keep">場。</span>
-              <span className="keep">占い</span><wbr/><span className="keep">サイト</span><wbr/><span className="keep"><span className="keep">「朧月」は、</span></span>
-              <span className="keep"><span className="keep">公開プロダクトと</span></span><wbr/><span className="keep">して</span><wbr/><span className="keep">日々の</span><wbr/><span className="keep">運勢と</span><wbr/><span className="keep">タロットを</span><wbr/><span className="keep"><span className="keep">提供しています。</span></span>
+              <span className="keep">AI配信者</span><wbr/><span className="keep"><span className="keep"><span className="keep">「星宮ゆい」は、</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">コメント連携や</span></span></span><wbr/><span className="keep">SE連動と</span><wbr/><span className="keep">いった</span><wbr/><span className="keep">技術の</span><wbr/><span className="keep">実証の</span><wbr/><span className="keep">場。</span><wbr/><span className="keep">占い</span><wbr/><span className="keep">サイト</span><wbr/><span className="keep"><span className="keep"><span className="keep">「朧月」は、</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">公開プロダクトと</span></span></span><wbr/><span className="keep">して</span><wbr/><span className="keep">日々の</span><wbr/><span className="keep">運勢と</span><wbr/><span className="keep">タロットを</span><wbr/><span className="keep"><span className="keep"><span className="keep">提供しています。</span></span></span>
             </p>
           </div>
         </Reveal>
@@ -118,16 +104,16 @@ export default function BusinessPage() {
             <article className={card}>
               <h3 className={`${bodyLg} font-semibold text-snow mb-2`}>TagDeck</h3>
               <p className={`${body} text-ash mb-4`}>
-                <span className="keep">ふわっちイベント作戦盤。</span><wbr/><span className="keep">オープンベータ・全機能無料。</span>
+                <span className="keep"><span className="keep">ふわっちイベント作戦盤。</span></span><wbr/><span className="keep"><span className="keep">オープンベータ・</span></span><wbr/><span className="keep"><span className="keep">全機能無料。</span></span>
               </p>
               <a href="https://tagdeck.jp/" className={linkCls}>
-                <span className="keep">TagDeckを</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
+                <span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
               </a>
             </article>
             <article className={card}>
               <h3 className={`${bodyLg} font-semibold text-snow mb-2`}>朧月</h3>
               <p className={`${body} text-ash mb-4`}>
-                <span className="keep">霞がかった</span><wbr/><span className="keep">月を</span><wbr/><span className="keep">モチーフに</span><wbr/><span className="keep">した</span><wbr/><span className="keep">日本語占い</span><wbr/><span className="keep">サービス。</span><wbr/><span className="keep">12星座別に</span><wbr/><span className="keep">総合運・恋愛運・仕事運・健康運を</span><wbr/><span className="keep">毎日</span><wbr/><span className="keep">更新し、</span><wbr/><span className="keep">タロットは</span><wbr/><span className="keep">今日の</span><wbr/><span className="keep">1枚引きから</span><wbr/><span className="keep">78枚の</span><wbr/><span className="keep">カード意味、</span><wbr/><span className="keep">有料の</span><wbr/><span className="keep">7枚引き鑑定まで</span><wbr/><span className="keep">用意しています。</span><wbr/><span className="keep">占い</span><wbr/><span className="keep">結果は</span><wbr/><span className="keep">娯楽目的の</span><wbr/><span className="keep">参考情報と</span><wbr/><span className="keep">して</span><wbr/><span className="keep">提供しています。</span>
+                <span className="keep">霞がかった</span><wbr/><span className="keep">月を</span><wbr/><span className="keep">モチーフに</span><wbr/><span className="keep">した</span><wbr/><span className="keep">日本語占い</span><wbr/><span className="keep">サービス。</span><wbr/><span className="keep">12星座別に</span><wbr/><span className="keep"><span className="keep">総合運・恋愛運・</span></span><wbr/><span className="keep"><span className="keep">仕事運・健康運を</span></span><wbr/><span className="keep">毎日</span><wbr/><span className="keep">更新し、</span><wbr/><span className="keep">タロットは</span><wbr/><span className="keep">今日の</span><wbr/><span className="keep">1枚引きから</span><wbr/><span className="keep">78枚の</span><wbr/><span className="keep"><span className="keep">カード意味、</span></span><wbr/><span className="keep">有料の</span><wbr/><span className="keep">7枚引き鑑定まで</span><wbr/><span className="keep"><span className="keep">用意しています。</span></span><wbr/><span className="keep">占い</span><wbr/><span className="keep">結果は</span><wbr/><span className="keep">娯楽目的の</span><wbr/><span className="keep">参考情報と</span><wbr/><span className="keep">して</span><wbr/><span className="keep"><span className="keep">提供しています。</span></span>
               </p>
               <a href="https://oborozuki.jp/" className={linkCls}>
                 <span className="keep">朧月を</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>

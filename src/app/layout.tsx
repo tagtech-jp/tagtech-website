@@ -11,7 +11,7 @@ const inter = Inter({
 })
 
 const SITE_DESC =
-  'tagtechは、配信者のためのAI事業。ふわっちイベント作戦盤「TagDeck」、占いサイト「朧月」、AI配信者「星宮ゆい」を、実測と数字で支えます。'
+  'tagtechは、配信者のためのAI事業。ふわっちイベント作戦盤「TagDeck」、占いサイト「朧月」、AI配信者「星宮ゆい」、YouTube動画制作を、実測と数字で支えます。'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tagtech.jp'),
@@ -65,7 +65,12 @@ const jsonLd = {
       url: 'https://tagtech.jp',
       email: 'info@tagtech.jp',
       description: SITE_DESC,
-      sameAs: ['https://x.com/tagtech_jp'],
+      sameAs: [
+        'https://x.com/tagtech_jp',
+        'https://www.youtube.com/@aishishokukai',
+        'https://www.youtube.com/@aifukugyolab1022',
+        'https://www.youtube.com/@hoshimiya_yui77',
+      ],
     },
     {
       '@type': 'WebSite',
