@@ -7,8 +7,6 @@ import { useState } from 'react'
 const links = [
   { href: '/', label: 'ホーム' },
   { href: '/tagdeck', label: 'TagDeck' },
-  { href: 'https://kobetsu.tagtech.jp/', label: '個別の数字' },
-  { href: 'https://yui.tagtech.jp/', label: '星宮ゆい' },
   { href: 'https://oborozuki.jp/', label: '朧月' },
   { href: '/business', label: '事業構造' },
   { href: '/org', label: '組織体制' },

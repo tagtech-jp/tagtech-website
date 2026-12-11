@@ -23,8 +23,8 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 
 export default function PrivacyPage() {
   return (
-    <main className="max-w-3xl mx-auto px-4 py-16">
-      <h1 className="text-display-sm leading-display-sm tracking-display-sm font-semibold text-snow mb-3">
+    <main className="max-w-3xl mx-auto px-5 sm:px-8 py-14 lg:py-24">
+      <h1 className="text-display-sm leading-[1.15] tracking-display-sm lg:text-[3.25rem] lg:leading-[1.05] font-semibold text-snow mb-3">
         <span className="keep"><span className="keep">プライバシーポリシー</span></span>
       </h1>
       <p className="text-body leading-body tracking-body text-smoke mb-10"><span className="keep keep-long"><span className="keep keep-long">最終更新日：2026年10月8日</span></span></p>
