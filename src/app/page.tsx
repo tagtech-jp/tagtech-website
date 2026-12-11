@@ -1,12 +1,65 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { loadDefaultJapaneseParser } from 'budoux'
 import { Reveal, CountUp } from '@/components/motion'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: 'tagtech | 配信者のためのAI事業',
   description:
-    'tagtechは、ふわっちイベント作戦盤「TagDeck」、占いサイト「朧月」、AI配信者「星宮ゆい」、YouTube動画制作を手がける個人事業です。配信の判断を、数字で支えます。',
+    'tagtechは、ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がける個人事業です。配信の判断を、数字で支えます。',
+}
+
+const budouxParser = loadDefaultJapaneseParser()
+
+/** BudouXで文節分割し、文節境界でのみ改行できる形で描画する。
+ *  BudouXが英単語の途中（YouTub/e等）や「」の途中で割る場合は結合し直す。 */
+function Seg({ text }: { text: string }) {
+  const raw = budouxParser.parse(text)
+  const phrases: string[] = []
+  for (const phrase of raw) {
+    const prev = phrases[phrases.length - 1]
+    const splitLatinWord =
+      prev !== undefined && /[A-Za-z0-9]$/.test(prev) && /^[A-Za-z0-9]/.test(phrase)
+    const openQuote =
+      prev !== undefined &&
+      (prev.match(/「/g)?.length ?? 0) > (prev.match(/」/g)?.length ?? 0)
+    if (splitLatinWord || openQuote) {
+      phrases[phrases.length - 1] = prev + phrase
+    } else {
+      phrases.push(phrase)
+    }
+  }
+  // 長すぎる文節は、モバイルで溢れないよう自然な切れ目（・、助詞）で二次分割する
+  const subSplit = (phrase: string): string[] => {
+    if (phrase.length <= 10) return [phrase]
+    const parts: string[] = []
+    let rest = phrase
+    while (rest.length > 10) {
+      const window = rest.slice(0, 11)
+      let cut = Math.max(window.lastIndexOf('・'), window.lastIndexOf('、'))
+      if (cut < 2) {
+        const m = window.match(/^.*[はがをにのでとへも]/)
+        cut = m ? m[0].length - 1 : -1
+      }
+      if (cut < 2) break
+      parts.push(rest.slice(0, cut + 1))
+      rest = rest.slice(cut + 1)
+    }
+    parts.push(rest)
+    return parts
+  }
+  const finalPhrases = phrases.flatMap(subSplit)
+  return (
+    <>
+      {finalPhrases.map((phrase, i) => (
+        <span key={i}>
+          <span className="keep">{phrase}</span>
+          {i < finalPhrases.length - 1 && <wbr />}
+        </span>
+      ))}
+    </>
+  )
 }
 
 const jsonLd = {
@@ -21,6 +74,14 @@ const jsonLd = {
       description:
         'ふわっちイベント作戦盤。目標ポイント・順位・残り時間から「あと何pt・どのペースか」を一目で示し、ペース分析・ボーダーライン予測・リスナー貢献・ライバル分析までを支援します。',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
+      publisher: { '@id': 'https://tagtech.jp/#org' },
+    },
+    {
+      '@type': 'WebSite',
+      name: '個別の数字',
+      url: 'https://kobetsu.tagtech.jp',
+      description:
+        '決算発表と開示書類（EDINET・SEC EDGAR）のXBRL数字を、同業他社との並置とチャートで整理する情報サイト。出典と算式を明記し、投資助言ではなく事実の提示に徹します。',
       publisher: { '@id': 'https://tagtech.jp/#org' },
     },
     {
@@ -78,10 +139,63 @@ function NextCue({ href, label }: { href: string; label: string }) {
 }
 
 const stats = [
-  { to: 2, suffix: '', label: '公開中のプロダクト' },
-  { to: 3, suffix: '', label: 'YouTubeチャンネル' },
+  { to: 3, suffix: '', label: '公開中のプロダクト' },
+  { to: 4, suffix: '', label: 'YouTubeチャンネル' },
   { to: 15, suffix: '', label: '競合チャンネルを日次計測' },
   { to: 30, suffix: '秒', label: 'で試せるTagDeckデモ' },
+]
+
+const pillars = [
+  {
+    name: '個別の数字',
+    tagline: '決算XBRLの数字を並べる情報サイト',
+    status: '公開中',
+    desc: '決算発表と開示書類（EDINET・SEC EDGAR）のXBRL数字を、同業他社との並置とチャートで整理します。出典と算式を明記し、投資助言ではなく事実の提示に徹します。',
+    links: [
+      { label: 'サイトを見る', href: 'https://kobetsu.tagtech.jp/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@kobetsu_no_suuji' },
+      { label: 'note', href: 'https://note.com/kobetsu_no_suuji' },
+    ],
+  },
+  {
+    name: '星宮ゆい',
+    tagline: 'AI配信者',
+    status: 'YouTube公開中・配信準備中',
+    desc: '銀髪ツインテールのAI配信者が、関西弁でスイーツ・邦楽ロック・最新ニュースを語ります。YouTubeで動画を公開中で、ライブ配信の準備を進めています。',
+    links: [
+      { label: '星宮ゆいのページ', href: 'https://yui.tagtech.jp/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@hoshimiya_yui77' },
+    ],
+  },
+  {
+    name: 'TagDeck',
+    tagline: 'ふわっちイベント作戦盤',
+    status: 'オープンベータ・無料',
+    desc: 'イベントの「あと何pt・どのペースか」を一目で示す作戦盤。ペース分析やボーダーライン予測、リスナー貢献の集計まで、配信の判断を数字で支えます。',
+    links: [
+      { label: 'TagDeckを開く', href: 'https://tagdeck.jp/' },
+      { label: '機能の詳細', href: '/tagdeck' },
+    ],
+  },
+]
+
+const kobetsuFeatures = [
+  {
+    title: '同業並置',
+    desc: '営業利益率・ROE・自己資本比率など核指標9件を、同業の中央値・四分位レンジと並べて表示。数値の大小は優劣を示しません。',
+  },
+  {
+    title: '5期推移チャート',
+    desc: '売上・利益・キャッシュフローと各指標の通期推移をチャート化。セグメント別の売上・利益率の内訳も見られます。',
+  },
+  {
+    title: '解説カード',
+    desc: 'セグメント別利益率、営業CFと純利益の比率、運転資本の回転日数、総還元率を「事実→同業並置→読み方→出典」の形で整理します。',
+  },
+  {
+    title: '出典と算式の明記',
+    desc: 'すべての数値に取得元の書類名・提出日・算式を付けます。開示書類の一次情報だけを使い、株価は表示しません。',
+  },
 ]
 
 const ticker = [
@@ -94,6 +208,9 @@ const ticker = [
   'what-ifシミュレーション',
   '離脱シグナル',
   'SE自動割り当て',
+  '決算XBRLの同業並置',
+  '5期推移チャート',
+  '出典と算式の明記',
   '12星座の運勢ランキング',
   'タロット78枚の意味',
   'AI配信者 星宮ゆい',
@@ -146,6 +263,12 @@ const channels = [
     href: 'https://www.youtube.com/@hoshimiya_yui77',
     desc: 'AI配信者・星宮ゆいの専用チャンネル。スイーツ深掘り、邦楽ロック解説、最新ニュース解説を制作中。',
   },
+  {
+    name: '個別の数字│決算XBRL',
+    handle: '@kobetsu_no_suuji',
+    href: 'https://www.youtube.com/@kobetsu_no_suuji',
+    desc: '決算発表と開示書類の数字を、出典つきで並べるチャンネル。売買判断はせず、数字の提示と読み方の一般論のみを伝えます。',
+  },
 ]
 
 const pipeline = [
@@ -195,7 +318,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200}>
             <p className="text-subheading leading-subheading tracking-subheading text-ash max-w-2xl mx-auto lg:mx-0 mb-10">
-              <span className="keep"><span className="keep"><span className="keep">tagtechは、</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">ふわっちイベント作戦盤</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">「TagDeck」を</span></span></span><wbr/><span className="keep">中心に、</span><wbr/><span className="keep">占い</span><wbr/><span className="keep">サイト</span><wbr/><span className="keep">「朧月」、</span><wbr/><span className="keep">AI配信者</span><wbr/><span className="keep"><span className="keep"><span className="keep">「星宮ゆい」、</span></span></span><wbr/><span className="keep">YouTube動画制作までを</span><wbr/><span className="keep">一人で回す</span><wbr/><span className="keep"><span className="keep"><span className="keep">個人事業です。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">感覚ではなく、</span></span></span><wbr/><span className="keep">実測と</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">作ります。</span>
+              <Seg text="tagtechは、ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作までを一人で回す個人事業です。感覚ではなく、実測と数字で作ります。" />
             </p>
           </Reveal>
           <Reveal delay={300}>
@@ -203,8 +326,11 @@ export default function Home() {
               <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary} w-full sm:w-auto`}>
                 <span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">30秒で</span><wbr/><span className="keep">試す →</span>
               </a>
-              <a href="#products" className={`${body} ${btnGhost} w-full sm:w-auto`}>
-                <span className="keep"><span className="keep">プロダクトを</span></span><wbr/><span className="keep">見る</span>
+              <a href="https://kobetsu.tagtech.jp/" className={`${body} ${btnGhost} w-full sm:w-auto`}>
+                <Seg text="個別の数字を見る" />
+              </a>
+              <a href="#pillars" className={`${body} ${btnGhost} w-full sm:w-auto`}>
+                <Seg text="3つの柱を見る" />
               </a>
             </div>
           </Reveal>
@@ -224,10 +350,63 @@ export default function Home() {
             </dl></div>
           </Reveal></div>
           <div className="mt-12 lg:mt-16 text-center">
-            <a href="#products" className={`${body} text-smoke hover:text-snow transition-colors`}>
-              <span className="keep">まず</span><wbr/><span className="keep"><span className="keep">プロダクトから</span></span> <span className="cue-bounce inline-block">↓</span>
+            <a href="#pillars" className={`${body} text-smoke hover:text-snow transition-colors`}>
+              <Seg text="まず、3つの柱から" /> <span className="cue-bounce inline-block">↓</span>
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* ---------- Pillars ---------- */}
+      <section id="pillars" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
+        <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
+          <Reveal>
+            <Eyebrow>Pillars</Eyebrow>
+            <SectionTitle>
+              <Seg text="tagtechの3つの柱" />
+            </SectionTitle>
+            <SectionLead>
+              <Seg text="配信の現場、決算の数字、AI配信者。tagtechはこの3つを柱に、判断を数字で支えます。" />
+            </SectionLead>
+          </Reveal>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {pillars.map(({ name, tagline, status, desc, links }, i) => (
+              <Reveal key={name} delay={i * 80}>
+                <article className={`${card} h-full flex flex-col`}>
+                  <div className="flex items-center justify-between gap-3 mb-3">
+                    <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow">
+                      <Seg text={name} />
+                    </h3>
+                    <span className={`${chip} text-snow bg-electric-iris/20 shrink-0`}>
+                      <Seg text={status} />
+                    </span>
+                  </div>
+                  <p className={`${body} font-medium text-electric-iris mb-3`}>
+                    <Seg text={tagline} />
+                  </p>
+                  <p className={`${body} text-ash mb-5`}>
+                    <Seg text={desc} />
+                  </p>
+                  <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2">
+                    {links.map(({ label, href }) =>
+                      href.startsWith('/') ? (
+                        <Link key={href} href={href} className={link}>
+                          <Seg text={`${label} →`} />
+                        </Link>
+                      ) : (
+                        <a key={href} href={href} className={link}>
+                          <Seg text={`${label} →`} />
+                        </a>
+                      ),
+                    )}
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          <NextCue href="#products" label="次は、プロダクトの詳細" />
         </div>
       </section>
 
@@ -255,7 +434,7 @@ export default function Home() {
               <span className="keep">プロダクト</span>
             </SectionTitle>
             <SectionLead>
-              <span className="keep">公開中の</span><wbr/><span className="keep">2つと、</span><wbr/><span className="keep">開発予定の</span><wbr/><span className="keep">1つ。</span><wbr/><span className="keep">どれも</span><wbr/><span className="keep">「判断を</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">支える」が</span><wbr/><span className="keep">軸です。</span>
+              <Seg text="公開中の3つと、開発予定の1つ。どれも「判断を数字で支える」が軸です。" />
             </SectionLead>
           </Reveal>
 
@@ -275,8 +454,12 @@ export default function Home() {
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5 mb-6 lg:mb-8">
                 {tagdeckFeatures.map(({ title, desc }) => (
                   <div key={title} className="rounded-lg border border-slate-edge bg-void/40 p-4 lg:p-5">
-                    <h4 className={`${body} font-semibold text-snow mb-1`}>{title}</h4>
-                    <p className="text-caption leading-caption tracking-caption text-ash">{desc}</p>
+                    <h4 className={`${body} font-semibold text-snow mb-1`}>
+                      <Seg text={title} />
+                    </h4>
+                    <p className="text-caption leading-caption tracking-caption text-ash">
+                      <Seg text={desc} />
+                    </p>
                   </div>
                 ))}
               </div>
@@ -298,6 +481,54 @@ export default function Home() {
                 <Link href="/tagdeck" className={`${body} ${btnGhost} w-full sm:w-auto`}>
                   機能の詳細
                 </Link>
+              </div>
+            </article>
+          </Reveal>
+
+          {/* 個別の数字 */}
+          <Reveal>
+            <article className={`${card} mb-6 lg:mb-8 lg:p-10`}>
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h3 className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow">
+                  <Seg text="個別の数字" />{' '}
+                  <span className="text-ash font-medium">
+                    <Seg text="— 決算XBRL情報サイト" />
+                  </span>
+                </h3>
+                <span className={`${chip} text-snow bg-electric-iris/20`}>
+                  <Seg text="公開中・無料" />
+                </span>
+              </div>
+              <p className={`${bodyLg} text-ash mb-6`}>
+                <Seg text="決算発表と開示書類（EDINET・SEC EDGAR）のXBRL数字を、同業他社との並置とチャートで整理する情報サイトです。銘柄ごとに核指標・5期推移・解説カードを並べ、すべての数値に出典と算式を明記します。" />
+              </p>
+              <div className="grid sm:grid-cols-2 gap-4 lg:gap-5 mb-6 lg:mb-8">
+                {kobetsuFeatures.map(({ title, desc }) => (
+                  <div key={title} className="rounded-lg border border-slate-edge bg-void/40 p-4 lg:p-5">
+                    <h4 className={`${body} font-semibold text-snow mb-1`}>
+                      <Seg text={title} />
+                    </h4>
+                    <p className="text-caption leading-caption tracking-caption text-ash">
+                      <Seg text={desc} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className="rounded-lg border border-slate-edge bg-void/40 p-4 lg:p-6 mb-6 lg:mb-8">
+                <p className={`${body} text-ash`}>
+                  <Seg text="本サイトは開示数値の整理であり、投資判断の推奨ではありません。売買の判断は扱わず、数字の提示と読み方の一般論のみをお伝えします。" />
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                <a href="https://kobetsu.tagtech.jp/" className={`${body} ${btnPrimary} w-full sm:w-auto`}>
+                  <Seg text="個別の数字を開く →" />
+                </a>
+                <a href="https://www.youtube.com/@kobetsu_no_suuji" className={`${body} ${btnGhost} w-full sm:w-auto`}>
+                  <Seg text="YouTubeで見る" />
+                </a>
+                <a href="https://note.com/kobetsu_no_suuji" className={`${body} ${btnGhost} w-full sm:w-auto`}>
+                  <Seg text="noteを読む" />
+                </a>
               </div>
             </article>
           </Reveal>
@@ -372,7 +603,7 @@ export default function Home() {
             </article>
           </Reveal>
 
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {channels.map(({ name, handle, href, desc }, i) => (
               <Reveal key={handle} delay={i * 80}>
                 <article className={`${card} card-flex h-full`}>
@@ -380,7 +611,9 @@ export default function Home() {
                     {name}
                   </h3>
                   <p className="text-caption leading-caption tracking-caption text-electric-iris mb-3">{handle}</p>
-                  <p className={`${body} text-ash mb-4`}>{desc}</p>
+                  <p className={`${body} text-ash mb-4`}>
+                    <Seg text={desc} />
+                  </p>
                   <a href={href} className={`${link} card-link`}>
                     <span className="keep"><span className="keep">YouTubeで</span></span><wbr/><span className="keep">見る</span><wbr/><span className="keep"> →</span>
                   </a>
@@ -410,7 +643,7 @@ export default function Home() {
                 <span className="keep"><span className="keep">動画制作パイプライン</span></span>
               </h3>
               <p className={`${body} text-ash mb-6`}>
-                <span className="keep">台本から</span><wbr/><span className="keep">投稿までを</span><wbr/><span className="keep">自動化し、</span><wbr/><span className="keep">3チャンネル分の</span><wbr/><span className="keep"><span className="keep">Shortsと</span></span><wbr/><span className="keep">長尺を</span><wbr/><span className="keep">毎日</span><wbr/><span className="keep"><span className="keep"><span className="keep">制作しています。</span></span></span><wbr/><span className="keep">品質は</span><wbr/><span className="keep"><span className="keep"><span className="keep">「安っぽくならない」を</span></span></span><wbr/><span className="keep">基準に、</span><wbr/><span className="keep">機械QAで</span><wbr/><span className="keep">守ります。</span>
+                <span className="keep">台本から</span><wbr/><span className="keep">投稿までを</span><wbr/><span className="keep">自動化し、</span><wbr/><span className="keep">4チャンネル分の</span><wbr/><span className="keep"><span className="keep">Shortsと</span></span><wbr/><span className="keep">長尺を</span><wbr/><span className="keep">毎日</span><wbr/><span className="keep"><span className="keep"><span className="keep">制作しています。</span></span></span><wbr/><span className="keep">品質は</span><wbr/><span className="keep"><span className="keep"><span className="keep">「安っぽくならない」を</span></span></span><wbr/><span className="keep">基準に、</span><wbr/><span className="keep">機械QAで</span><wbr/><span className="keep">守ります。</span>
               </p>
               <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
                 {pipeline.map(({ step, desc }, i) => (
@@ -418,8 +651,12 @@ export default function Home() {
                     <p className="text-caption leading-caption tracking-caption text-electric-iris font-semibold mb-1">
                       STEP {i + 1}
                     </p>
-                    <h4 className={`${body} font-semibold text-snow mb-1`}>{step}</h4>
-                    <p className="text-caption leading-caption tracking-caption text-ash">{desc}</p>
+                    <h4 className={`${body} font-semibold text-snow mb-1`}>
+                      <Seg text={step} />
+                    </h4>
+                    <p className="text-caption leading-caption tracking-caption text-ash">
+                      <Seg text={desc} />
+                    </p>
                     {i < pipeline.length - 1 && (
                       <span aria-hidden="true" className="hidden lg:block absolute top-1/2 -right-3 text-electric-iris">
                         →
@@ -438,7 +675,7 @@ export default function Home() {
                   <span className="keep">配信・</span><wbr/><span className="keep"><span className="keep">YouTube分析基盤</span></span>
                 </h3>
                 <p className={`${body} text-ash`}>
-                  <span className="keep"><span className="keep"><span className="keep">ふわっち配信の</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">順位・ボーダー・</span></span><wbr/><span className="keep"><span className="keep">バトル結果を</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">自動集計し、</span></span></span><wbr/><span className="keep">配信後に</span><wbr/><span className="keep"><span className="keep"><span className="keep">レポート化。</span></span></span><wbr/><span className="keep"><span className="keep">YouTubeは</span></span><wbr/><span className="keep"><span className="keep">自チャンネル3つと</span></span><wbr/><span className="keep"><span className="keep"><span className="keep">競合15チャンネルを</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">日次計測し、</span></span></span><wbr/><span className="keep">伸びた</span><wbr/><span className="keep">型を</span><wbr/><span className="keep">制作標準へ</span><wbr/><span className="keep"><span className="keep"><span className="keep">反映します。</span></span></span>
+                  <span className="keep"><span className="keep"><span className="keep">ふわっち配信の</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">順位・ボーダー・</span></span><wbr/><span className="keep"><span className="keep">バトル結果を</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">自動集計し、</span></span></span><wbr/><span className="keep">配信後に</span><wbr/><span className="keep"><span className="keep"><span className="keep">レポート化。</span></span></span><wbr/><span className="keep"><span className="keep">YouTubeは</span></span><wbr/><span className="keep"><span className="keep">自チャンネル4つと</span></span><wbr/><span className="keep"><span className="keep"><span className="keep">競合15チャンネルを</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">日次計測し、</span></span></span><wbr/><span className="keep">伸びた</span><wbr/><span className="keep">型を</span><wbr/><span className="keep">制作標準へ</span><wbr/><span className="keep"><span className="keep"><span className="keep">反映します。</span></span></span>
                 </p>
               </article>
             </Reveal>
@@ -488,7 +725,7 @@ export default function Home() {
                 <span className="keep"><span className="keep"><span className="keep">オープンベータ期間中は</span></span></span><wbr/><span className="keep grad-text">全機能無料</span>
               </p>
               <p className={`${body} text-ash mb-6`}>
-                <span className="keep"><span className="keep"><span className="keep">TagDeckは</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">現在オープンベータで</span></span><wbr/><span className="keep">、</span></span><wbr/><span className="keep">すべての</span><wbr/><span className="keep">機能を</span><wbr/><span className="keep">無料で</span><wbr/><span className="keep"><span className="keep"><span className="keep">公開しています。</span></span></span><wbr/><span className="keep">朧月の</span><wbr/><span className="keep">星座運勢と</span><wbr/><span className="keep"><span className="keep"><span className="keep">基本タロットは</span></span></span><wbr/><span className="keep">無料です。</span><wbr/><span className="keep"><span className="keep"><span className="keep">有料プランは</span></span></span><wbr/><span className="keep">内容が</span><wbr/><span className="keep">固まり</span><wbr/><span className="keep">次第、</span><wbr/><span className="keep">この</span><wbr/><span className="keep">ページで</span><wbr/><span className="keep"><span className="keep"><span className="keep">案内します。</span></span></span>
+                <span className="keep"><span className="keep"><span className="keep">TagDeckは</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">現在オープンベータで</span></span><wbr/><span className="keep">、</span></span><wbr/><span className="keep">すべての</span><wbr/><span className="keep">機能を</span><wbr/><span className="keep">無料で</span><wbr/><span className="keep"><span className="keep"><span className="keep">公開しています。</span></span></span><wbr/><span className="keep">朧月の</span><wbr/><span className="keep">星座運勢と</span><wbr/><span className="keep"><span className="keep"><span className="keep">基本タロットは</span></span></span><wbr/><span className="keep">無料です。</span><wbr/><Seg text="個別の数字の銘柄ページも無料で公開しています。" /><wbr/><span className="keep"><span className="keep"><span className="keep">有料プランは</span></span></span><wbr/><span className="keep">内容が</span><wbr/><span className="keep">固まり</span><wbr/><span className="keep">次第、</span><wbr/><span className="keep">この</span><wbr/><span className="keep">ページで</span><wbr/><span className="keep"><span className="keep"><span className="keep">案内します。</span></span></span>
               </p>
               <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary} w-full sm:w-auto`}>
                 <span className="keep">無料で</span><wbr/><span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">試す →</span>
