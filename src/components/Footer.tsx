@@ -15,7 +15,7 @@ const cols = [
       { href: 'https://yui.tagtech.jp/', label: '星宮ゆい' },
       { href: 'https://www.youtube.com/@aishishokukai', label: 'AI試食会' },
       { href: 'https://www.youtube.com/@aifukugyolab1022', label: 'AI副業ラボ' },
-      { href: 'https://urakick.tagtech.jp/', label: '裏キック団 公式サイト' },
+      { href: 'https://urakick.vercel.app/', label: '裏キック団 公式サイト' },
     ],
   },
   {
@@ -33,8 +33,8 @@ const cols = [
 export default function Footer() {
   return (
     <footer className="border-t border-slate-edge bg-void mt-auto">
-      <div className="max-w-[var(--page-max-width)] mx-auto px-4 py-12">
-        <div className="grid gap-10 md:grid-cols-[1fr_auto_auto_auto] mb-10">
+      <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-16">
+        <div className="grid gap-10 md:grid-cols-[1fr_auto_auto_auto] lg:gap-16 mb-10">
           <div>
             <p className="font-semibold text-subheading leading-subheading tracking-subheading text-snow mb-2">
               tagtech

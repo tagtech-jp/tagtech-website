@@ -76,7 +76,7 @@ const btnPrimary =
 
 export default function TagDeckPage() {
   return (
-    <main className="max-w-[var(--page-max-width)] mx-auto px-4 py-16">
+    <main className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10 py-14 lg:py-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -86,7 +86,7 @@ export default function TagDeckPage() {
       <Reveal>
         <div className="mb-20 text-center">
           <p className={`${body} font-medium text-electric-iris mb-3`}><span className="keep"><span className="keep">ふわっちイベント作戦盤</span></span></p>
-          <h1 className="text-display-sm leading-display-sm tracking-display-sm font-semibold text-snow mb-4">
+          <h1 className="text-display-sm leading-[1.15] tracking-display-sm lg:text-[3.25rem] lg:leading-[1.05] font-semibold text-snow mb-4">
             TagDeck
           </h1>
           <p className={`${bodyLg} text-ash max-w-2xl mx-auto mb-8`}>

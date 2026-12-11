@@ -17,8 +17,8 @@ const link = 'text-electric-iris underline-offset-4 hover:underline'
 
 export default function AboutPage() {
   return (
-    <main className="max-w-3xl mx-auto px-4 py-16">
-      <h1 className="text-display-sm leading-display-sm tracking-display-sm font-semibold text-snow mb-8">About</h1>
+    <main className="max-w-3xl mx-auto px-5 sm:px-8 py-14 lg:py-24">
+      <h1 className="text-display-sm leading-[1.15] tracking-display-sm lg:text-[3.25rem] lg:leading-[1.05] font-semibold text-snow mb-8">About</h1>
 
       <section className="mb-10">
         <h2 className={`${h2} mb-3`}>ミッション</h2>
