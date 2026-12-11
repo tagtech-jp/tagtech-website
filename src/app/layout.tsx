@@ -11,7 +11,7 @@ const inter = Inter({
 })
 
 const SITE_DESC =
-  'tagtechは、配信者のためのAI事業。ふわっちイベント作戦盤「TagDeck」、占いサイト「朧月」、AI配信者「星宮ゆい」、YouTube動画制作を、実測と数字で支えます。'
+  'tagtechは、配信者のためのAI事業。ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を、実測と数字で支えます。'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tagtech.jp'),
