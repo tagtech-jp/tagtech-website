@@ -45,10 +45,10 @@ const rowBorder = 'border-b border-slate-edge'
 
 export default function OrgPage() {
   return (
-    <main className="max-w-[var(--page-max-width)] mx-auto px-4 py-16">
+    <main className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10 py-14 lg:py-20">
       <Reveal>
         <div className="mb-10">
-          <h1 className="text-display-sm leading-display-sm tracking-display-sm font-semibold text-snow mb-3">
+          <h1 className="text-display-sm leading-[1.15] tracking-display-sm lg:text-[3.25rem] lg:leading-[1.05] font-semibold text-snow mb-3">
             <span className="keep"><span className="keep">AIエージェント組織図</span></span>
           </h1>
           <p className="text-body-lg leading-body-lg tracking-body-lg text-ash">

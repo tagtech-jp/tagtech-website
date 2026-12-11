@@ -43,10 +43,10 @@ const linkCls = `${body} text-electric-iris underline-offset-4 hover:underline`
 
 export default function BusinessPage() {
   return (
-    <main className="max-w-[var(--page-max-width)] mx-auto px-4 py-16">
+    <main className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10 py-14 lg:py-20">
       <Reveal>
         <div className="mb-12">
-          <h1 className="text-display-sm leading-display-sm tracking-display-sm font-semibold text-snow mb-3">
+          <h1 className="text-display-sm leading-[1.15] tracking-display-sm lg:text-[3.25rem] lg:leading-[1.05] font-semibold text-snow mb-3">
             事業構造
           </h1>
           <p className={`${bodyLg} text-ash`}>
