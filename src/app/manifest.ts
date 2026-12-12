@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'tagtech',
     short_name: 'tagtech',
     description:
-      'tagtechは、配信者のためのAI事業。配信の判断を、数字で支えます。',
+      'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。AIで面倒を引き受けて、楽しい時間を取り戻すプロダクトを作ります。',
     start_url: '/',
     display: 'standalone',
     background_color: '#090a0c',

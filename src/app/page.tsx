@@ -5,9 +5,9 @@ import { Reveal, CountUp } from '@/components/motion'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
-  title: 'tagtech | 配信者のためのAI事業',
+  title: 'tagtech | AIと一緒に、楽しい毎日を。',
   description:
-    'tagtechは、ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がける個人事業です。配信の判断を、数字で支えます。',
+    'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。',
 }
 
 const budouxParser = loadDefaultJapaneseParser()
@@ -308,17 +308,17 @@ export default function Home() {
         <div className="relative max-w-[var(--page-max-width)] mx-auto"><div className="grid lg:grid-cols-[1.12fr_0.88fr] lg:gap-16 lg:items-center"><div className="text-center lg:text-left">
           <Reveal>
             <p className={`${body} font-medium text-electric-iris mb-4`}>
-              <span className="keep">配信者の</span><wbr/><span className="keep">ための</span><wbr/><span className="keep">AI事業</span>
+              <span className="keep">AIで</span><wbr/><span className="keep">楽しい</span><wbr/><span className="keep">暮らしを</span><wbr/><span className="keep">作る</span><wbr/><span className="keep">個人事業</span>
             </p>
           </Reveal>
           <Reveal delay={100}>
-            <h1 className="text-display-sm leading-[1.18] tracking-display-sm md:text-display md:leading-[1.08] md:tracking-display font-semibold text-snow mb-6">
-              <span className="keep">配信の</span><wbr/><span className="keep">判断を、</span><wbr/><span className="keep grad-text"><span className="keep">数字で</span><wbr/><span className="keep">支える。</span></span>
+            <h1 className="text-display-sm leading-[1.18] tracking-display-sm md:text-display md:leading-[1.08] md:tracking-display font-semibold text-snow mb-6 [text-wrap:balance]">
+              <span className="keep">AIと</span><wbr/><span className="keep">一緒に、</span><wbr/><span className="keep grad-text"><span className="keep">楽しい</span><wbr/><span className="keep">毎日を。</span></span>
             </h1>
           </Reveal>
           <Reveal delay={200}>
             <p className="text-subheading leading-subheading tracking-subheading text-ash max-w-2xl mx-auto lg:mx-0 mb-10">
-              <Seg text="tagtechは、ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作までを一人で回す個人事業です。感覚ではなく、実測と数字で作ります。" />
+              <Seg text="配信も、占いも、数字の整理も。tagtechは、ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、AIで面倒を引き受けて、楽しい時間を取り戻すためのプロダクトを作っています。" />
             </p>
           </Reveal>
           <Reveal delay={300}>

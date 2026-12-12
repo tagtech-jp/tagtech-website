@@ -40,7 +40,7 @@ export default function Footer() {
               tagtech
             </p>
             <p className="text-body leading-body tracking-body text-smoke max-w-xs">
-              配信者のためのAI事業。配信の判断を、数字で支えます。
+              <span className="keep">AIと</span><wbr/><span className="keep">一緒に、</span><wbr/><span className="keep">楽しい</span><wbr/><span className="keep">毎日を。</span><wbr/><span className="keep">AIで</span><wbr/><span className="keep">面倒を</span><wbr/><span className="keep">引き受けて、</span><wbr/><span className="keep">楽しい</span><wbr/><span className="keep">時間を</span><wbr/><span className="keep">取り戻す</span><wbr/><span className="keep">プロダクトを</span><wbr/><span className="keep">作っています。</span>
             </p>
           </div>
           {cols.map(({ title, items }) => (

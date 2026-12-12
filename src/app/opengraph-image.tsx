@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const dynamic = 'force-static'
-export const alt = 'tagtech — 配信者のためのAI事業'
+export const alt = 'tagtech — AIと一緒に、楽しい毎日を。'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -40,13 +40,13 @@ export default async function OgImage() {
       >
         <div style={{ fontSize: 110, fontWeight: 700, letterSpacing: -2 }}>tagtech</div>
         <div style={{ fontSize: 42, fontWeight: 700, marginTop: 24, color: '#e5e5e7' }}>
-          配信者のためのAI事業
+          AIと一緒に、楽しい毎日を。
         </div>
         <div style={{ fontSize: 42, fontWeight: 700, marginTop: 12, color: '#8fb0ec' }}>
-          配信の判断を、数字で支える。
+          AIで面倒を引き受けて、楽しい時間を取り戻す。
         </div>
         <div style={{ fontSize: 30, marginTop: 64, color: '#95979e' }}>
-          TagDeck / 朧月 / 星宮ゆい
+          個別の数字 / 星宮ゆい / TagDeck
         </div>
       </div>
     ),
