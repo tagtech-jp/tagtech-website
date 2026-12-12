@@ -11,12 +11,12 @@ const inter = Inter({
 })
 
 const SITE_DESC =
-  'tagtechは、配信者のためのAI事業。ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を、実測と数字で支えます。'
+  'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tagtech.jp'),
   title: {
-    default: 'tagtech | 配信者のためのAI事業',
+    default: 'tagtech | AIと一緒に、楽しい毎日を。',
     template: '%s | tagtech',
   },
   description: SITE_DESC,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     'tagtech',
   ],
   openGraph: {
-    title: 'tagtech | 配信者のためのAI事業',
+    title: 'tagtech | AIと一緒に、楽しい毎日を。',
     description: SITE_DESC,
     url: 'https://tagtech.jp',
     siteName: 'tagtech',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'tagtech | 配信者のためのAI事業',
+    title: 'tagtech | AIと一緒に、楽しい毎日を。',
     description: SITE_DESC,
   },
   robots: {
