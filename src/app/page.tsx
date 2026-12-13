@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: 'tagtech | AIと一緒に、楽しい毎日を。',
   description:
-    'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。',
+    'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。',
 }
 
 const budouxParser = loadDefaultJapaneseParser()
@@ -154,17 +154,18 @@ const pillars = [
     links: [
       { label: 'サイトを見る', href: 'https://kobetsu.tagtech.jp/' },
       { label: 'YouTube', href: 'https://www.youtube.com/@kobetsu_no_suuji' },
-      { label: 'note', href: 'https://note.com/kobetsu_no_suuji' },
+      { label: 'note', href: 'https://note.com/hoshimiya_yui77' },
     ],
   },
   {
     name: '星宮ゆい',
-    tagline: 'AI配信者',
+    tagline: '金融YouTuber',
     status: 'YouTube公開中・配信準備中',
-    desc: '銀髪ツインテールのAI配信者が、関西弁でスイーツ・邦楽ロック・最新ニュースを語ります。YouTubeで動画を公開中で、ライブ配信の準備を進めています。',
+    desc: '銀髪ツインテールの金融YouTuberが、関西弁でスイーツ・邦楽ロック・最新ニュースを語ります。YouTubeで動画を公開中で、ライブ配信の準備を進めています。',
     links: [
       { label: '星宮ゆいのページ', href: 'https://yui.tagtech.jp/' },
       { label: 'YouTube', href: 'https://www.youtube.com/@hoshimiya_yui77' },
+      { label: 'noteで読む🌰', href: 'https://note.com/hoshimiya_yui77' },
     ],
   },
   {
@@ -213,7 +214,7 @@ const ticker = [
   '出典と算式の明記',
   '12星座の運勢ランキング',
   'タロット78枚の意味',
-  'AI配信者 星宮ゆい',
+  '金融YouTuber 星宮ゆい',
   '動画制作パイプライン',
 ]
 
@@ -261,7 +262,7 @@ const channels = [
     name: '星宮ゆい',
     handle: '@hoshimiya_yui77',
     href: 'https://www.youtube.com/@hoshimiya_yui77',
-    desc: 'AI配信者・星宮ゆいの専用チャンネル。スイーツ深掘り、邦楽ロック解説、最新ニュース解説を制作中。',
+    desc: '金融YouTuber・星宮ゆいの専用チャンネル。スイーツ深掘り、邦楽ロック解説、最新ニュース解説を制作中。',
   },
   {
     name: '個別の数字│決算XBRL',
@@ -318,7 +319,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200}>
             <p className="text-subheading leading-subheading tracking-subheading text-ash max-w-2xl mx-auto lg:mx-0 mb-10">
-              <Seg text="配信も、占いも、数字の整理も。tagtechは、ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、AI配信者「星宮ゆい」を柱に、AIで面倒を引き受けて、楽しい時間を取り戻すためのプロダクトを作っています。" />
+              <Seg text="配信も、占いも、数字の整理も。tagtechは、ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、AIで面倒を引き受けて、楽しい時間を取り戻すためのプロダクトを作っています。" />
             </p>
           </Reveal>
           <Reveal delay={300}>
@@ -366,7 +367,7 @@ export default function Home() {
               <Seg text="tagtechの3つの柱" />
             </SectionTitle>
             <SectionLead>
-              <Seg text="配信の現場、決算の数字、AI配信者。tagtechはこの3つを柱に、判断を数字で支えます。" />
+              <Seg text="配信の現場、決算の数字、金融YouTuber。tagtechはこの3つを柱に、判断を数字で支えます。" />
             </SectionLead>
           </Reveal>
 
@@ -526,7 +527,7 @@ export default function Home() {
                 <a href="https://www.youtube.com/@kobetsu_no_suuji" className={`${body} ${btnGhost} w-full sm:w-auto`}>
                   <Seg text="YouTubeで見る" />
                 </a>
-                <a href="https://note.com/kobetsu_no_suuji" className={`${body} ${btnGhost} w-full sm:w-auto`}>
+                <a href="https://note.com/hoshimiya_yui77" className={`${body} ${btnGhost} w-full sm:w-auto`}>
                   <Seg text="noteを読む" />
                 </a>
               </div>
@@ -589,7 +590,7 @@ export default function Home() {
           <Reveal>
             <article className={`${card} mb-6 lg:mb-8 text-center lg:text-left lg:p-10`}><div className="lg:grid lg:grid-cols-[1fr_auto] lg:gap-12 lg:items-center"><div>
               <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow mb-3">
-                <span className="keep"><span className="keep">AI配信者プロジェクト</span></span><wbr/><span className="keep"><span className="keep">「星宮ゆい」</span></span>
+                <span className="keep"><span className="keep">金融YouTuberプロジェクト</span></span><wbr/><span className="keep"><span className="keep">「星宮ゆい」</span></span>
               </h3>
               <p className={`${body} text-ash mb-3`}>
                 <span className="keep"><span className="keep"><span className="keep">銀髪ツインテールの</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">AIキャラクターが</span></span><wbr/><span className="keep">、</span></span><wbr/><span className="keep">関西弁で</span><wbr/><span className="keep"><span className="keep"><span className="keep">コメント雑談を</span></span></span><wbr/><span className="keep">する</span><wbr/><span className="keep"><span className="keep"><span className="keep">配信プロジェクト。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">推しスイーツ1位は</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">モンブラン🌰</span></span></span>

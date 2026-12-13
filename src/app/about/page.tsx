@@ -52,7 +52,7 @@ export default function AboutPage() {
           <div className="flex gap-6">
             <dt className="w-28 shrink-0 text-smoke">事業内容</dt>
             <dd className="text-snow">
-              <span className="keep"><span className="keep">配信者向けAIツール</span></span><wbr/><span className="keep"><span className="keep">「TagDeck」の</span></span><wbr/><span className="keep"><span className="keep">開発・運営、</span></span><wbr/><span className="keep">占い</span><wbr/><span className="keep">サイト</span><wbr/><span className="keep">「朧月」の</span><wbr/><span className="keep">運営、</span><wbr/><span className="keep">AI配信者</span><wbr/><span className="keep"><span className="keep">「星宮ゆい」の</span></span><wbr/><span className="keep"><span className="keep">配信プロジェクト、</span></span><wbr/><span className="keep">動画制作・</span><wbr/><span className="keep">分析基盤の</span><wbr/><span className="keep">開発</span>
+              <span className="keep"><span className="keep">配信者向けAIツール</span></span><wbr/><span className="keep"><span className="keep">「TagDeck」の</span></span><wbr/><span className="keep"><span className="keep">開発・運営、</span></span><wbr/><span className="keep">占い</span><wbr/><span className="keep">サイト</span><wbr/><span className="keep">「朧月」の</span><wbr/><span className="keep">運営、</span><wbr/><span className="keep">金融YouTuber</span><wbr/><span className="keep"><span className="keep">「星宮ゆい」の</span></span><wbr/><span className="keep"><span className="keep">配信プロジェクト、</span></span><wbr/><span className="keep">動画制作・</span><wbr/><span className="keep">分析基盤の</span><wbr/><span className="keep">開発</span>
             </dd>
           </div>
         </dl>
