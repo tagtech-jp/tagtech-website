@@ -90,7 +90,7 @@ const values = [
   },
   {
     title: 'リスナーとの関係を強化する',
-    desc: '応援してくれた人の貢献と、最近応援のない常連が見えて、声かけのきっかけになります。',
+    desc: '応援してくれた人の貢献と、最近応援のない常連が見えて、声かけのきっかけになります。リスナー側にも応援の記録が残り、関係が積み重なります。',
   },
   {
     title: '配信活動の収益性を改善する',
@@ -163,7 +163,7 @@ export default function TagDeckPage() {
           <h2 id="listeners-h" className={h2}><span className="keep">応援する</span><wbr/><span className="keep">リスナー向けの</span><wbr/><span className="keep">公開プレビュー</span><wbr/><span className="keep">（ベータ提供中）</span></h2>
           <div className={`${card}`}>
             <p className={`${body} text-ash mb-3`}>
-              <Seg text="TagDeckは配信で勝ちたい人のための戦略アプリですが、応援するリスナー向けに、ログイン不要の公開プレビューをベータ提供中です。推し配信者のイベント順位・ボーダーライン・残り時間を一緒に追って、「あと少しで届く」タイミングに応援を届けられます。目標までの進捗が分かるリスナー向け応援ページも提供中です。" />
+              <Seg text="TagDeckは配信で勝ちたい人のための戦略アプリですが、応援するリスナー向けに、ログイン不要の公開プレビューをベータ提供中です。推し配信者のイベント順位・ボーダーライン・残り時間を一緒に追って、「あと少しで届く」タイミングに応援を届けられます。目標までの進捗が分かるリスナー向け応援ページも提供中です。応援ページでは、自分の応援の記録（累計ポイント・参加イベント数・称号バッジ）を応援パスポートとして確認でき、イベント中は貢献ptランキング（上位5件と本人の順位、金額表示なし）も見られます。" />
             </p>
             <p className={`${body} text-ash`}>
               <span className="keep">複数プラットフォームを</span><wbr/><span className="keep">横断する</span><wbr/><span className="keep">フォローや</span><wbr/><span className="keep">配信通知は、</span><wbr/><span className="keep">今後の</span><wbr/><span className="keep">拡張と</span><wbr/><span className="keep">して</span><wbr/><span className="keep">検討中です。</span>
