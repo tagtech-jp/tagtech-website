@@ -24,7 +24,7 @@ const pillars = [
   {
     no: '柱2',
     name: 'TagDeck',
-    desc: 'ふわっちイベント作戦盤。配信者の判断を数字で支えるプロダクトで、オープンベータ無料公開中。次にふわっち会計ツールを開発予定です。',
+    desc: '配信で勝ちたい人のための戦略アプリ。無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強め、配信の収益性を改善するための数字を届けます。オープンベータ無料公開中。次にふわっち会計ツールを開発予定です。',
     link: { href: '/tagdeck', label: 'TagDeckの詳細 →' },
   },
   {
@@ -104,7 +104,7 @@ export default function BusinessPage() {
             <article className={card}>
               <h3 className={`${bodyLg} font-semibold text-snow mb-2`}>TagDeck</h3>
               <p className={`${body} text-ash mb-4`}>
-                <span className="keep"><span className="keep">ふわっちイベント作戦盤。</span></span><wbr/><span className="keep"><span className="keep">オープンベータ・</span></span><wbr/><span className="keep"><span className="keep">全機能無料。</span></span>
+                <span className="keep"><span className="keep">配信で</span></span><wbr/><span className="keep"><span className="keep">勝ちたい</span></span><wbr/><span className="keep"><span className="keep">人の</span></span><wbr/><span className="keep"><span className="keep">ための</span></span><wbr/><span className="keep"><span className="keep">戦略アプリ。</span></span><wbr/><span className="keep"><span className="keep">オープンベータ・</span></span><wbr/><span className="keep"><span className="keep">全機能無料。</span></span>
               </p>
               <a href="https://tagdeck.jp/" className={linkCls}>
                 <span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
