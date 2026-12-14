@@ -1,18 +1,69 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { loadDefaultJapaneseParser } from 'budoux'
 import { Reveal } from '@/components/motion'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/tagdeck/' },
-  title: 'TagDeck — ふわっちイベント作戦盤',
+  title: 'TagDeck — 配信で勝ちたい人のための戦略アプリ',
   description:
-    'TagDeckは、ふわっちのイベントで「あと何pt・どのペースか」が一目で分かる作戦盤。ペース分析・ボーダーライン予測・リスナー貢献・時間帯最適化・ライバル分析・what-if・離脱シグナルまで。オープンベータ無料公開中、30秒デモあり。',
+    'TagDeckは、配信で勝ちたい人のための戦略アプリ。無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強化し、配信活動の収益性を改善します。オープンベータ無料公開中、30秒デモあり。',
   openGraph: {
-    title: 'TagDeck — ふわっちイベント作戦盤',
+    title: 'TagDeck — 配信で勝ちたい人のための戦略アプリ',
     description:
-      'ふわっちのイベントで「あと何pt・どのペースか」が一目で分かる作戦盤。オープンベータ無料公開中。',
+      '配信で勝ちたい人のための戦略アプリ。オープンベータ無料公開中。',
     url: 'https://tagtech.jp/tagdeck/',
   },
+}
+
+const budouxParser = loadDefaultJapaneseParser()
+
+/** BudouXで文節分割し、文節境界でのみ改行できる形で描画する（トップページと同仕様）。 */
+function Seg({ text }: { text: string }) {
+  const raw = budouxParser.parse(text)
+  const phrases: string[] = []
+  for (const phrase of raw) {
+    const prev = phrases[phrases.length - 1]
+    const splitLatinWord =
+      prev !== undefined && /[A-Za-z0-9]$/.test(prev) && /^[A-Za-z0-9]/.test(phrase)
+    const openQuote =
+      prev !== undefined &&
+      (prev.match(/「/g)?.length ?? 0) > (prev.match(/」/g)?.length ?? 0)
+    if (splitLatinWord || openQuote) {
+      phrases[phrases.length - 1] = prev + phrase
+    } else {
+      phrases.push(phrase)
+    }
+  }
+  const subSplit = (phrase: string): string[] => {
+    if (phrase.length <= 10) return [phrase]
+    const parts: string[] = []
+    let rest = phrase
+    while (rest.length > 10) {
+      const window = rest.slice(0, 11)
+      let cut = Math.max(window.lastIndexOf('・'), window.lastIndexOf('、'))
+      if (cut < 2) {
+        const m = window.match(/^.*[はがをにのでとへも]/)
+        cut = m ? m[0].length - 1 : -1
+      }
+      if (cut < 2) break
+      parts.push(rest.slice(0, cut + 1))
+      rest = rest.slice(cut + 1)
+    }
+    parts.push(rest)
+    return parts
+  }
+  const finalPhrases = phrases.flatMap(subSplit)
+  return (
+    <>
+      {finalPhrases.map((phrase, i) => (
+        <span key={i}>
+          <span className="keep">{phrase}</span>
+          {i < finalPhrases.length - 1 && <wbr />}
+        </span>
+      ))}
+    </>
+  )
 }
 
 const jsonLd = {
@@ -23,47 +74,27 @@ const jsonLd = {
   operatingSystem: 'Web',
   url: 'https://tagdeck.jp',
   description:
-    'ふわっちイベント作戦盤。目標ポイント・順位・残り時間から「あと何pt・どのペースか」を示し、ペース分析・ボーダーライン予測・リスナー貢献・時間帯最適化・ライバル分析・what-if・離脱シグナルで配信判断を支援します。',
+    '配信で勝ちたい人のための戦略アプリ。無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強化し、配信活動の収益性を改善するための数字を、配信中に一目で分かる形にします。オープンベータ無料公開中。',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
   publisher: { '@id': 'https://tagtech.jp/#org' },
 }
 
-const features = [
+const values = [
   {
-    title: '作戦盤',
-    desc: '目標ポイント・現在順位・残り時間から「あと何pt・どのペースか」をその場で表示。イベント中の判断を数字で支えます。',
+    title: '無駄な配信時間を減らす',
+    desc: '時間帯ごとの配信効率を集計し、伸びやすい時間に配信を絞れます。データが少ない場合はその旨を表示します。',
   },
   {
-    title: 'ペース分析',
-    desc: '時間別のペース推移、ピーク、勢いと、着地シナリオを可視化。今のペースで届くかどうかが分かります。',
+    title: 'イベントの勝ち筋を把握する',
+    desc: '順位・ボーダーライン・残り時間と着地予測、ライバルとの差から、いま何をすべきかが分かります。',
   },
   {
-    title: 'ボーダーライン追跡',
-    desc: '入賞ラインの推移と、終了時点の予測を表示。追うべき差が一目で分かります。',
+    title: 'リスナーとの関係を強化する',
+    desc: '応援してくれた人の貢献と、最近応援のない常連が見えて、声かけのきっかけになります。',
   },
   {
-    title: 'リスナー貢献',
-    desc: '応援してくれたリスナーの貢献度、新規と常連の内訳、集中度、ギフト階層の分布を集計します。',
-  },
-  {
-    title: '時間帯最適化',
-    desc: 'JSTの時間帯ごとに配信効率を集計し、伸びやすい時間帯を見つけます。データが少ない場合はその旨を表示します。',
-  },
-  {
-    title: 'ライバル分析',
-    desc: '前後5順位のライバルとの差の推移と、逆転の見通しを追えます。',
-  },
-  {
-    title: 'what-ifシミュレーション',
-    desc: 'ペースと応援者をスライダーで動かして、着地を試算。実際の転換率もあわせて表示します。',
-  },
-  {
-    title: '離脱シグナル',
-    desc: '最近応援のない常連を、7日・14日・30日の区分で事実ベースに一覧表示。声かけのきっかけに。',
-  },
-  {
-    title: 'SE自動割り当て連携',
-    desc: 'イベントの節目に合わせたSE・演出の割り当てを支援し、配信の盛り上がりづくりを助けます。',
+    title: '配信活動の収益性を改善する',
+    desc: 'ペースと応援者を動かすwhat-if試算で、着地と収益の見通しを立てられます。',
   },
 ]
 
@@ -85,12 +116,14 @@ export default function TagDeckPage() {
       {/* Hero */}
       <Reveal>
         <div className="mb-20 text-center">
-          <p className={`${body} font-medium text-electric-iris mb-3`}><span className="keep"><span className="keep">ふわっちイベント作戦盤</span></span></p>
+          <p className={`${body} font-medium text-electric-iris mb-3`}>
+            <Seg text="配信で勝ちたい人のための戦略アプリ" />
+          </p>
           <h1 className="text-display-sm leading-[1.15] tracking-display-sm lg:text-[3.25rem] lg:leading-[1.05] font-semibold text-snow mb-4">
             TagDeck
           </h1>
           <p className={`${bodyLg} text-ash max-w-2xl mx-auto mb-8`}>
-            <span className="keep">イベントで</span><wbr/><span className="keep">「あと</span><wbr/><span className="keep"><span className="keep"><span className="keep">何pt・どの</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">ペースか」が</span></span></span><wbr/><span className="keep">一目で</span><wbr/><span className="keep">分かる。</span><wbr/><span className="keep"><span className="keep"><span className="keep">目標ポイント・</span></span><wbr/><span className="keep">順位・残り</span></span><wbr/><span className="keep">時間から、</span><wbr/><span className="keep"><span className="keep"><span className="keep">いま取るべき</span></span></span><wbr/><span className="keep">配信判断を</span><wbr/><span className="keep">その</span><wbr/><span className="keep">場で</span><wbr/><span className="keep"><span className="keep"><span className="keep">確認できます。</span></span></span><wbr/><span className="keep">PC・スマホ対応で、</span><wbr/><span className="keep">配信中は</span><wbr/><span className="keep">スマホから</span><wbr/><span className="keep">順位と</span><wbr/><span className="keep">ボーダーを</span><wbr/><span className="keep">確認できます。</span>
+            <Seg text="無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強め、配信の収益性を改善する。そのための数字を、配信中に一目で分かる形にします。PC・スマホ対応で、配信中はスマホから順位とボーダーを確認できます。" />
           </p>
           <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary}`}>
             30秒デモを開く →
@@ -101,17 +134,23 @@ export default function TagDeckPage() {
         </div>
       </Reveal>
 
-      {/* Features */}
-      <section className="mb-20" aria-labelledby="features-h">
+      {/* Values */}
+      <section className="mb-20" aria-labelledby="values-h">
         <Reveal>
-          <h2 id="features-h" className={h2}>できること</h2>
+          <h2 id="values-h" className={h2}>
+            <Seg text="勝ちたい配信者のための、4つの価値" />
+          </h2>
         </Reveal>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {features.map(({ title, desc }, i) => (
-            <Reveal key={title} delay={(i % 3) * 80}>
+        <div className="grid md:grid-cols-2 gap-5">
+          {values.map(({ title, desc }, i) => (
+            <Reveal key={title} delay={(i % 2) * 80}>
               <div className={`${card} h-full`}>
-                <h3 className={`${bodyLg} font-semibold text-snow mb-2`}>{title}</h3>
-                <p className={`${body} text-ash`}>{desc}</p>
+                <h3 className={`${bodyLg} font-semibold text-snow mb-2`}>
+                  <Seg text={title} />
+                </h3>
+                <p className={`${body} text-ash`}>
+                  <Seg text={desc} />
+                </p>
               </div>
             </Reveal>
           ))}
@@ -124,7 +163,7 @@ export default function TagDeckPage() {
           <h2 id="listeners-h" className={h2}><span className="keep">応援する</span><wbr/><span className="keep">リスナー向けの</span><wbr/><span className="keep">公開プレビュー</span><wbr/><span className="keep">（ベータ提供中）</span></h2>
           <div className={`${card}`}>
             <p className={`${body} text-ash mb-3`}>
-              <span className="keep">TagDeckは</span><wbr/><span className="keep">配信者向けの</span><wbr/><span className="keep">作戦盤ですが、</span><wbr/><span className="keep">応援する</span><wbr/><span className="keep">リスナー向けに、</span><wbr/><span className="keep">ログイン不要の</span><wbr/><span className="keep">公開プレビューを</span><wbr/><span className="keep">ベータ提供中です。</span><wbr/><span className="keep">推し配信者の</span><wbr/><span className="keep">イベント順位・</span><wbr/><span className="keep">ボーダーライン・</span><wbr/><span className="keep">残り</span><wbr/><span className="keep">時間を</span><wbr/><span className="keep">一緒に</span><wbr/><span className="keep">追って、</span><wbr/><span className="keep">「あと</span><wbr/><span className="keep">少しで</span><wbr/><span className="keep">届く」タイミングに</span><wbr/><span className="keep">応援を</span><wbr/><span className="keep">届けられます。</span><wbr/><span className="keep">目標までの</span><wbr/><span className="keep">進捗が</span><wbr/><span className="keep">分かる</span><wbr/><span className="keep">リスナー向け応援ページも</span><wbr/><span className="keep">提供中です。</span>
+              <Seg text="TagDeckは配信で勝ちたい人のための戦略アプリですが、応援するリスナー向けに、ログイン不要の公開プレビューをベータ提供中です。推し配信者のイベント順位・ボーダーライン・残り時間を一緒に追って、「あと少しで届く」タイミングに応援を届けられます。目標までの進捗が分かるリスナー向け応援ページも提供中です。" />
             </p>
             <p className={`${body} text-ash`}>
               <span className="keep">複数プラットフォームを</span><wbr/><span className="keep">横断する</span><wbr/><span className="keep">フォローや</span><wbr/><span className="keep">配信通知は、</span><wbr/><span className="keep">今後の</span><wbr/><span className="keep">拡張と</span><wbr/><span className="keep">して</span><wbr/><span className="keep">検討中です。</span>

@@ -6,7 +6,7 @@ const cols = [
     items: [
       { href: 'https://tagdeck.jp/', label: 'TagDeck' },
       { href: 'https://oborozuki.jp/', label: '朧月' },
-      { href: '/tagdeck', label: 'TagDeckの機能詳細' },
+      { href: '/tagdeck', label: 'TagDeckの詳細' },
     ],
   },
   {

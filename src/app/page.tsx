@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: 'tagtech | AIと一緒に、楽しい毎日を。',
   description:
-    'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。',
+    'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。配信で勝ちたい人のための戦略アプリ「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。',
 }
 
 const budouxParser = loadDefaultJapaneseParser()
@@ -72,7 +72,7 @@ const jsonLd = {
       operatingSystem: 'Web',
       url: 'https://tagdeck.jp',
       description:
-        'ふわっちイベント作戦盤。目標ポイント・順位・残り時間から「あと何pt・どのペースか」を一目で示し、ペース分析・ボーダーライン予測・リスナー貢献・ライバル分析までを支援します。',
+        '配信で勝ちたい人のための戦略アプリ。無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強化し、配信活動の収益性を改善するための数字を、配信中に一目で分かる形にします。オープンベータ無料公開中。',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
       publisher: { '@id': 'https://tagtech.jp/#org' },
     },
@@ -170,12 +170,12 @@ const pillars = [
   },
   {
     name: 'TagDeck',
-    tagline: 'ふわっちイベント作戦盤',
+    tagline: '配信で勝ちたい人のための戦略アプリ',
     status: 'オープンベータ・無料',
-    desc: 'イベントの「あと何pt・どのペースか」を一目で示す作戦盤。ペース分析やボーダーライン予測、リスナー貢献の集計まで、配信の判断を数字で支えます。',
+    desc: '無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強め、配信の収益性を改善する。そのための数字を、配信中に一目で分かる形にします。',
     links: [
       { label: 'TagDeckを開く', href: 'https://tagdeck.jp/' },
-      { label: '機能の詳細', href: '/tagdeck' },
+      { label: '詳しく見る', href: '/tagdeck' },
     ],
   },
 ]
@@ -200,15 +200,11 @@ const kobetsuFeatures = [
 ]
 
 const ticker = [
-  'ふわっちイベント作戦盤',
-  'ペース分析',
-  'ボーダーライン予測',
-  'リスナー貢献の可視化',
-  '時間帯最適化',
-  'ライバル分析',
-  'what-ifシミュレーション',
-  '離脱シグナル',
-  'SE自動割り当て',
+  '配信で勝ちたい人のための戦略アプリ',
+  '無駄な配信時間を減らす',
+  'イベントの勝ち筋を把握',
+  'リスナーとの関係を強化',
+  '配信の収益性を改善',
   '決算XBRLの同業並置',
   '5期推移チャート',
   '出典と算式の明記',
@@ -218,30 +214,22 @@ const ticker = [
   '動画制作パイプライン',
 ]
 
-const tagdeckFeatures = [
+const tagdeckValues = [
   {
-    title: '作戦盤',
-    desc: '目標ポイント・現在順位・残り時間から「あと何pt・どのペースか」をその場で表示。イベント中の判断を数字で支えます。',
+    title: '無駄な配信時間を減らす',
+    desc: '時間帯ごとの配信効率を集計し、伸びやすい時間に配信を絞れます。',
   },
   {
-    title: 'ペース＆ボーダー分析',
-    desc: '時間別のペース推移、ピーク、勢いと、終了時点のボーダーライン予測。着地シナリオまで見えます。',
+    title: 'イベントの勝ち筋を把握する',
+    desc: '順位・ボーダーライン・残り時間と着地予測、ライバルとの差から、いま何をすべきかが分かります。',
   },
   {
-    title: 'リスナー貢献',
-    desc: '応援してくれたリスナーの貢献度、新規と常連の内訳、集中度、ギフト階層の分布を集計します。',
+    title: 'リスナーとの関係を強化する',
+    desc: '応援してくれた人の貢献と、最近応援のない常連が見えて、声かけのきっかけになります。',
   },
   {
-    title: '時間帯最適化',
-    desc: 'JSTの時間帯ごとに配信効率を集計し、伸びやすい時間帯を見つけます。データが少ない場合はその旨を表示します。',
-  },
-  {
-    title: 'ライバル分析',
-    desc: '前後5順位のライバルとの差の推移と、逆転の見通しを追えます。',
-  },
-  {
-    title: 'what-if＆離脱シグナル',
-    desc: 'ペースと応援者を動かして着地を試算するwhat-ifと、最近応援のない常連を事実ベースで知らせる離脱シグナル。',
+    title: '配信活動の収益性を改善する',
+    desc: 'ペースと応援者を動かすwhat-if試算で、着地と収益の見通しを立てられます。',
   },
 ]
 
@@ -319,7 +307,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200}>
             <p className="text-subheading leading-subheading tracking-subheading text-ash max-w-2xl mx-auto lg:mx-0 mb-10">
-              <Seg text="配信も、占いも、数字の整理も。tagtechは、ふわっちイベント作戦盤「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、AIで面倒を引き受けて、楽しい時間を取り戻すためのプロダクトを作っています。" />
+              <Seg text="配信も、占いも、数字の整理も。tagtechは、配信で勝ちたい人のための戦略アプリ「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、AIで面倒を引き受けて、楽しい時間を取り戻すためのプロダクトを作っています。" />
             </p>
           </Reveal>
           <Reveal delay={300}>
@@ -445,15 +433,17 @@ export default function Home() {
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h3 className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow">
                   <span className="keep">TagDeck</span>{' '}
-                  <span className="keep text-ash font-medium"><span className="keep"><span className="keep">— </span><wbr/><span className="keep"><span className="keep">ふわっちイベント作戦盤</span></span></span></span>
+                  <span className="text-ash font-medium">
+                    <Seg text="— 配信で勝ちたい人のための戦略アプリ" />
+                  </span>
                 </h3>
                 <span className={`${chip} text-snow bg-electric-iris/20`}><span className="keep"><span className="keep">オープンベータ・</span></span><wbr/><span className="keep">無料</span></span>
               </div>
               <p className={`${bodyLg} text-ash mb-6`}>
-                <span className="keep">イベントで</span><wbr/><span className="keep">「あと</span><wbr/><span className="keep">何pt・</span><wbr/><span className="keep">どの</span><wbr/><span className="keep"><span className="keep"><span className="keep">ペースか」が</span></span></span><wbr/><span className="keep">一目で</span><wbr/><span className="keep">分かる</span><wbr/><span className="keep">作戦盤。</span><wbr/><span className="keep"><span className="keep"><span className="keep">ログイン不要の</span></span></span><wbr/><span className="keep">30秒デモで、</span><wbr/><span className="keep">実際の</span><wbr/><span className="keep">画面の</span><wbr/><span className="keep">動きを</span><wbr/><span className="keep">そのまま</span><wbr/><span className="keep">試せます。</span><wbr/><Seg text="PC・スマホ対応で、配信中はスマホから順位とボーダーを確認できます。" />
+                <Seg text="TagDeckは、配信で勝ちたい人のための戦略アプリです。無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強め、配信の収益性を改善する。そのための数字を、配信中に一目で分かる形にします。ログイン不要の30秒デモで、実際の画面の動きをそのまま試せます。PC・スマホ対応で、配信中はスマホから順位とボーダーを確認できます。" />
               </p>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5 mb-6 lg:mb-8">
-                {tagdeckFeatures.map(({ title, desc }) => (
+              <div className="grid sm:grid-cols-2 gap-4 lg:gap-5 mb-6 lg:mb-8">
+                {tagdeckValues.map(({ title, desc }) => (
                   <div key={title} className="rounded-lg border border-slate-edge bg-void/40 p-4 lg:p-5">
                     <h4 className={`${body} font-semibold text-snow mb-1`}>
                       <Seg text={title} />
@@ -480,7 +470,7 @@ export default function Home() {
                   <span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
                 </a>
                 <Link href="/tagdeck" className={`${body} ${btnGhost} w-full sm:w-auto`}>
-                  機能の詳細
+                  詳しく見る
                 </Link>
               </div>
             </article>
@@ -748,7 +738,7 @@ export default function Home() {
         <div className="relative max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10 text-center">
           <Reveal>
             <h2 className="text-heading leading-heading tracking-heading lg:text-[2rem] lg:leading-[1.2] font-semibold text-snow mb-4">
-              <span className="keep">まずは</span><wbr/><span className="keep">30秒、</span><wbr/><span className="keep">作戦盤を</span><wbr/><span className="keep"><span className="keep"><span className="keep">触ってみてください。</span></span></span>
+              <Seg text="まずは30秒、TagDeckを触ってみてください。" />
             </h2>
             <p className={`${bodyLg} text-ash max-w-xl mx-auto mb-8`}>
               <span className="keep">登録なしで</span><wbr/><span className="keep">デモが</span><wbr/><span className="keep">動きます。</span><wbr/><span className="keep">配信の</span><wbr/><span className="keep">判断が</span><wbr/><span className="keep">数字で</span><wbr/><span className="keep">見える</span><wbr/><span className="keep">感覚を、</span><wbr/><span className="keep">そのまま</span><wbr/><span className="keep"><span className="keep"><span className="keep">体験できます。</span></span></span>
