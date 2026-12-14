@@ -225,7 +225,7 @@ const tagdeckValues = [
   },
   {
     title: 'リスナーとの関係を強化する',
-    desc: '応援してくれた人の貢献と、最近応援のない常連が見えて、声かけのきっかけになります。',
+    desc: '応援してくれた人の貢献と、最近応援のない常連が見えて、声かけのきっかけになります。リスナー側にも応援の記録が残り、関係が積み重なります。',
   },
   {
     title: '配信活動の収益性を改善する',
@@ -459,7 +459,7 @@ export default function Home() {
                   <span className="keep">配信者だけでなく、</span><wbr/><span className="keep">応援する</span><wbr/><span className="keep">リスナー向けの</span><wbr/><span className="keep">公開プレビューも</span><wbr/><span className="keep">ベータ提供中です</span>
                 </h4>
                 <p className={`${body} text-ash`}>
-                  <span className="keep">ログイン不要の</span><wbr/><span className="keep">公開プレビューを</span><wbr/><span className="keep">ベータ提供中です。</span><wbr/><span className="keep">推し配信者の</span><wbr/><span className="keep">イベント順位・</span><wbr/><span className="keep">ボーダーライン・</span><wbr/><span className="keep">残り</span><wbr/><span className="keep">時間を</span><wbr/><span className="keep">一緒に</span><wbr/><span className="keep">追えます。</span><wbr/><span className="keep">目標までの</span><wbr/><span className="keep">進捗が</span><wbr/><span className="keep">分かる</span><wbr/><span className="keep">リスナー向け応援ページも</span><wbr/><span className="keep">提供中です。</span><wbr/><span className="keep">複数プラットフォームを</span><wbr/><span className="keep">横断する</span><wbr/><span className="keep">フォローや</span><wbr/><span className="keep">通知は、</span><wbr/><span className="keep">今後の</span><wbr/><span className="keep">拡張と</span><wbr/><span className="keep">して</span><wbr/><span className="keep">検討中です。</span>
+                  <Seg text="ログイン不要の公開プレビューをベータ提供中です。推し配信者のイベント順位・ボーダーライン・残り時間を一緒に追えます。目標までの進捗が分かるリスナー向け応援ページも提供中です。応援ページでは、自分の応援の記録（累計ポイント・参加イベント数・称号バッジ）を応援パスポートとして確認でき、イベント中は貢献ptランキング（上位5件と本人の順位、金額表示なし）も見られます。複数プラットフォームを横断するフォローや通知は、今後の拡張として検討中です。" />
                 </p>
                 <p className={`${body} mt-3`}>
                   <a href="https://tagdeck.jp/preview" className="text-electric-iris underline underline-offset-4 hover:opacity-80"><span className="keep">公開プレビューを</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span></a>
