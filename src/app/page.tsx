@@ -272,17 +272,9 @@ const eruranTabs = [
 ]
 
 /* プロダクト画像スライド（素材: public/images/products/*.webp）
- * 星宮ゆいは原画そのもの（fuwatch-thumbnail-original-1080、切り抜きなし・contain表示）、
- * 他は実画面スクリーンショット（2026-12-16撮影、各1280x720） */
-const yuiSlides = [
-  {
-    src: '/images/products/yui-original.webp',
-    alt: '星宮ゆいの原画。銀髪ツインテールにヘッドセット、白いシャツ姿。星空と三日月、街の灯りの背景',
-    fit: 'contain' as const,
-    width: 1080,
-    height: 1080,
-  },
-]
+ * 星宮ゆいは原画そのもの（fuwatch-thumbnail-original-1080、切り抜きなし）を
+ * 特集内で正方形枠いっぱいに大きく表示（下の星宮ゆい特集セクション参照）、
+ * 他は実画面スクリーンショット（2026-12-16撮影、各1280x720）のスライド */
 const eruranSlides = [
   { src: '/images/products/eruran-1.webp', alt: 'えるらんの盛り上がり配信タブ。急上昇ワードと集計カード' },
   { src: '/images/products/eruran-2.webp', alt: 'えるらんの全体ランキングタブ。順位とポイントの一覧' },
@@ -504,23 +496,44 @@ export default function Home() {
                 </span>
               </div>
 
-              <Slideshow slides={yuiSlides} label="星宮ゆいの画像" priority className="mb-6 lg:mb-8" />
+              {/* 原画は正方形枠いっぱいに大きく（16:9枠だと左右に帯が残り小さく見えるため）。
+                  PCは左に原画・右に紹介カード、スマホは原画を大きく上部に縦積み */}
+              <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8 items-stretch">
+                <figure
+                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-[#0a1a38]"
+                  style={{ borderColor: 'rgba(143,176,236,0.35)' }}
+                >
+                  {/* 静的書き出しのため next/image ではなく素の img（WebP最適化済み・原画無加工） */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/products/yui-original.webp"
+                    alt="星宮ゆいの原画。銀髪ツインテールにヘッドセット、白いシャツ姿。星空と三日月、街の灯りの背景"
+                    width={1080}
+                    height={1080}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    draggable={false}
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                </figure>
 
-              <div className="grid sm:grid-cols-3 gap-4 lg:gap-5 mb-6 lg:mb-8">
-                {yuiTopics.map(({ title, desc }) => (
-                  <div
-                    key={title}
-                    className="rounded-lg border bg-void/40 p-4 lg:p-5"
-                    style={{ borderColor: 'rgba(143,176,236,0.35)' }}
-                  >
-                    <h4 className={`${body} font-semibold text-electric-iris mb-1`}>
-                      <Seg text={title} />
-                    </h4>
-                    <p className="text-caption leading-caption tracking-caption text-ash">
-                      <Seg text={desc} />
-                    </p>
-                  </div>
-                ))}
+                <div className="grid gap-4 lg:gap-5 content-between">
+                  {yuiTopics.map(({ title, desc }) => (
+                    <div
+                      key={title}
+                      className="rounded-lg border bg-void/40 p-4 lg:p-5"
+                      style={{ borderColor: 'rgba(143,176,236,0.35)' }}
+                    >
+                      <h4 className={`${body} font-semibold text-electric-iris mb-1`}>
+                        <Seg text={title} />
+                      </h4>
+                      <p className="text-caption leading-caption tracking-caption text-ash">
+                        <Seg text={desc} />
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <LiteYouTube
