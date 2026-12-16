@@ -24,7 +24,13 @@ function Seg({ text }: { text: string }) {
     const openQuote =
       prev !== undefined &&
       (prev.match(/「/g)?.length ?? 0) > (prev.match(/」/g)?.length ?? 0)
-    if (splitLatinWord || openQuote) {
+    // BudouXが「拡張と／して」「その／ため」「形に／します」のように
+    // 助詞・形式名詞の前で割る場合は結合し直す（文節途中割れ防止）
+    const auxSplit =
+      prev !== undefined &&
+      (/^(して|し|します|ため|ために|こと|もの|よう|とき|ところ)/.test(phrase) ||
+        /その$/.test(prev))
+    if (splitLatinWord || openQuote || auxSplit) {
       phrases[phrases.length - 1] = prev + phrase
     } else {
       phrases.push(phrase)
@@ -370,7 +376,7 @@ export default function Home() {
                     <CountUp to={to} suffix={suffix} />
                   </dd>
                   <dt className="text-caption leading-caption tracking-caption text-ash mt-1">
-                    {label}
+                    <Seg text={label} />
                   </dt>
                 </div>
               ))}
