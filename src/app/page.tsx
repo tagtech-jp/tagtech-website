@@ -842,30 +842,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- クラウドファンディング予告 ----------
-          CAMPFIRE公開後に、このセクションのボタンへプロジェクトURLを設定して差し替える。
+      {/* ---------- クラウドファンディング開始予定 ----------
+          CAMPFIRE審査提出済み（2026-12-16受理）、2026-12-24開始予定。
+          CAMPFIRE公開後は、このセクションのボタンをプロジェクトURLへ差し替える
+          （支援意向アンケートのボタンは判定後に外す）。
           公開前は支援受付が始まっている表現・存在しないリンクを載せない。 */}
       <section id="crowdfunding" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
         <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal>
             <Eyebrow>Crowdfunding</Eyebrow>
             <SectionTitle>
-              <Seg text="クラウドファンディング準備中" />
+              <Seg text="12月24日、クラウドファンディング開始予定" />
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
               <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
-                <Seg text="準備中" />
+                <Seg text="審査中" />
               </span>
-              <p className="text-heading leading-heading font-semibold text-snow mb-4">
-                <Seg text="テーマは「星宮ゆいの完成と安定配信」" />
-              </p>
               <p className={`${body} text-ash mb-6`}>
-                <Seg text="銀髪ツインテールの金融YouTuber「星宮ゆい」のモデル完成と、安定した配信環境づくりに向けて、CAMPFIREでのクラウドファンディングを準備しています。目標額50万円を目安に、リターンの内容を詰めているところです。公開したら、このページでお知らせします。" />
+                <Seg text="「星宮ゆいの完成と安定配信」をテーマに、CAMPFIREで目標50万円、ストレッチ目標500万円のクラウドファンディングを12月24日クリスマスイブから始める予定です。現在は審査中で、支援の受付は開始前です。開始前に「気になる」を教えてもらえると、初日の勢いにつながります。" />
               </p>
+              <a
+                href="https://forms.gle/dsPubLNbQHk6y3WH8"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${body} ${btnPrimary} inline-block w-full sm:w-auto mb-4`}
+              >
+                <Seg text="支援意向アンケートに答える（1分） →" />
+              </a>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                <Seg text="支援の受付はまだ始まっていません。" />
+                <Seg text="審査結果や準備状況により、開始日が変わる場合があります。" />
               </p>
             </div>
           </Reveal>
