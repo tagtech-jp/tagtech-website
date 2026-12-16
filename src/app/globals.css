@@ -279,3 +279,10 @@ p {
 
 /* 画像・SVG等の横はみ出し防止 */
 img, svg, video { max-width: 100%; }
+
+/* プロダクト画像スライド: スクロールバーを隠し、スワイプで送る */
+.slideshow-track {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.slideshow-track::-webkit-scrollbar { display: none; }

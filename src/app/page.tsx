@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { loadDefaultJapaneseParser } from 'budoux'
 import { Reveal, CountUp } from '@/components/motion'
+import { Slideshow, LiteYouTube } from '@/components/slideshow'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -170,6 +171,8 @@ const stats = [
 const pillars = [
   {
     name: '星宮ゆい',
+    img: '/images/products/yui-1.webp',
+    imgAlt: '星宮ゆいの原画',
     tagline: '金融YouTuber',
     status: '配信・動画公開中',
     desc: '銀髪ツインテール、関西弁の金融YouTuber。相場の動きや決算、経済指標を出典と仕組みから解説し、スイーツ・邦楽ロック・読書の話題も届けます。',
@@ -181,6 +184,8 @@ const pillars = [
   },
   {
     name: 'えるらん',
+    img: '/images/products/eruran-1.webp',
+    imgAlt: 'えるらんの盛り上がり配信画面',
     tagline: '今、盛り上がってる配信が分かる',
     status: '公開中',
     desc: 'ふわっちの盛り上がり配信、全体ランキング、イベント別ランキングをひと目で。推しの配信も、イベントの行方も追えます。',
@@ -188,6 +193,8 @@ const pillars = [
   },
   {
     name: '個別の数字',
+    img: '/images/products/kobetsu-1.webp',
+    imgAlt: '個別の数字の同業比較チャート画面',
     tagline: '決算XBRLの数字を並べる情報サイト',
     status: '公開中',
     desc: '決算発表と開示書類（EDINET・SEC EDGAR）のXBRL数字を、同業他社との並置とチャートで整理します。出典と算式を明記し、投資助言ではなく事実の提示に徹します。',
@@ -199,6 +206,8 @@ const pillars = [
   },
   {
     name: 'TagDeck',
+    img: '/images/products/tagdeck-1.webp',
+    imgAlt: 'TagDeckの入口ページ画面',
     tagline: '配信で勝ちたい人のための戦略アプリ',
     status: 'オープンベータ・無料',
     desc: '無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強め、配信の収益性を改善する。そのための数字を、配信中に一目で分かる形にします。',
@@ -256,6 +265,39 @@ const eruranTabs = [
     title: 'イベント別',
     desc: 'イベントごとのランキングで、順位の行方を見守れます。',
   },
+]
+
+/* プロダクト画像スライド（素材: public/images/products/*.webp、各1280x720）
+ * 星宮ゆいは原画固定素材、他は実画面スクリーンショット（2026-12-16撮影） */
+const yuiSlides = [
+  { src: '/images/products/yui-1.webp', alt: '星宮ゆいの原画。銀髪ツインテールにヘッドセット、星空と三日月の背景' },
+  { src: '/images/products/yui-2.webp', alt: '星宮ゆいの原画。夜空と街の灯りを背景に白いシャツ姿' },
+  { src: '/images/products/yui-3.webp', alt: '星宮ゆいの原画アップ。銀髪ツインテールとヘッドセット' },
+]
+const eruranSlides = [
+  { src: '/images/products/eruran-1.webp', alt: 'えるらんの盛り上がり配信タブ。急上昇ワードと集計カード' },
+  { src: '/images/products/eruran-2.webp', alt: 'えるらんの全体ランキングタブ。順位とポイントの一覧' },
+  { src: '/images/products/eruran-3.webp', alt: 'えるらんのイベント別タブ。イベントごとのランキングカード' },
+]
+const kobetsuSlides = [
+  { src: '/images/products/kobetsu-1.webp', alt: '個別の数字の銘柄ページ。同業比較の核指標と推移チャート' },
+  { src: '/images/products/kobetsu-2.webp', alt: '個別の数字のトップページ。銘柄検索とサイトの説明' },
+  { src: '/images/products/kobetsu-3.webp', alt: '個別の数字の業績推移チャート。純利益と営業キャッシュ・フローの推移' },
+]
+const tagdeckSlides = [
+  { src: '/images/products/tagdeck-1.webp', alt: 'TagDeckの入口ページ。配信で勝ちたい人のための戦略アプリと30秒デモ' },
+  { src: '/images/products/tagdeck-2.webp', alt: 'TagDeckで得られる4つの価値の説明カード' },
+  { src: '/images/products/tagdeck-3.webp', alt: 'TagDeckの公開プレビュー。ふわっちIDを入れるだけでイベントの順位が見られる画面' },
+]
+const oborozukiSlides = [
+  { src: '/images/products/oborozuki-1.webp', alt: '朧月のトップページ。12星座の今日の運勢ランキング' },
+  { src: '/images/products/oborozuki-2.webp', alt: '朧月の今日のタロット（無料・1枚引き）ページ' },
+  { src: '/images/products/oborozuki-3.webp', alt: '朧月の天秤座の今日の運勢ページ' },
+]
+const urakickSlides = [
+  { src: '/images/products/urakick-1.webp', alt: '裏キック団公式サイトのトップページ。The Back Kick Gang' },
+  { src: '/images/products/urakick-2.webp', alt: '裏キック団公式サイトのメンバーページ。全11名のカード' },
+  { src: '/images/products/urakick-3.webp', alt: '裏キック団公式サイトの活動内容とライブステータス' },
 ]
 
 const ticker = [
@@ -453,6 +495,8 @@ export default function Home() {
                 </span>
               </div>
 
+              <Slideshow slides={yuiSlides} label="星宮ゆいの画像" priority className="mb-6 lg:mb-8" />
+
               <div className="grid sm:grid-cols-3 gap-4 lg:gap-5 mb-6 lg:mb-8">
                 {yuiTopics.map(({ title, desc }) => (
                   <div
@@ -469,6 +513,14 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+
+              <LiteYouTube
+                videoId="UKlD_p2_OdY"
+                title="星宮ゆい デビュー動画"
+                poster="/images/products/yui-1.webp"
+                posterAlt="星宮ゆいの原画。デビュー動画のポスター"
+                className="mb-6 lg:mb-8"
+              />
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <a
@@ -533,6 +585,8 @@ export default function Home() {
                 </span>
               </div>
 
+              <Slideshow slides={eruranSlides} label="えるらんの画面" className="mb-6 lg:mb-8" />
+
               <div className="grid sm:grid-cols-3 gap-4 lg:gap-5 mb-6 lg:mb-8">
                 {eruranTabs.map(({ title, desc }) => (
                   <div
@@ -583,9 +637,20 @@ export default function Home() {
           </Reveal>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pillars.map(({ name, tagline, status, desc, links }, i) => (
+            {pillars.map(({ name, img, imgAlt, tagline, status, desc, links }, i) => (
               <Reveal key={name} delay={i * 80}>
                 <article className={`${card} h-full flex flex-col`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={img}
+                    alt={imgAlt}
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="mb-4 aspect-video w-full rounded-lg border border-slate-edge object-cover"
+                  />
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow">
                       <Seg text={name} />
@@ -665,6 +730,7 @@ export default function Home() {
               <p className={`${bodyLg} text-ash mb-6`}>
                 <Seg text="TagDeckは、配信で勝ちたい人のための戦略アプリです。無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強め、配信の収益性を改善する。そのための数字を、配信中に一目で分かる形にします。ログイン不要の30秒デモで、実際の画面の動きをそのまま試せます。PC・スマホ対応で、配信中はスマホから順位とボーダーを確認できます。" />
               </p>
+              <Slideshow slides={tagdeckSlides} label="TagDeckの画面" className="mb-6 lg:mb-8" />
               <div className="grid sm:grid-cols-2 gap-4 lg:gap-5 mb-6 lg:mb-8">
                 {tagdeckValues.map(({ title, desc }) => (
                   <div key={title} className="rounded-lg border border-slate-edge bg-void/40 p-4 lg:p-5">
@@ -716,6 +782,7 @@ export default function Home() {
               <p className={`${bodyLg} text-ash mb-6`}>
                 <Seg text="決算発表と開示書類（EDINET・SEC EDGAR）のXBRL数字を、同業他社との並置とチャートで整理する情報サイトです。銘柄ごとに核指標・5期推移・解説カードを並べ、すべての数値に出典と算式を明記します。" />
               </p>
+              <Slideshow slides={kobetsuSlides} label="個別の数字の画面" className="mb-6 lg:mb-8" />
               <div className="grid sm:grid-cols-2 gap-4 lg:gap-5 mb-6 lg:mb-8">
                 {kobetsuFeatures.map(({ title, desc }) => (
                   <div key={title} className="rounded-lg border border-slate-edge bg-void/40 p-4 lg:p-5">
@@ -760,6 +827,7 @@ export default function Home() {
                 <p className={`${body} text-ash mb-4`}>
                   <span className="keep">12星座×毎日の</span><wbr/><span className="keep">運勢と</span><wbr/><span className="keep"><span className="keep"><span className="keep">タロット占いの</span></span></span><wbr/><span className="keep">サイト。</span><wbr/><span className="keep">無料の</span><wbr/><span className="keep">星座運勢と</span><wbr/><span className="keep">タロットで</span><wbr/><span className="keep">集客し、</span><wbr/><span className="keep">有料鑑定</span><wbr/><span className="keep"><span className="keep"><span className="keep">（¥2,980）を</span></span></span><wbr/><span className="keep">販売中。</span><wbr/><Seg text="PC・スマホどちらでも読みやすい表示に対応しています。" />
                 </p>
+                <Slideshow slides={oborozukiSlides} label="朧月の画面" className="mb-4" />
                 <a href="https://oborozuki.jp/" className={link}>
                   <span className="keep">朧月を</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
                 </a>
@@ -916,6 +984,7 @@ export default function Home() {
               <p className={`${body} text-ash mb-4`}>
                 <span className="keep">配信者集団</span><wbr/><span className="keep"><span className="keep"><span className="keep">「裏キック団」の</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">公式サイト。</span></span></span><wbr/><span className="keep">ふわっちを</span><wbr/><span className="keep">主活動と</span><wbr/><span className="keep">する</span><wbr/><span className="keep">11名の</span><wbr/><span className="keep"><span className="keep"><span className="keep">メンバーが、</span></span></span><wbr/><span className="keep">Kickを</span><wbr/><span className="keep">盛り上げる</span><wbr/><span className="keep">ために</span><wbr/><span className="keep">集まった</span><wbr/><span className="keep">集団で、</span><wbr/><span className="keep"><span className="keep">活動内容・</span><wbr/><span className="keep"><span className="keep">メンバー・ルールを</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">掲載しています。</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">各メンバーの</span></span></span><wbr/><span className="keep"><span className="keep"><span className="keep">ライブステータスは</span></span></span><wbr/><span className="keep">1分ごとに</span><wbr/><span className="keep"><span className="keep"><span className="keep">自動更新され、</span></span></span><wbr/><span className="keep">今誰が</span><wbr/><span className="keep">配信中か</span><wbr/><span className="keep">一目で</span><wbr/><span className="keep"><span className="keep"><span className="keep">分かります。</span></span></span>
               </p>
+              <Slideshow slides={urakickSlides} label="裏キック団公式サイトの画面" className="mb-4" />
               <a href="https://urakick.tagtech.jp/" className={link}>
                 <span className="keep">裏キック団 </span><wbr/><span className="keep"><span className="keep">公式サイトを</span></span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span>
               </a>
