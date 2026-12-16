@@ -46,7 +46,7 @@ export default async function OgImage() {
           AIで面倒を引き受けて、楽しい時間を取り戻す。
         </div>
         <div style={{ fontSize: 30, marginTop: 64, color: '#95979e' }}>
-          個別の数字 / 星宮ゆい / TagDeck
+          星宮ゆい / えるらん / 個別の数字 / TagDeck
         </div>
       </div>
     ),
