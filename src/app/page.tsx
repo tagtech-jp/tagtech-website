@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: 'tagtech | AIと一緒に、楽しい毎日を。',
   description:
-    'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。ふわっちの盛り上がり配信とランキングが見られる「えるらん」をはじめ、配信で勝ちたい人のための戦略アプリ「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。',
+    'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。金融YouTuber「星宮ゆい」をはじめ、ふわっちの盛り上がり配信とランキングが見られる「えるらん」、決算XBRLの情報サイト「個別の数字」、配信で勝ちたい人のための戦略アプリ「TagDeck」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。',
 }
 
 const budouxParser = loadDefaultJapaneseParser()
@@ -73,10 +73,26 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'WebSite',
+      name: '星宮ゆい',
+      url: 'https://yui.tagtech.jp',
+      description:
+        '銀髪ツインテール、関西弁の金融YouTuber「星宮ゆい」の公式ページ。相場の動きや決算、経済指標を出典と仕組みから分かりやすく解説し、スイーツ・邦楽ロック・読書の話題も届けます。',
+      publisher: { '@id': 'https://tagtech.jp/#org' },
+    },
+    {
+      '@type': 'WebSite',
       name: 'えるらん',
       url: 'https://eruran.tagtech.jp',
       description:
         'ふわっちの盛り上がり配信、全体ランキング、イベント別ランキングをひと目で確認できるランキングサイト。推しの配信も、イベントの行方も追えます。',
+      publisher: { '@id': 'https://tagtech.jp/#org' },
+    },
+    {
+      '@type': 'WebSite',
+      name: '個別の数字',
+      url: 'https://kobetsu.tagtech.jp',
+      description:
+        '決算発表と開示書類（EDINET・SEC EDGAR）のXBRL数字を、同業他社との並置とチャートで整理する情報サイト。出典と算式を明記し、投資助言ではなく事実の提示に徹します。',
       publisher: { '@id': 'https://tagtech.jp/#org' },
     },
     {
@@ -88,14 +104,6 @@ const jsonLd = {
       description:
         '配信で勝ちたい人のための戦略アプリ。無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強化し、配信活動の収益性を改善するための数字を、配信中に一目で分かる形にします。オープンベータ無料公開中。',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
-      publisher: { '@id': 'https://tagtech.jp/#org' },
-    },
-    {
-      '@type': 'WebSite',
-      name: '個別の数字',
-      url: 'https://kobetsu.tagtech.jp',
-      description:
-        '決算発表と開示書類（EDINET・SEC EDGAR）のXBRL数字を、同業他社との並置とチャートで整理する情報サイト。出典と算式を明記し、投資助言ではなく事実の提示に徹します。',
       publisher: { '@id': 'https://tagtech.jp/#org' },
     },
     {
@@ -161,6 +169,17 @@ const stats = [
 
 const pillars = [
   {
+    name: '星宮ゆい',
+    tagline: '金融YouTuber',
+    status: '配信・動画公開中',
+    desc: '銀髪ツインテール、関西弁の金融YouTuber。相場の動きや決算、経済指標を出典と仕組みから解説し、スイーツ・邦楽ロック・読書の話題も届けます。',
+    links: [
+      { label: '星宮ゆいのページ', href: 'https://yui.tagtech.jp/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@hoshimiya_yui77' },
+      { label: 'noteで読む🌰', href: 'https://note.com/hoshimiya_yui77' },
+    ],
+  },
+  {
     name: 'えるらん',
     tagline: '今、盛り上がってる配信が分かる',
     status: '公開中',
@@ -176,17 +195,6 @@ const pillars = [
       { label: 'サイトを見る', href: 'https://kobetsu.tagtech.jp/' },
       { label: 'YouTube', href: 'https://www.youtube.com/@kobetsu_no_suuji' },
       { label: 'note', href: 'https://note.com/hoshimiya_yui77' },
-    ],
-  },
-  {
-    name: '星宮ゆい',
-    tagline: '金融YouTuber',
-    status: 'YouTube公開中・配信準備中',
-    desc: '銀髪ツインテールの金融YouTuberが、関西弁でスイーツ・邦楽ロック・最新ニュースを語ります。YouTubeで動画を公開中で、ライブ配信の準備を進めています。',
-    links: [
-      { label: '星宮ゆいのページ', href: 'https://yui.tagtech.jp/' },
-      { label: 'YouTube', href: 'https://www.youtube.com/@hoshimiya_yui77' },
-      { label: 'noteで読む🌰', href: 'https://note.com/hoshimiya_yui77' },
     ],
   },
   {
@@ -220,6 +228,21 @@ const kobetsuFeatures = [
   },
 ]
 
+const yuiTopics = [
+  {
+    title: '金融・相場解説',
+    desc: '決算や経済指標、金利や為替の動きを、出典と仕組みから関西弁で解説します。売買の判断はせず、事実と読み方を伝えます。',
+  },
+  {
+    title: 'スイーツと邦楽ロック',
+    desc: '推しスイーツ1位はモンブラン🌰。syrup16g、kurayamisaka、plentyなど邦楽ロックも大好きです。',
+  },
+  {
+    title: '読書と勉強',
+    desc: '本と調べものが好きで、気になったことは仕組みまで深掘りします。最新ニュースの解説も得意です。',
+  },
+]
+
 const eruranTabs = [
   {
     title: '盛り上がり配信',
@@ -236,6 +259,7 @@ const eruranTabs = [
 ]
 
 const ticker = [
+  '金融YouTuber 星宮ゆい🌰',
   'えるらん — 盛り上がり配信ランキング',
   '配信で勝ちたい人のための戦略アプリ',
   '無駄な配信時間を減らす',
@@ -247,7 +271,6 @@ const ticker = [
   '出典と算式の明記',
   '12星座の運勢ランキング',
   'タロット78枚の意味',
-  '金融YouTuber 星宮ゆい',
   '動画制作パイプライン',
 ]
 
@@ -344,11 +367,18 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200}>
             <p className="text-subheading leading-subheading tracking-subheading text-ash max-w-2xl mx-auto lg:mx-0 mb-10">
-              <Seg text="配信も、占いも、数字の整理も。tagtechは、ふわっちのランキングサイト「えるらん」、配信で勝ちたい人のための戦略アプリ「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、AIで面倒を引き受けて、楽しい時間を取り戻すためのプロダクトを作っています。" />
+              <Seg text="配信も、占いも、数字の整理も。tagtechは、金融YouTuber「星宮ゆい」、ふわっちのランキングサイト「えるらん」、決算XBRLの情報サイト「個別の数字」、配信で勝ちたい人のための戦略アプリ「TagDeck」を柱に、AIで面倒を引き受けて、楽しい時間を取り戻すためのプロダクトを作っています。" />
             </p>
           </Reveal>
           <Reveal delay={300}>
             <div className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-3 mb-12 lg:mb-0">
+              <a
+                href="https://yui.tagtech.jp/"
+                className={`${body} btn-tap rounded-full px-7 py-3 font-semibold text-void transition hover:opacity-90 hover:-translate-y-0.5 w-full sm:w-auto`}
+                style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c9d8f5 100%)' }}
+              >
+                <Seg text="星宮ゆいを見る🌰 →" />
+              </a>
               <a
                 href="https://eruran.tagtech.jp/"
                 className={`${body} btn-tap rounded-full px-7 py-3 font-semibold text-[#2a1503] transition hover:opacity-90 hover:-translate-y-0.5 w-full sm:w-auto`}
@@ -358,9 +388,6 @@ export default function Home() {
               </a>
               <a href="https://tagdeck.jp/" className={`${body} ${btnGhost} w-full sm:w-auto`}>
                 <span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">30秒で</span><wbr/><span className="keep">試す →</span>
-              </a>
-              <a href="https://kobetsu.tagtech.jp/" className={`${body} ${btnGhost} w-full sm:w-auto`}>
-                <Seg text="個別の数字を見る" />
               </a>
               <a href="#pillars" className={`${body} ${btnGhost} w-full sm:w-auto`}>
                 <Seg text="柱を見る" />
@@ -383,10 +410,90 @@ export default function Home() {
             </dl></div>
           </Reveal></div>
           <div className="mt-12 lg:mt-16 text-center">
-            <a href="#eruran" className={`${body} text-smoke hover:text-snow transition-colors`}>
-              <Seg text="まず、えるらんから" /> <span className="cue-bounce inline-block">↓</span>
+            <a href="#yui" className={`${body} text-smoke hover:text-snow transition-colors`}>
+              <Seg text="まず、星宮ゆいから" /> <span className="cue-bounce inline-block">↓</span>
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* ---------- 星宮ゆい特集 ---------- */}
+      <section id="yui" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
+        <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
+          <Reveal>
+            <p className="text-caption leading-caption tracking-caption font-semibold text-electric-iris text-center lg:text-left mb-3 uppercase">
+              Featured
+            </p>
+            <SectionTitle>
+              <span className="keep">星宮ゆい🌰 —</span><wbr/><span className="keep">金融YouTuber</span>
+            </SectionTitle>
+            <SectionLead>
+              <span className="keep">銀髪ツインテール、</span><wbr/><span className="keep">関西弁。</span><wbr/><span className="keep">相場の動きや</span><wbr/><span className="keep">決算、</span><wbr/><span className="keep">経済指標を、</span><wbr/><span className="keep">出典と仕組みから</span><wbr/><span className="keep">分かりやすく</span><wbr/><span className="keep">解説します。</span><wbr/><span className="keep">暮らしの</span><wbr/><span className="keep">数字や</span><wbr/><span className="keep">スイーツの</span><wbr/><span className="keep">価格にも、</span><wbr/><span className="keep">つなげて</span><wbr/><span className="keep">話します。</span>
+            </SectionLead>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <article
+              className="lift rounded-xl border bg-charcoal-card p-5 sm:p-6 lg:p-10"
+              style={{
+                borderColor: 'rgba(143,176,236,0.5)',
+                background:
+                  'linear-gradient(160deg, rgba(86,131,218,0.18) 0%, rgba(86,131,218,0.04) 45%, transparent 75%), #111111',
+              }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <h3 className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow">
+                  <Seg text="星宮ゆい" />{' '}
+                  <span className="text-ash font-medium">
+                    <Seg text="— 金融YouTuber" />
+                  </span>
+                </h3>
+                <span className={`${chip} text-snow bg-electric-iris/25 font-semibold`}>
+                  <Seg text="配信・動画公開中" />
+                </span>
+              </div>
+
+              <div className="grid sm:grid-cols-3 gap-4 lg:gap-5 mb-6 lg:mb-8">
+                {yuiTopics.map(({ title, desc }) => (
+                  <div
+                    key={title}
+                    className="rounded-lg border bg-void/40 p-4 lg:p-5"
+                    style={{ borderColor: 'rgba(143,176,236,0.35)' }}
+                  >
+                    <h4 className={`${body} font-semibold text-electric-iris mb-1`}>
+                      <Seg text={title} />
+                    </h4>
+                    <p className="text-caption leading-caption tracking-caption text-ash">
+                      <Seg text={desc} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <a
+                  href="https://yui.tagtech.jp/"
+                  className={`${bodyLg} btn-tap rounded-full px-9 py-4 font-semibold text-void text-center transition hover:opacity-90 hover:-translate-y-0.5 w-full sm:w-auto`}
+                  style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c9d8f5 100%)' }}
+                >
+                  <Seg text="星宮ゆいのページを開く →" />
+                </a>
+                <div className="flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-2">
+                  <a href="https://x.com/hoshimiya_yui77" className={link}>
+                    <Seg text="X →" />
+                  </a>
+                  <a href="https://www.youtube.com/@hoshimiya_yui77" className={link}>
+                    <Seg text="YouTube →" />
+                  </a>
+                  <a href="https://whowatch.tv/profile/t:hoshimiya_yui77" className={link}>
+                    <Seg text="ふわっち →" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+
+          <NextCue href="#eruran" label="次は、えるらん" />
         </div>
       </section>
 
@@ -471,7 +578,7 @@ export default function Home() {
               <Seg text="tagtechの柱" />
             </SectionTitle>
             <SectionLead>
-              <Seg text="ふわっちのランキング、決算の数字、金融YouTuber、配信の現場。tagtechはこれらを柱に、判断を数字で支えます。" />
+              <Seg text="金融YouTuber、ふわっちのランキング、決算の数字、配信の現場。tagtechはこれらを柱に、判断を数字で支えます。" />
             </SectionLead>
           </Reveal>
 
