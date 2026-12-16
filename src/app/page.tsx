@@ -171,8 +171,9 @@ const stats = [
 const pillars = [
   {
     name: '星宮ゆい',
-    img: '/images/products/yui-1.webp',
+    img: '/images/products/yui-original.webp',
     imgAlt: '星宮ゆいの原画',
+    imgFit: 'contain',
     tagline: '金融YouTuber',
     status: '配信・動画公開中',
     desc: '銀髪ツインテール、関西弁の金融YouTuber。相場の動きや決算、経済指標を出典と仕組みから解説し、スイーツ・邦楽ロック・読書の話題も届けます。',
@@ -185,6 +186,7 @@ const pillars = [
   {
     name: 'えるらん',
     img: '/images/products/eruran-1.webp',
+    imgFit: 'cover',
     imgAlt: 'えるらんの盛り上がり配信画面',
     tagline: '今、盛り上がってる配信が分かる',
     status: '公開中',
@@ -194,6 +196,7 @@ const pillars = [
   {
     name: '個別の数字',
     img: '/images/products/kobetsu-1.webp',
+    imgFit: 'cover',
     imgAlt: '個別の数字の同業比較チャート画面',
     tagline: '決算XBRLの数字を並べる情報サイト',
     status: '公開中',
@@ -207,6 +210,7 @@ const pillars = [
   {
     name: 'TagDeck',
     img: '/images/products/tagdeck-1.webp',
+    imgFit: 'cover',
     imgAlt: 'TagDeckの入口ページ画面',
     tagline: '配信で勝ちたい人のための戦略アプリ',
     status: 'オープンベータ・無料',
@@ -267,12 +271,17 @@ const eruranTabs = [
   },
 ]
 
-/* プロダクト画像スライド（素材: public/images/products/*.webp、各1280x720）
- * 星宮ゆいは原画固定素材、他は実画面スクリーンショット（2026-12-16撮影） */
+/* プロダクト画像スライド（素材: public/images/products/*.webp）
+ * 星宮ゆいは原画そのもの（fuwatch-thumbnail-original-1080、切り抜きなし・contain表示）、
+ * 他は実画面スクリーンショット（2026-12-16撮影、各1280x720） */
 const yuiSlides = [
-  { src: '/images/products/yui-1.webp', alt: '星宮ゆいの原画。銀髪ツインテールにヘッドセット、星空と三日月の背景' },
-  { src: '/images/products/yui-2.webp', alt: '星宮ゆいの原画。夜空と街の灯りを背景に白いシャツ姿' },
-  { src: '/images/products/yui-3.webp', alt: '星宮ゆいの原画アップ。銀髪ツインテールとヘッドセット' },
+  {
+    src: '/images/products/yui-original.webp',
+    alt: '星宮ゆいの原画。銀髪ツインテールにヘッドセット、白いシャツ姿。星空と三日月、街の灯りの背景',
+    fit: 'contain' as const,
+    width: 1080,
+    height: 1080,
+  },
 ]
 const eruranSlides = [
   { src: '/images/products/eruran-1.webp', alt: 'えるらんの盛り上がり配信タブ。急上昇ワードと集計カード' },
@@ -517,7 +526,8 @@ export default function Home() {
               <LiteYouTube
                 videoId="UKlD_p2_OdY"
                 title="星宮ゆい デビュー動画"
-                poster="/images/products/yui-1.webp"
+                poster="/images/products/yui-original.webp"
+                posterFit="contain"
                 posterAlt="星宮ゆいの原画。デビュー動画のポスター"
                 className="mb-6 lg:mb-8"
               />
@@ -637,7 +647,7 @@ export default function Home() {
           </Reveal>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pillars.map(({ name, img, imgAlt, tagline, status, desc, links }, i) => (
+            {pillars.map(({ name, img, imgAlt, imgFit, tagline, status, desc, links }, i) => (
               <Reveal key={name} delay={i * 80}>
                 <article className={`${card} h-full flex flex-col`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -649,7 +659,9 @@ export default function Home() {
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="mb-4 aspect-video w-full rounded-lg border border-slate-edge object-cover"
+                    className={`mb-4 aspect-video w-full rounded-lg border border-slate-edge ${
+                      imgFit === 'contain' ? 'object-contain bg-[#0a1a38]' : 'object-cover'
+                    }`}
                   />
                   <div className="flex items-center justify-between gap-3 mb-3">
                     <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow">

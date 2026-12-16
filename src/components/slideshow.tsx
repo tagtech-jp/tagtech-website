@@ -2,7 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-export type Slide = { src: string; alt: string }
+export type Slide = {
+  src: string
+  alt: string
+  /* 原画など切り抜きたくない画像は contain で全体を見せる */
+  fit?: 'cover' | 'contain'
+  width?: number
+  height?: number
+}
 
 /**
  * プロダクト画像スライド（カルーセル）。
@@ -98,13 +105,15 @@ export function Slideshow({
             <img
               src={slide.src}
               alt={slide.alt}
-              width={1280}
-              height={720}
+              width={slide.width ?? 1280}
+              height={slide.height ?? 720}
               loading={i === 0 && priority ? 'eager' : 'lazy'}
               fetchPriority={i === 0 && priority ? 'high' : 'auto'}
               decoding="async"
               draggable={false}
-              className="h-full w-full object-cover"
+              className={`h-full w-full ${
+                slide.fit === 'contain' ? 'object-contain bg-[#0a1a38]' : 'object-cover'
+              }`}
             />
           </div>
         ))}
@@ -156,12 +165,14 @@ export function LiteYouTube({
   title,
   poster,
   posterAlt,
+  posterFit = 'cover',
   className = '',
 }: {
   videoId: string
   title: string
   poster: string
   posterAlt: string
+  posterFit?: 'cover' | 'contain'
   className?: string
 }) {
   const [playing, setPlaying] = useState(false)
@@ -191,7 +202,9 @@ export function LiteYouTube({
             loading="lazy"
             decoding="async"
             draggable={false}
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${
+              posterFit === 'contain' ? 'object-contain bg-[#0a1a38]' : 'object-cover'
+            }`}
           />
           <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/35">
             <span className="flex size-16 items-center justify-center rounded-full bg-black/60 text-2xl text-white backdrop-blur transition group-hover:scale-105">
