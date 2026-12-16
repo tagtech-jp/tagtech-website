@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: 'tagtech | AIと一緒に、楽しい毎日を。',
   description:
-    'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。配信で勝ちたい人のための戦略アプリ「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。',
+    'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。ふわっちの盛り上がり配信とランキングが見られる「えるらん」をはじめ、配信で勝ちたい人のための戦略アプリ「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。',
 }
 
 const budouxParser = loadDefaultJapaneseParser()
@@ -65,6 +65,14 @@ function Seg({ text }: { text: string }) {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'えるらん',
+      url: 'https://eruran.tagtech.jp',
+      description:
+        'ふわっちの盛り上がり配信、全体ランキング、イベント別ランキングをひと目で確認できるランキングサイト。推しの配信も、イベントの行方も追えます。',
+      publisher: { '@id': 'https://tagtech.jp/#org' },
+    },
     {
       '@type': 'SoftwareApplication',
       name: 'TagDeck',
@@ -139,13 +147,20 @@ function NextCue({ href, label }: { href: string; label: string }) {
 }
 
 const stats = [
-  { to: 3, suffix: '', label: '公開中のプロダクト' },
+  { to: 4, suffix: '', label: '公開中のプロダクト' },
   { to: 4, suffix: '', label: 'YouTubeチャンネル' },
   { to: 15, suffix: '', label: '競合チャンネルを日次計測' },
   { to: 30, suffix: '秒', label: 'で試せるTagDeckデモ' },
 ]
 
 const pillars = [
+  {
+    name: 'えるらん',
+    tagline: '今、盛り上がってる配信が分かる',
+    status: '公開中',
+    desc: 'ふわっちの盛り上がり配信、全体ランキング、イベント別ランキングをひと目で。推しの配信も、イベントの行方も追えます。',
+    links: [{ label: 'えるらんを開く', href: 'https://eruran.tagtech.jp/' }],
+  },
   {
     name: '個別の数字',
     tagline: '決算XBRLの数字を並べる情報サイト',
@@ -199,7 +214,23 @@ const kobetsuFeatures = [
   },
 ]
 
+const eruranTabs = [
+  {
+    title: '盛り上がり配信',
+    desc: 'いま盛り上がっているふわっちの配信を、一覧で確認できます。',
+  },
+  {
+    title: '全体ランキング',
+    desc: 'ふわっち全体のランキングを追って、勢いのある配信者が分かります。',
+  },
+  {
+    title: 'イベント別',
+    desc: 'イベントごとのランキングで、順位の行方を見守れます。',
+  },
+]
+
 const ticker = [
+  'えるらん — 盛り上がり配信ランキング',
   '配信で勝ちたい人のための戦略アプリ',
   '無駄な配信時間を減らす',
   'イベントの勝ち筋を把握',
@@ -307,19 +338,26 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200}>
             <p className="text-subheading leading-subheading tracking-subheading text-ash max-w-2xl mx-auto lg:mx-0 mb-10">
-              <Seg text="配信も、占いも、数字の整理も。tagtechは、配信で勝ちたい人のための戦略アプリ「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、AIで面倒を引き受けて、楽しい時間を取り戻すためのプロダクトを作っています。" />
+              <Seg text="配信も、占いも、数字の整理も。tagtechは、ふわっちのランキングサイト「えるらん」、配信で勝ちたい人のための戦略アプリ「TagDeck」、決算XBRLの情報サイト「個別の数字」、金融YouTuber「星宮ゆい」を柱に、AIで面倒を引き受けて、楽しい時間を取り戻すためのプロダクトを作っています。" />
             </p>
           </Reveal>
           <Reveal delay={300}>
             <div className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-3 mb-12 lg:mb-0">
-              <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary} w-full sm:w-auto`}>
+              <a
+                href="https://eruran.tagtech.jp/"
+                className={`${body} btn-tap rounded-full px-7 py-3 font-semibold text-[#2a1503] transition hover:opacity-90 hover:-translate-y-0.5 w-full sm:w-auto`}
+                style={{ background: 'linear-gradient(135deg, #ffb25e 0%, #ff8a1e 100%)' }}
+              >
+                <Seg text="えるらんを見る →" />
+              </a>
+              <a href="https://tagdeck.jp/" className={`${body} ${btnGhost} w-full sm:w-auto`}>
                 <span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">30秒で</span><wbr/><span className="keep">試す →</span>
               </a>
               <a href="https://kobetsu.tagtech.jp/" className={`${body} ${btnGhost} w-full sm:w-auto`}>
                 <Seg text="個別の数字を見る" />
               </a>
               <a href="#pillars" className={`${body} ${btnGhost} w-full sm:w-auto`}>
-                <Seg text="3つの柱を見る" />
+                <Seg text="柱を見る" />
               </a>
             </div>
           </Reveal>
@@ -339,10 +377,82 @@ export default function Home() {
             </dl></div>
           </Reveal></div>
           <div className="mt-12 lg:mt-16 text-center">
-            <a href="#pillars" className={`${body} text-smoke hover:text-snow transition-colors`}>
-              <Seg text="まず、3つの柱から" /> <span className="cue-bounce inline-block">↓</span>
+            <a href="#eruran" className={`${body} text-smoke hover:text-snow transition-colors`}>
+              <Seg text="まず、えるらんから" /> <span className="cue-bounce inline-block">↓</span>
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* ---------- えるらん特集 ---------- */}
+      <section id="eruran" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
+        <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
+          <Reveal>
+            <p className="text-caption leading-caption tracking-caption font-semibold text-[#ffb25e] text-center lg:text-left mb-3 uppercase">
+              Featured
+            </p>
+            <SectionTitle>
+              <span className="keep">えるらん —</span><wbr/><span className="keep">今、盛り上がってる</span><wbr/><span className="keep">配信が分かる</span>
+            </SectionTitle>
+            <SectionLead>
+              <Seg text="ふわっちの盛り上がり配信、全体ランキング、イベント別ランキングをひと目で。推しの配信も、イベントの行方も、えるらんで追えます。" />
+            </SectionLead>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <article
+              className="lift rounded-xl border bg-charcoal-card p-5 sm:p-6 lg:p-10"
+              style={{
+                borderColor: 'rgba(255,138,30,0.45)',
+                background:
+                  'linear-gradient(160deg, rgba(255,138,30,0.14) 0%, rgba(255,138,30,0.03) 45%, transparent 75%), #111111',
+              }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <h3 className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow">
+                  <Seg text="えるらん" />{' '}
+                  <span className="text-ash font-medium">
+                    <Seg text="— ふわっちランキングサイト" />
+                  </span>
+                </h3>
+                <span className={`${chip} text-[#2a1503] font-semibold`} style={{ background: '#ff8a1e' }}>
+                  <Seg text="公開中" />
+                </span>
+              </div>
+
+              <div className="grid sm:grid-cols-3 gap-4 lg:gap-5 mb-6 lg:mb-8">
+                {eruranTabs.map(({ title, desc }) => (
+                  <div
+                    key={title}
+                    className="rounded-lg border bg-void/40 p-4 lg:p-5"
+                    style={{ borderColor: 'rgba(255,138,30,0.35)' }}
+                  >
+                    <h4 className={`${body} font-semibold text-[#ffb25e] mb-1`}>
+                      <Seg text={title} />
+                    </h4>
+                    <p className="text-caption leading-caption tracking-caption text-ash">
+                      <Seg text={desc} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <a
+                  href="https://eruran.tagtech.jp/"
+                  className={`${bodyLg} btn-tap rounded-full px-9 py-4 font-semibold text-[#2a1503] text-center transition hover:opacity-90 hover:-translate-y-0.5 w-full sm:w-auto`}
+                  style={{ background: 'linear-gradient(135deg, #ffb25e 0%, #ff8a1e 100%)' }}
+                >
+                  <Seg text="えるらんを開く →" />
+                </a>
+                <p className="text-caption leading-caption tracking-caption text-smoke text-center sm:text-left">
+                  <Seg text="データの出典を明記し、掲載に関する削除窓口を設けています。" />
+                </p>
+              </div>
+            </article>
+          </Reveal>
+
+          <NextCue href="#pillars" label="次は、tagtechの柱" />
         </div>
       </section>
 
@@ -352,14 +462,14 @@ export default function Home() {
           <Reveal>
             <Eyebrow>Pillars</Eyebrow>
             <SectionTitle>
-              <Seg text="tagtechの3つの柱" />
+              <Seg text="tagtechの柱" />
             </SectionTitle>
             <SectionLead>
-              <Seg text="配信の現場、決算の数字、金融YouTuber。tagtechはこの3つを柱に、判断を数字で支えます。" />
+              <Seg text="ふわっちのランキング、決算の数字、金融YouTuber、配信の現場。tagtechはこれらを柱に、判断を数字で支えます。" />
             </SectionLead>
           </Reveal>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {pillars.map(({ name, tagline, status, desc, links }, i) => (
               <Reveal key={name} delay={i * 80}>
                 <article className={`${card} h-full flex flex-col`}>
@@ -423,7 +533,7 @@ export default function Home() {
               <span className="keep">プロダクト</span>
             </SectionTitle>
             <SectionLead>
-              <Seg text="公開中の3つと、開発予定の1つ。どれも「判断を数字で支える」が軸です。" />
+              <Seg text="公開中の4つと、開発予定の1つ。どれも「判断を数字で支える」が軸です。" />
             </SectionLead>
           </Reveal>
 
@@ -721,6 +831,36 @@ export default function Home() {
               <a href="https://tagdeck.jp/" className={`${body} ${btnPrimary} w-full sm:w-auto`}>
                 <span className="keep">無料で</span><wbr/><span className="keep"><span className="keep">TagDeckを</span></span><wbr/><span className="keep">試す →</span>
               </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- クラウドファンディング予告 ----------
+          CAMPFIRE公開後に、このセクションのボタンへプロジェクトURLを設定して差し替える。
+          公開前は支援受付が始まっている表現・存在しないリンクを載せない。 */}
+      <section id="crowdfunding" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
+        <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
+          <Reveal>
+            <Eyebrow>Crowdfunding</Eyebrow>
+            <SectionTitle>
+              <Seg text="クラウドファンディング準備中" />
+            </SectionTitle>
+          </Reveal>
+          <Reveal delay={80}>
+            <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
+              <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
+                <Seg text="準備中" />
+              </span>
+              <p className="text-heading leading-heading font-semibold text-snow mb-4">
+                <Seg text="テーマは「星宮ゆいの完成と安定配信」" />
+              </p>
+              <p className={`${body} text-ash mb-6`}>
+                <Seg text="銀髪ツインテールの金融YouTuber「星宮ゆい」のモデル完成と、安定した配信環境づくりに向けて、CAMPFIREでのクラウドファンディングを準備しています。目標額50万円を目安に、リターンの内容を詰めているところです。公開したら、このページでお知らせします。" />
+              </p>
+              <p className="text-caption leading-caption tracking-caption text-smoke">
+                <Seg text="支援の受付はまだ始まっていません。" />
+              </p>
             </div>
           </Reveal>
         </div>
