@@ -1044,10 +1044,9 @@ export default function Home() {
       </section>
 
       {/* ---------- クラウドファンディング開始予定 ----------
-          CAMPFIRE審査提出済み（2026-12-16受理）、2026-12-24開始予定。
-          CAMPFIRE公開後は、このセクションのボタンをプロジェクトURLへ差し替える
-          （支援意向アンケートのボタンは判定後に外す）。
-          公開前は支援受付が始まっている表現・存在しないリンクを載せない。 */}
+          CAMPFIRE「もうすぐ公開」（2026-12-17確認）、2026-12-24開始予定。
+          主ボタンはCAMPFIREプロジェクトページ（お気に入り登録で公開通知）、
+          支援意向アンケートは副ボタン。開始前は支援受付中の表現にしない。 */}
       <section id="crowdfunding" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
         <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal>
@@ -1059,21 +1058,31 @@ export default function Home() {
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
               <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
-                <Seg text="審査中" />
+                <Seg text="もうすぐ公開" />
               </span>
               <p className={`${body} text-ash mb-6`}>
-                <Seg text="「星宮ゆいの完成と安定配信」をテーマに、CAMPFIREで目標50万円、ストレッチ目標500万円のクラウドファンディングを12月24日クリスマスイブから始める予定です。現在は審査中で、支援の受付は開始前です。開始前に「気になる」を教えてもらえると、初日の勢いにつながります。" />
+                <Seg text="「星宮ゆいの完成と安定配信」をテーマに、CAMPFIREで基本目標50万円（All-or-Nothing）、ストレッチ目標500万円のクラウドファンディングを12月24日クリスマスイブから始めます。プロジェクトページは「もうすぐ公開」で、500円の純応援コースもあります。お気に入り登録をすると、公開された際にメールで通知が届きます。" />
               </p>
-              <a
-                href="https://forms.gle/dsPubLNbQHk6y3WH8"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${body} ${btnPrimary} inline-block w-full sm:w-auto mb-4`}
-              >
-                <Seg text="支援意向アンケートに答える（1分） →" />
-              </a>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
+                <a
+                  href="https://camp-fire.jp/projects/1004715/view"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${body} ${btnPrimary} inline-block w-full sm:w-auto`}
+                >
+                  <Seg text="CAMPFIREでお気に入り登録 →" />
+                </a>
+                <a
+                  href="https://forms.gle/dsPubLNbQHk6y3WH8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${body} ${btnGhost} inline-block w-full sm:w-auto`}
+                >
+                  <Seg text="支援意向アンケートに答える（1分）" />
+                </a>
+              </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                <Seg text="審査結果や準備状況により、開始日が変わる場合があります。" />
+                <Seg text="支援の受付は12月24日の開始からです。準備状況により、開始日が変わる場合があります。" />
               </p>
             </div>
           </Reveal>
