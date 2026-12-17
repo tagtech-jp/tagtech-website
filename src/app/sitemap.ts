@@ -16,7 +16,7 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map(({ path, priority }) => ({
-    // canonical繝ｻ蜀・Κ繝ｪ繝ｳ繧ｯ・域忰蟆ｾ繧ｹ繝ｩ繝・す繝･縺ゅｊ・峨→荳閾ｴ縺輔○繧九ゅせ繝ｩ繝・す繝･縺ｪ縺励・308霆｢騾√＆繧後ｋ縺溘ａsitemap縺ｫ霈峨○縺ｪ縺・
+    // match canonical/internal links (trailing slash); slash-less URLs 308-redirect
     url: `${baseUrl}${path === '' ? '/' : path.endsWith('/') ? path : `${path}/`}`,
     lastModified: new Date('2026-12-10'),
     changeFrequency: 'weekly',
