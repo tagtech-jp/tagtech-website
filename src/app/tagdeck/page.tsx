@@ -4,7 +4,10 @@ import { loadDefaultJapaneseParser } from 'budoux'
 import { Reveal } from '@/components/motion'
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/tagdeck/' },
+  alternates: {
+    canonical: '/tagdeck/',
+    languages: { ja: '/tagdeck/', en: '/en/tagdeck/', 'x-default': '/tagdeck/' },
+  },
   title: 'TagDeck — 配信で勝ちたい人のための戦略アプリ',
   description:
     'TagDeckは、配信で勝ちたい人のための戦略アプリ。無駄な配信時間を減らし、イベントの勝ち筋を把握し、リスナーとの関係を強化し、配信活動の収益性を改善します。オープンベータ無料公開中、30秒デモあり。',

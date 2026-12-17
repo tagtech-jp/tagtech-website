@@ -2,7 +2,10 @@ import type { Metadata } from 'next'
 import { Reveal } from '@/components/motion'
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/org/' },
+  alternates: {
+    canonical: '/org/',
+    languages: { ja: '/org/', en: '/en/org/', 'x-default': '/org/' },
+  },
   title: '組織体制',
   description:
     'tagtechの組織体制 — 人間1名の意思決定のもと、役割ごとに分かれたAIエージェントが実務を担う仮想組織の運営体制を公開します。',

@@ -1,6 +1,10 @@
-import Link from 'next/link'
+'use client'
 
-const cols = [
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+/* 多言語対応（2026-12-18）: /en/ 配下では英語ラベル＋英語版内部リンクに切り替える */
+const colsJa = [
   {
     title: 'プロダクト',
     items: [
@@ -30,7 +34,41 @@ const cols = [
   },
 ]
 
+const colsEn = [
+  {
+    title: 'Products',
+    items: [
+      { href: 'https://tagdeck.jp/', label: 'TagDeck' },
+      { href: 'https://oborozuki.jp/', label: 'Oborozuki' },
+      { href: '/en/tagdeck', label: 'About TagDeck' },
+    ],
+  },
+  {
+    title: 'Projects',
+    items: [
+      { href: 'https://yui.tagtech.jp/', label: 'Hoshimiya Yui' },
+      { href: 'https://www.youtube.com/@aishishokukai', label: 'AI Shishokukai' },
+      { href: 'https://www.youtube.com/@aifukugyolab1022', label: 'AI Fukugyo Lab' },
+      { href: 'https://urakick.vercel.app/', label: 'Urakick-dan official site' },
+    ],
+  },
+  {
+    title: 'tagtech',
+    items: [
+      { href: '/en/business', label: 'Business structure' },
+      { href: '/en/about', label: 'About' },
+      { href: 'https://x.com/tagtech_jp', label: 'X @tagtech_jp' },
+      { href: '/en/contact', label: 'Contact' },
+      { href: '/en/privacy', label: 'Privacy policy' },
+    ],
+  },
+]
+
 export default function Footer() {
+  const pathname = usePathname() ?? '/'
+  const en = pathname === '/en' || pathname.startsWith('/en/')
+  const cols = en ? colsEn : colsJa
+
   return (
     <footer className="border-t border-slate-edge bg-void mt-auto">
       <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10 py-12 lg:py-16">
@@ -39,9 +77,16 @@ export default function Footer() {
             <p className="font-semibold text-subheading leading-subheading tracking-subheading text-snow mb-2">
               tagtech
             </p>
-            <p className="text-body leading-body tracking-body text-smoke max-w-xs">
-              <span className="keep">AIと</span><wbr/><span className="keep">一緒に、</span><wbr/><span className="keep">楽しい</span><wbr/><span className="keep">毎日を。</span><wbr/><span className="keep">AIで</span><wbr/><span className="keep">面倒を</span><wbr/><span className="keep">引き受けて、</span><wbr/><span className="keep">楽しい</span><wbr/><span className="keep">時間を</span><wbr/><span className="keep">取り戻す</span><wbr/><span className="keep">プロダクトを</span><wbr/><span className="keep">作っています。</span>
-            </p>
+            {en ? (
+              <p className="text-body leading-body tracking-body text-smoke max-w-xs">
+                A happier everyday, together with AI. We build products that take the
+                tedious work off your hands, so you can take your time back.
+              </p>
+            ) : (
+              <p className="text-body leading-body tracking-body text-smoke max-w-xs">
+                <span className="keep">AIと</span><wbr/><span className="keep">一緒に、</span><wbr/><span className="keep">楽しい</span><wbr/><span className="keep">毎日を。</span><wbr/><span className="keep">AIで</span><wbr/><span className="keep">面倒を</span><wbr/><span className="keep">引き受けて、</span><wbr/><span className="keep">楽しい</span><wbr/><span className="keep">時間を</span><wbr/><span className="keep">取り戻す</span><wbr/><span className="keep">プロダクトを</span><wbr/><span className="keep">作っています。</span>
+              </p>
+            )}
           </div>
           {cols.map(({ title, items }) => (
             <nav key={title} aria-label={title}>
