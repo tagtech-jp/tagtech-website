@@ -50,6 +50,7 @@ function Seg({ text }: { text: string }) {
         cut = m ? m[0].length - 1 : -1
       }
       if (cut < 2) break
+      while (cut + 1 < rest.length && /[）。、」]/.test(rest[cut + 1])) cut += 1
       parts.push(rest.slice(0, cut + 1))
       rest = rest.slice(cut + 1)
     }
@@ -773,7 +774,7 @@ export default function Home() {
                   <span className="keep">配信者だけでなく、</span><wbr/><span className="keep">応援する</span><wbr/><span className="keep">リスナー向けの</span><wbr/><span className="keep">公開プレビューも</span><wbr/><span className="keep">ベータ提供中です</span>
                 </h4>
                 <p className={`${body} text-ash`}>
-                  <Seg text="ログイン不要の公開プレビューをベータ提供中です。推し配信者のイベント順位・ボーダーライン・残り時間を一緒に追えます。目標までの進捗が分かるリスナー向け応援ページも提供中です。応援ページでは、自分の応援の記録（累計ポイント・参加イベント数・称号バッジ）を応援パスポートとして確認でき、イベント中は貢献ptランキング（上位5件と本人の順位、金額表示なし）も見られます。複数プラットフォームを横断するフォローや通知は、今後の拡張として検討中です。" />
+                  <Seg text="ログイン不要の公開プレビューをベータ提供中です。推し配信者のイベント順位・ボーダーライン・残り時間を一緒に追えます。目標までの進捗が分かるリスナー向け応援ページも提供中です。応援ページでは、自分の応援の記録（累計ポイント・参加イベント数・称号バッジ）を応援パスポートとして確認でき、イベント中は貢献ptランキング（上位5件と本人の順位、金額表示なし）も見られます。複数プラットフォームを横断するフォローと配信通知も提供中です。応援ページから登録不要でフォローでき、配信が始まるとブラウザの通知でお知らせします（通知にはブラウザの許可が必要です。同一配信者からの通知は3時間に最大1通、1日最大10通まで）。通知に対応していない環境では、フォロー一覧の『配信中』表示で確認できます。入賞難易度と過去ボーダー目安、えるらんからの連携導線、応援ページの表示名自動取得、ID設定の手順ガイドも追加しました。" />
                 </p>
                 <p className={`${body} mt-3`}>
                   <a href="https://tagdeck.jp/preview" className="text-electric-iris underline underline-offset-4 hover:opacity-80"><span className="keep">公開プレビューを</span><wbr/><span className="keep">開く</span><wbr/><span className="keep"> →</span></a>
