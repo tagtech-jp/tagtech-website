@@ -111,17 +111,17 @@ export default function PrivacyPage() {
         <h2 className={`${h2} mb-3`}>アクセス情報と Cookie</h2>
         <p className={`${body} mb-3`}>
           <span className="keep">当サイトは、</span><wbr/><span className="keep">アクセス状況の</span><wbr/><span className="keep">把握と</span><wbr/><span className="keep">サイト改善の</span><wbr/><span className="keep">ために、</span><wbr/><span className="keep">Cloudflare Web Analytics と</span><wbr/><span className="keep">Google アナリティクス（GA4）を</span><wbr/><span className="keep">利用しています。</span><wbr/><span className="keep">Cloudflare Web Analytics は</span><wbr/><span className="keep">Cookie を使わず、</span><wbr/><span className="keep">個人を特定する</span><wbr/><span className="keep">情報は</span><wbr/><span className="keep">収集しません（</span>
-          <ExternalLink href="https://www.cloudflare.com/privacypolicy/">Cloudflare のプライバシーポリシー</ExternalLink>
+          <ExternalLink href="https://www.cloudflare.com/privacypolicy/"><span className="keep">Cloudflare の</span><wbr/><span className="keep">プライバシー</span><wbr/><span className="keep">ポリシー</span></ExternalLink>
           <span className="keep">）。</span>
         </p>
         <p className={`${body} mb-3`}>
           <span className="keep">Google アナリティクスは</span><wbr/><span className="keep">Cookie を使って、</span><wbr/><span className="keep">閲覧ページ、</span><wbr/><span className="keep">参照元、</span><wbr/><span className="keep">デバイス・</span><wbr/><span className="keep">ブラウザ情報、</span><wbr/><span className="keep">おおよその</span><wbr/><span className="keep">地域などの</span><wbr/><span className="keep">利用状況を</span><wbr/><span className="keep">収集し、</span><wbr/><span className="keep">Google へ</span><wbr/><span className="keep">送信します。</span><wbr/><span className="keep">Google による</span><wbr/><span className="keep">データの</span><wbr/><span className="keep">収集・処理に</span><wbr/><span className="keep">ついては、</span>
-          <ExternalLink href="https://www.google.com/policies/privacy/partners/">Google のパートナーサイトにおけるデータ使用について</ExternalLink>
+          <ExternalLink href="https://www.google.com/policies/privacy/partners/"><span className="keep">Google の</span><wbr/><span className="keep">パートナーサイトに</span><wbr/><span className="keep">おける</span><wbr/><span className="keep">データ使用に</span><wbr/><span className="keep">ついて</span></ExternalLink>
           <span className="keep">を</span><wbr/><span className="keep">ご覧ください。</span><wbr/><span className="keep">広告用の</span><wbr/><span className="keep">Cookie や</span><wbr/><span className="keep">広告目的の</span><wbr/><span className="keep">データ利用は</span><wbr/><span className="keep">行いません。</span><wbr/><span className="keep">EEA・英国・</span><wbr/><span className="keep">スイスからの</span><wbr/><span className="keep">アクセスに</span><wbr/><span className="keep">ついては、</span><wbr/><span className="keep">同意が</span><wbr/><span className="keep">ないため</span><wbr/><span className="keep">Cookie による</span><wbr/><span className="keep">計測を</span><wbr/><span className="keep">行いません。</span>
         </p>
         <p className={`${body} mb-3`}>
           <span className="keep">計測を</span><wbr/><span className="keep">止めたい場合は、</span><wbr/><span className="keep">ブラウザの</span><wbr/><span className="keep">Cookie 設定で</span><wbr/><span className="keep">無効化するか、</span>
-          <ExternalLink href="https://tools.google.com/dlpage/gaoptout">Google アナリティクス オプトアウト アドオン</ExternalLink>
+          <ExternalLink href="https://tools.google.com/dlpage/gaoptout"><span className="keep">Google</span><wbr/><span className="keep"> アナリティクス</span><wbr/><span className="keep"> オプトアウト</span><wbr/><span className="keep"> アドオン</span></ExternalLink>
           <span className="keep">を</span><wbr/><span className="keep">ご利用ください。</span>
         </p>
         <p className={body}>
