@@ -52,7 +52,21 @@ function Seg({ text }: { text: string }) {
         const m = window.match(/^.*[はがをにのでとへも]/)
         cut = m ? m[0].length - 1 : -1
       }
-      if (cut < 2) break
+      if (cut < 2) {
+        // 複合名詞（例: 飲食店向けLINE公式AIチャットボット設定代行）は
+        // 文字種の切れ目（漢字/かな/英字/カタカナ）で割る。溢れ防止が優先
+        const cls = (c: string) =>
+          /[A-Za-z0-9]/.test(c) ? 'latin' : /[ァ-ヶー]/.test(c) ? 'kata' : /[ぁ-ん]/.test(c) ? 'hira' : 'kanji'
+        for (let i = window.length - 1; i >= 3; i--) {
+          const a = cls(window[i - 1]); const b = cls(window[i])
+          // 英字/カタカナが絡む切れ目だけ（読み方のような漢字+送り仮名は割らない）
+          if (a !== b && (a === 'latin' || b === 'latin' || a === 'kata' || b === 'kata')) { cut = i - 1; break }
+        }
+      }
+      if (cut < 2) {
+        if (rest.length <= 18) break // 収まる長さは割らない
+        cut = 9 // 最終手段: 溢れるより割る
+      }
       while (cut + 1 < rest.length && /[）。、」]/.test(rest[cut + 1])) cut += 1
       parts.push(rest.slice(0, cut + 1))
       rest = rest.slice(cut + 1)
