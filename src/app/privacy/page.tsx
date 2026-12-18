@@ -62,7 +62,7 @@ export default function PrivacyPage() {
 
         <h3 className={`${h3} mb-2`}>TagTech Growth Collector</h3>
         <p className={`${body} mb-3`}>
-          <span className="keep">当方が</span><wbr/><span className="keep">提供する</span><wbr/><span className="keep">ツール</span><wbr/><span className="keep">「TagTech </span><wbr/><span className="keep">Growth </span><wbr/><span className="keep"><span className="keep">Collector」は</span></span><wbr/><span className="keep">、</span><wbr/><span className="keep">Google </span><wbr/><span className="keep"><span className="keep">アカウントの</span></span><wbr/><span className="keep">認可にもと</span><wbr/><span className="keep">づき、</span><wbr/><span className="keep">
+          <span className="keep">当方が</span><wbr/><span className="keep">提供する</span><wbr/><span className="keep">ツール</span><wbr/><span className="keep">「TagTech </span><wbr/><span className="keep">Growth </span><wbr/><span className="keep"><span className="keep">Collector」は、</span></span><wbr/><span className="keep">Google </span><wbr/><span className="keep"><span className="keep">アカウントの</span></span><wbr/><span className="keep">認可にもと</span><wbr/><span className="keep">づき、</span><wbr/><span className="keep">
           当方が</span><wbr/><span className="keep">運営する</span><wbr/><span className="keep">YouTube </span><wbr/><span className="keep"><span className="keep">チャンネルの</span></span><wbr/><span className="keep">統計情報と</span><wbr/><span className="keep">して</span><wbr/><span className="keep">以下を</span><wbr/><span className="keep"><span className="keep">取得します。</span></span>
         </p>
         <ul className={`${body} list-disc pl-6 space-y-1 mb-3`}>
@@ -101,9 +101,7 @@ export default function PrivacyPage() {
         </p>
         <p className={body}>
           <span className="keep">Growth </span><wbr/><span className="keep">Collector </span><wbr/><span className="keep">が</span><wbr/><span className="keep">取得した</span><wbr/><span className="keep">情報は、</span><wbr/><span className="keep">当方が</span><wbr/><span className="keep">管理する</span><wbr/><span className="keep">Cloudflare </span><wbr/><span className="keep">D1 </span><wbr/><span className="keep"><span className="keep">データベースに</span></span><wbr/><span className="keep"><span className="keep">保管します。</span></span><wbr/><span className="keep"><span className="keep">アクセス権の</span></span><wbr/><span className="keep"><span className="keep">取り消しは、</span></span><wbr/><span className="keep">Google
-  </span><wbr/><span className="keep">        </span><wbr/><span className="keep"><span className="keep">アカウントの</span></span><wbr/><span className="keep"><span className="keep">アプリ接続設定</span></span><wbr/><span className="keep">（</span>
-          <ExternalLink href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</ExternalLink>
-          <span className="keep">）から</span><wbr/><span className="keep">いつでも</span><wbr/><span className="keep">行えます。</span><wbr/><span className="keep"><span className="keep">取り消し後、</span></span><wbr/><span className="keep">当方は</span><wbr/><span className="keep">速やかに</span><wbr/><span className="keep"><span className="keep">保管データを</span></span><wbr/><span className="keep"><span className="keep">削除します。</span></span>
+  </span><wbr/><span className="keep">        </span><wbr/><span className="keep"><span className="keep">アカウントの</span></span><wbr/><ExternalLink href="https://myaccount.google.com/permissions"><span className="keep">アプリ接続設定</span></ExternalLink><span className="keep">から</span><wbr/><span className="keep">いつでも</span><wbr/><span className="keep">行えます。</span><wbr/><span className="keep"><span className="keep">取り消し後、</span></span><wbr/><span className="keep">当方は</span><wbr/><span className="keep">速やかに</span><wbr/><span className="keep"><span className="keep">保管データを</span></span><wbr/><span className="keep"><span className="keep">削除します。</span></span>
         </p>
       </section>
 
@@ -115,14 +113,14 @@ export default function PrivacyPage() {
           <span className="keep">）。</span>
         </p>
         <p className={`${body} mb-3`}>
-          <span className="keep">Google アナリティクスは</span><wbr/><span className="keep">Cookie を使って、</span><wbr/><span className="keep">閲覧ページ、</span><wbr/><span className="keep">参照元、</span><wbr/><span className="keep">デバイス・</span><wbr/><span className="keep">ブラウザ情報、</span><wbr/><span className="keep">おおよその</span><wbr/><span className="keep">地域などの</span><wbr/><span className="keep">利用状況を</span><wbr/><span className="keep">収集し、</span><wbr/><span className="keep">Google へ</span><wbr/><span className="keep">送信します。</span><wbr/><span className="keep">Google による</span><wbr/><span className="keep">データの</span><wbr/><span className="keep">収集・処理に</span><wbr/><span className="keep">ついては、</span>
+          <span className="keep">Google アナリティクスは</span><wbr/><span className="keep">Cookie を使って、</span><wbr/><span className="keep">閲覧ページ、</span><wbr/><span className="keep">参照元、</span><wbr/><span className="keep">デバイス・</span><wbr/><span className="keep">ブラウザ情報、</span><wbr/><span className="keep">おおよその</span><wbr/><span className="keep">地域などの</span><wbr/><span className="keep">利用状況を</span><wbr/><span className="keep">収集し、</span><wbr/><span className="keep">Google へ</span><wbr/><span className="keep">送信します。</span><wbr/><span className="keep">Google による</span><wbr/><span className="keep">データの</span><wbr/><span className="keep">収集・処理については、</span>
           <ExternalLink href="https://www.google.com/policies/privacy/partners/"><span className="keep">Google の</span><wbr/><span className="keep">パートナーサイトに</span><wbr/><span className="keep">おける</span><wbr/><span className="keep">データ使用に</span><wbr/><span className="keep">ついて</span></ExternalLink>
           <span className="keep">を</span><wbr/><span className="keep">ご覧ください。</span><wbr/><span className="keep">広告用の</span><wbr/><span className="keep">Cookie や</span><wbr/><span className="keep">広告目的の</span><wbr/><span className="keep">データ利用は</span><wbr/><span className="keep">行いません。</span><wbr/><span className="keep">EEA・英国・</span><wbr/><span className="keep">スイスからの</span><wbr/><span className="keep">アクセスに</span><wbr/><span className="keep">ついては、</span><wbr/><span className="keep">同意が</span><wbr/><span className="keep">ないため</span><wbr/><span className="keep">Cookie による</span><wbr/><span className="keep">計測を</span><wbr/><span className="keep">行いません。</span>
         </p>
         <p className={`${body} mb-3`}>
           <span className="keep">計測を</span><wbr/><span className="keep">止めたい場合は、</span><wbr/><span className="keep">ブラウザの</span><wbr/><span className="keep">Cookie 設定で</span><wbr/><span className="keep">無効化するか、</span>
           <ExternalLink href="https://tools.google.com/dlpage/gaoptout"><span className="keep">Google</span><wbr/><span className="keep"> アナリティクス</span><wbr/><span className="keep"> オプトアウト</span><wbr/><span className="keep"> アドオン</span></ExternalLink>
-          <span className="keep">を</span><wbr/><span className="keep">ご利用ください。</span>
+          <span className="keep">をご利用ください。</span>
         </p>
         <p className={body}>
           <span className="keep">サイトの</span><wbr/><span className="keep">配信と</span><wbr/><span className="keep">セキュリティ保護</span><wbr/><span className="keep">（ボット対策）の</span><wbr/><span className="keep">ため、</span><wbr/><span className="keep">Cloudflare の</span><wbr/><span className="keep">ネットワーク上で</span><wbr/><span className="keep">IP アドレス等の</span><wbr/><span className="keep">通信情報が</span><wbr/><span className="keep">処理され、</span><wbr/><span className="keep">Cloudflare が</span><wbr/><span className="keep">セキュリティ目的の</span><wbr/><span className="keep">Cookie を</span><wbr/><span className="keep">設定する</span><wbr/><span className="keep">ことが</span><wbr/><span className="keep">あります。</span>
@@ -130,13 +128,13 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mb-10">
-        <h2 className={`${h2} mb-3`}><span className="keep">Google </span><wbr/><span className="keep"><span className="keep">API サービスの</span></span><wbr/><span className="keep"><span className="keep">ユーザーデータに</span></span><wbr/><span className="keep">関する</span><wbr/><span className="keep">ポリシー</span></h2>
+        <h2 className={`${h2} mb-3`}><span className="keep">Google </span><wbr/><span className="keep"><span className="keep">API サービスの</span></span><wbr/><span className="keep">ユーザーデータに関する</span><wbr/><span className="keep">ポリシー</span></h2>
         <p className={body}>
           <span className="keep">当ツールに</span><wbr/><span className="keep">よる</span><wbr/><span className="keep">Google </span><wbr/><span className="keep"><span className="keep">API から</span></span><wbr/><span className="keep">取得した</span><wbr/><span className="keep">情報の</span><wbr/><span className="keep"><span className="keep">利用および他アプリへ</span></span><wbr/><span className="keep">の</span><wbr/><span className="keep">移転は、</span><wbr/><span className="keep">制限付き</span><wbr/><span className="keep">使用要件を</span><wbr/><span className="keep">含む</span><wbr/><span className="keep">「</span>
           <ExternalLink href="https://developers.google.com/terms/api-services-user-data-policy">
-            <span className="keep">Google </span><wbr/><span className="keep"><span className="keep">API サービスの</span></span><wbr/><span className="keep"><span className="keep">ユーザーデータに</span></span><wbr/><span className="keep">関する</span><wbr/><span className="keep">ポリシー</span>
+            <span className="keep">Google </span><wbr/><span className="keep"><span className="keep">API サービスの</span></span><wbr/><span className="keep">ユーザーデータに関する</span><wbr/><span className="keep">ポリシー」</span>
           </ExternalLink>
-          <span className="keep">」に</span><wbr/><span className="keep"><span className="keep">準拠します。</span></span>
+          <span className="keep">に</span><wbr/><span className="keep"><span className="keep">準拠します。</span></span>
         </p>
       </section>
 
