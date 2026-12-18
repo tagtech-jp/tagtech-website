@@ -17,6 +17,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
   X-Permitted-Cross-Domain-Policies: none
+  tdm-reservation: 1
   ! Access-Control-Allow-Origin
 
 /_next/static/*

@@ -42,6 +42,9 @@ export const metadata: Metadata = {
     title: 'tagtech | AIと一緒に、楽しい毎日を。',
     description: SITE_DESC,
   },
+  other: {
+    'tdm-reservation': '1',
+  },
   robots: {
     index: true,
     follow: true,
