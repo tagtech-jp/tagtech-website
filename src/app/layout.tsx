@@ -91,6 +91,25 @@ export default function RootLayout({
   return (
     <html lang="ja" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        {/* Google tag (gtag.js) with Consent Mode v2: EEA/GB/CH analytics denied, ads denied everywhere */}
+        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+});
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'granted'
+});` }} />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-R1BWEQRTGP" />
+        <script dangerouslySetInnerHTML={{ __html: `gtag('js', new Date());
+gtag('config', 'G-R1BWEQRTGP');` }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

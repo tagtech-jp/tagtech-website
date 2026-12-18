@@ -115,9 +115,19 @@ export default function PrivacyPage() {
       <section className="mb-10">
         <h2 className={`${h2} mb-3`}>存取資訊與 Cookie</h2>
         <p className={`${body} mb-3`}>
-          本站使用 Cloudflare Web Analytics 來掌握存取狀況。該服務不使用 Cookie，也不會收集可識別個人身分的資訊（
+          本站使用 Cloudflare Web Analytics 與 Google Analytics（GA4）來掌握存取狀況並改善網站。Cloudflare Web Analytics 不使用 Cookie，也不會收集可識別個人身分的資訊（
           <ExternalLink href="https://www.cloudflare.com/privacypolicy/">Cloudflare 的隱私權政策</ExternalLink>
-          ）。我們不使用 Google Analytics 等第三方分析工具，也不使用廣告用 Cookie。
+          ）。
+        </p>
+        <p className={`${body} mb-3`}>
+          Google Analytics 使用 Cookie 收集瀏覽頁面、來源、裝置與瀏覽器資訊、大致地區等使用狀況，並傳送給 Google。關於 Google 如何收集與處理這些資料，請參閱
+          <ExternalLink href="https://www.google.com/policies/privacy/partners/">Google 在合作夥伴網站或應用程式中的資料使用方式</ExternalLink>
+          。我們不使用廣告 Cookie，也不將資料用於廣告目的。對於來自歐洲經濟區（EEA）、英國與瑞士的存取，未經同意我們不會進行以 Cookie 為基礎的測量。
+        </p>
+        <p className={`${body} mb-3`}>
+          如需停止測量，請在瀏覽器設定中停用 Cookie，或使用
+          <ExternalLink href="https://tools.google.com/dlpage/gaoptout">Google Analytics 不透露資訊瀏覽器外掛程式</ExternalLink>
+          。
         </p>
         <p className={body}>
           為了網站傳遞與安全防護（機器人對策），IP 位址等通訊資訊會在 Cloudflare 的網路上處理，Cloudflare 也可能基於安全目的設定 Cookie。

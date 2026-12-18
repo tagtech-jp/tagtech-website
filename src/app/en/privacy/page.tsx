@@ -139,12 +139,29 @@ export default function PrivacyPage() {
       <section className="mb-10">
         <h2 className={`${h2} mb-3`}>Access Information and Cookies</h2>
         <p className={`${body} mb-3`}>
-          This site uses Cloudflare Web Analytics to understand access
-          patterns. It does not use cookies and does not collect information
-          that identifies individuals (
+          This site uses Cloudflare Web Analytics and Google Analytics
+          (GA4) to understand access patterns and improve the site.
+          Cloudflare Web Analytics does not use cookies and does not collect
+          information that identifies individuals (
           <ExternalLink href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</ExternalLink>
-          ). We do not use third-party analytics tools such as Google
-          Analytics, or cookies for advertising.
+          ).
+        </p>
+        <p className={`${body} mb-3`}>
+          Google Analytics uses cookies to collect usage information such as
+          pages viewed, referrers, device and browser information, and
+          approximate region, and sends it to Google. For how Google collects
+          and processes this data, see{' '}
+          <ExternalLink href="https://www.google.com/policies/privacy/partners/">How Google uses data when you use our partners’ sites or apps</ExternalLink>
+          . We do not use advertising cookies or use data for advertising
+          purposes. For access from the EEA, the United Kingdom, and
+          Switzerland, we do not perform cookie-based measurement without
+          consent.
+        </p>
+        <p className={`${body} mb-3`}>
+          To stop this measurement, disable cookies in your browser settings
+          or use the{' '}
+          <ExternalLink href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</ExternalLink>
+          .
         </p>
         <p className={body}>
           For delivery of the site and security protection (bot
