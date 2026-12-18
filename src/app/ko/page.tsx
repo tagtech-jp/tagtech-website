@@ -643,6 +643,19 @@ export default function Home() {
                   데이터 출처를 표기하고 있으며, 삭제 요청을 위한 연락 창구도 마련되어 있습니다.
                 </p>
               </div>
+              <div className="mt-6 pt-6 border-t" style={{ borderColor: 'rgba(255,138,30,0.35)' }}>
+                <p className={`${body} text-ash mb-3`}>
+                  후왓치 이벤트 1건, 스트리머 1명의 순위 추이 등을 정리한 리포트입니다. BOOTH에서 ¥2,980이며, 대상 이벤트 종료 후 또는 중간 시점부터 48시간 이내에 납품합니다.
+                </p>
+                <a
+                  href="https://tagtech-digital.booth.pm/items/9428787"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${body} font-semibold text-[#ffb25e] underline underline-offset-4 hover:opacity-80`}
+                >
+                  BOOTH에서 상품 페이지 보기 →
+                </a>
+              </div>
             </article>
           </Reveal>
 

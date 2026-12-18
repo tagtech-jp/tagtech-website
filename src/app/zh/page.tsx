@@ -640,6 +640,19 @@ export default function Home() {
                   已注明数据出处，并设有删除请求的联系窗口。
                 </p>
               </div>
+              <div className="mt-6 pt-6 border-t" style={{ borderColor: 'rgba(255,138,30,0.35)' }}>
+                <p className={`${body} text-ash mb-3`}>
+                  <span className="keep">本报告汇总</span><wbr/><span className="keep">1场</span><wbr/><span className="keep">Fuwatch活动、</span><wbr/><span className="keep">1名主播的</span><wbr/><span className="keep">排名变化等</span><wbr/><span className="keep">数据。</span><wbr/><span className="keep">BOOTH售价</span><wbr/><span className="keep">¥2,980，</span><wbr/><span className="keep">在目标活动</span><wbr/><span className="keep">结束后</span><wbr/><span className="keep">或中途节点起</span><wbr/><span className="keep">48小时内</span><wbr/><span className="keep">交付。</span>
+                </p>
+                <a
+                  href="https://tagtech-digital.booth.pm/items/9428787"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${body} font-semibold text-[#ffb25e] underline underline-offset-4 hover:opacity-80`}
+                >
+                  <span className="keep">在BOOTH</span><wbr/><span className="keep">查看商品页面 →</span>
+                </a>
+              </div>
             </article>
           </Reveal>
 
