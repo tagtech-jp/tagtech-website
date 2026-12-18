@@ -22,7 +22,7 @@ const pillars = [
   {
     no: '支柱1',
     name: '直播与现场验证',
-    desc: '在日本直播平台Whowatch直播，并为三个YouTube频道（AI试食会、AI副业实验室与星宫由依）制作视频。我们从现场拾取真实问题，并反馈到产品中。视频制作流水线与分析基础设施每天都在运行这些验证。',
+    desc: '在日本直播平台Whowatch直播，并为三个YouTube频道（AI试食会、AI副业实验室与星宫结衣）制作视频。我们从现场拾取真实问题，并反馈到产品中。视频制作流水线与分析基础设施每天都在运行这些验证。',
     link: { href: 'https://www.youtube.com/@aishishokukai', label: '观看AI试食会 →' },
   },
   {
@@ -95,7 +95,7 @@ export default function BusinessPage() {
               TagDeck源于直播中遇到的一个问题：不知道还需要多少分。我们的YouTube解说视频，是发布AI工具验证成果的地方。视频制作流水线与分析基础设施，是每天运行这些验证的制作基础。
             </p>
             <p className={`${body} text-ash`}>
-              财经YouTuber星宫由依，是评论联动、音效联动等技术的验证场。我们的占卜网站朦胧月，作为公开产品提供每日运势与塔罗。
+              财经YouTuber星宫结衣，是评论联动、音效联动等技术的验证场。我们的占卜网站朦胧月，作为公开产品提供每日运势与塔罗。
             </p>
           </div>
         </Reveal>
