@@ -3,7 +3,10 @@ import Link from 'next/link'
 import { Reveal } from '@/components/motion'
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/business/' },
+  alternates: {
+    canonical: '/business/',
+    languages: { ja: '/business/', en: '/en/business/', 'x-default': '/business/' },
+  },
   title: '事業構造',
   description:
     'tagtechの事業構造 — 柱1「配信と現場検証」、柱2「TagDeck」、柱3「朧月」の3本柱。',

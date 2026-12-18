@@ -5,7 +5,10 @@ import { Reveal, CountUp } from '@/components/motion'
 import { Slideshow, LiteYouTube } from '@/components/slideshow'
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
+  alternates: {
+    canonical: '/',
+    languages: { ja: '/', en: '/en/', 'x-default': '/' },
+  },
   title: 'tagtech | AIと一緒に、楽しい毎日を。',
   description:
     'tagtechは、AIと一緒に楽しい毎日を作る個人事業です。金融YouTuber「星宮ゆい」をはじめ、ふわっちの盛り上がり配信とランキングが見られる「えるらん」、決算XBRLの情報サイト「個別の数字」、配信で勝ちたい人のための戦略アプリ「TagDeck」を柱に、占いサイト「朧月」とYouTube動画制作を手がけ、AIで面倒を引き受けて楽しい時間を取り戻すプロダクトを作ります。',

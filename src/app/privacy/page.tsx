@@ -5,7 +5,10 @@ export const metadata: Metadata = {
   title: 'プライバシーポリシー',
   description:
     'TagTech のプライバシーポリシー — お問い合わせフォームと TagTech Growth Collector で取得する情報・利用目的・委託先・保管と削除について',
-  alternates: { canonical: '/privacy/' },
+  alternates: {
+    canonical: '/privacy/',
+    languages: { ja: '/privacy/', en: '/en/privacy/', 'x-default': '/privacy/' },
+  },
 }
 
 const body = 'text-body leading-body tracking-body text-ash'

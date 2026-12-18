@@ -13,7 +13,49 @@ type Status = 'idle' | 'submitting' | 'success' | 'error'
 // サーバー側（functions/api/contact.ts の LIMITS）と同じ上限
 const MAX = { name: 100, email: 254, subject: 200, message: 5000 } as const
 
-const GENERIC_ERROR = '送信に失敗しました。しばらくしてから再度お試しください。'
+/* 多言語対応（2026-12-18）: lang prop で表示言語を切り替える。既定は日本語 */
+const TEXT = {
+  ja: {
+    genericError: '送信に失敗しました。しばらくしてから再度お試しください。',
+    networkError: 'ネットワークエラーが発生しました。しばらくしてから再度お試しください。',
+    successTitle: 'お問い合わせを受け付けました。',
+    successBody: '内容を確認の上、順次ご返信いたします。',
+    again: '別のお問い合わせをする',
+    name: 'お名前',
+    email: 'メールアドレス',
+    subject: '件名',
+    message: 'メッセージ',
+    chars: '文字',
+    privacyBefore: '送信いただいた内容の取り扱いは',
+    privacyLink: 'プライバシーポリシー',
+    privacyAfter: 'をご覧ください。',
+    privacyHref: '/privacy/',
+    submitting: '送信中...',
+    submit: '送信する',
+    locale: 'ja-JP',
+    turnstileLang: 'ja',
+  },
+  en: {
+    genericError: 'Failed to send. Please wait a moment and try again.',
+    networkError: 'A network error occurred. Please wait a moment and try again.',
+    successTitle: 'Your message has been received.',
+    successBody: 'We will review it and get back to you in order.',
+    again: 'Send another message',
+    name: 'Name',
+    email: 'Email address',
+    subject: 'Subject',
+    message: 'Message',
+    chars: 'characters',
+    privacyBefore: 'For how we handle your submission, please see our ',
+    privacyLink: 'privacy policy',
+    privacyAfter: '.',
+    privacyHref: '/en/privacy/',
+    submitting: 'Sending...',
+    submit: 'Send',
+    locale: 'en-US',
+    turnstileLang: 'en',
+  },
+} as const
 
 const body = 'text-body leading-body tracking-body'
 const label = `block ${body} font-medium text-ash mb-1`
@@ -21,7 +63,8 @@ const input =
   'w-full rounded-md border border-slate-edge bg-charcoal-card text-snow px-3 py-2 text-body leading-body tracking-body focus:border-electric-iris focus:outline-none focus:ring-1 focus:ring-electric-iris'
 const IRIS_20 = 'bg-[linear-gradient(rgba(86,131,218,0.2),rgba(86,131,218,0.2))]'
 
-export default function ContactForm() {
+export default function ContactForm({ lang = 'ja' }: { lang?: 'ja' | 'en' }) {
+  const t = TEXT[lang]
   const [status, setStatus] = useState<Status>('idle')
   const [errorMsg, setErrorMsg] = useState('')
   const [form, setForm] = useState({
@@ -75,11 +118,11 @@ export default function ContactForm() {
         setForm({ name: '', email: '', subject: '', message: '' })
       } else {
         setStatus('error')
-        setErrorMsg(data.errors?.length ? data.errors.join(' / ') : GENERIC_ERROR)
+        setErrorMsg(data.errors?.length ? data.errors.join(' / ') : t.genericError)
       }
     } catch {
       setStatus('error')
-      setErrorMsg('ネットワークエラーが発生しました。しばらくしてから再度お試しください。')
+      setErrorMsg(t.networkError)
     } finally {
       resetTurnstile()
     }
@@ -88,13 +131,13 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div className={`rounded-xl border border-slate-edge bg-charcoal-card ${IRIS_20} p-6 text-center`}>
-        <p className={`${body} font-medium text-snow`}>お問い合わせを受け付けました。</p>
-        <p className={`${body} text-ash mt-1`}>内容を確認の上、順次ご返信いたします。</p>
+        <p className={`${body} font-medium text-snow`}>{t.successTitle}</p>
+        <p className={`${body} text-ash mt-1`}>{t.successBody}</p>
         <button
           onClick={() => setStatus('idle')}
           className={`mt-4 ${body} text-electric-iris underline-offset-4 hover:underline`}
         >
-          別のお問い合わせをする
+          {t.again}
         </button>
       </div>
     )
@@ -110,7 +153,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="name" className={label}>
-          お名前 <span className="text-ember-pulse">*</span>
+          {t.name} <span className="text-ember-pulse">*</span>
         </label>
         <input
           id="name"
@@ -127,7 +170,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="email" className={label}>
-          メールアドレス <span className="text-ember-pulse">*</span>
+          {t.email} <span className="text-ember-pulse">*</span>
         </label>
         <input
           id="email"
@@ -144,7 +187,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="subject" className={label}>
-          件名 <span className="text-ember-pulse">*</span>
+          {t.subject} <span className="text-ember-pulse">*</span>
         </label>
         <input
           id="subject"
@@ -160,7 +203,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="message" className={label}>
-          メッセージ <span className="text-ember-pulse">*</span>
+          {t.message} <span className="text-ember-pulse">*</span>
         </label>
         <textarea
           id="message"
@@ -173,7 +216,7 @@ export default function ContactForm() {
           className={`${input} resize-y`}
         />
         <p className="text-caption leading-caption tracking-caption text-smoke mt-1">
-          {form.message.length.toLocaleString('ja-JP')} / {MAX.message.toLocaleString('ja-JP')} 文字
+          {form.message.length.toLocaleString(t.locale)} / {MAX.message.toLocaleString(t.locale)} {t.chars}
         </p>
       </div>
 
@@ -182,15 +225,15 @@ export default function ContactForm() {
         className="cf-turnstile"
         data-sitekey="0x4AAAAAADMSpC9qskgSTTGG"
         data-theme="dark"
-        data-language="ja"
+        data-language={t.turnstileLang}
       />
 
       <p className="text-caption leading-caption tracking-caption text-smoke">
-        送信いただいた内容の取り扱いは
-        <a href="/privacy/" className="text-electric-iris underline-offset-4 hover:underline">
-          プライバシーポリシー
+        {t.privacyBefore}
+        <a href={t.privacyHref} className="text-electric-iris underline-offset-4 hover:underline">
+          {t.privacyLink}
         </a>
-        をご覧ください。
+        {t.privacyAfter}
       </p>
 
       <button
@@ -198,7 +241,7 @@ export default function ContactForm() {
         disabled={status === 'submitting'}
         className={`w-full rounded-full bg-snow px-4 py-2.5 ${body} font-medium text-void transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed`}
       >
-        {status === 'submitting' ? '送信中...' : '送信する'}
+        {status === 'submitting' ? t.submitting : t.submit}
       </button>
     </form>
   )

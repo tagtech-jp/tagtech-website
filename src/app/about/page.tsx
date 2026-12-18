@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/about/' },
+  alternates: {
+    canonical: '/about/',
+    languages: { ja: '/about/', en: '/en/about/', 'x-default': '/about/' },
+  },
   title: 'About',
   description: 'tagtechについて — ミッション・ビジョン・事業概要。AIと一緒に、楽しい毎日を作る個人事業です。',
   openGraph: {
