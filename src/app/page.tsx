@@ -165,6 +165,60 @@ function NextCue({ href, label }: { href: string; label: string }) {
   )
 }
 
+
+const commissionGroups = [
+  {
+    platform: 'ランサーズ',
+    note: '価格は税別表示です。',
+    items: [
+      { name: 'Shorts制作一括パック', price: '24,800円〜（税別）／27,280円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1362736' },
+      { name: 'AI UGC・商品PRショート', price: '14,000円〜（税別）／15,400円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1361908' },
+      { name: '動画サムネイル制作', price: '10,000円〜（税別）／11,000円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1362732' },
+      { name: '競合・市場・価格調査レポート', price: '15,000円〜（税別）／16,500円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1362733' },
+      { name: 'GAS・スプレッドシート業務自動化', price: '50,000円〜（税別）／55,000円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1362735' },
+      { name: 'Excelマクロ・VBA・データ整形', price: '10,000円〜（税別）／11,000円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1361460' },
+      { name: '飲食店向けLINE公式AIチャットボット設定代行', price: '49,800円〜（税別）／54,780円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1362656' },
+      { name: '配信切り抜きShorts制作', price: '12,000円〜（税別）／13,200円〜（税込）', href: null },
+      { name: 'LP制作', price: '49,800円〜（税別）／54,780円〜（税込）', href: null },
+      { name: 'ショート自動生成システム構築', price: '50,000円〜（税別）／55,000円〜（税込）', href: null },
+    ],
+  },
+  {
+    platform: 'ココナラ',
+    note: '表示価格は税込です。',
+    items: [
+      { name: 'AI UGC・商品PRショート', price: '16,000円〜（税込）', href: 'https://coconala.com/services/4581585' },
+      { name: 'Shorts一括制作', price: '28,000円〜（税込）', href: 'https://coconala.com/services/4593612' },
+      { name: 'ショート自動生成システム構築', price: '55,000円〜（税込）', href: 'https://coconala.com/services/4593656' },
+      { name: 'AI業務自動化・チャットボット構築', price: '55,000円〜（税込）', href: 'https://coconala.com/services/4593690' },
+      { name: '動画サムネイル制作', price: '3,500円〜（税込）', href: 'https://coconala.com/services/4593693' },
+      { name: 'LP制作', price: '55,000円〜（税込）', href: 'https://coconala.com/services/4593712' },
+      { name: '定期レポート自動生成構築', price: '44,000円〜（税込）', href: 'https://coconala.com/services/4593726' },
+      { name: 'Googleビジネスプロフィール整備', price: '28,000円〜（税込）', href: 'https://coconala.com/services/4593734' },
+      { name: '競合・市場・価格調査レポート', price: '17,000円〜（税込）', href: 'https://coconala.com/services/4593741' },
+      { name: '占い・診断コンテンツ制作', price: '3,500円〜（税込）', href: 'https://coconala.com/services/4593748' },
+      { name: 'Notion・シート業務基盤構築', price: '33,000円〜（税込）', href: 'https://coconala.com/services/4593758' },
+      { name: '議事録・文字起こし', price: '3,500円〜（税込）', href: 'https://coconala.com/services/4593766' },
+      { name: '飲食店LINE公式AI自動返信設定代行', price: '55,000円〜（税込）', href: 'https://coconala.com/services/4589250' },
+      { name: '配信切り抜きShorts制作', price: '13,200円〜（税込）', href: null },
+    ],
+  },
+  {
+    platform: 'BOOTH',
+    note: '表示価格は税込です。',
+    items: [
+      { name: '動画サムネイル制作 5枚パック', price: '9,800円（税別）／10,780円（税込）', href: 'https://tagtech-digital.booth.pm/items/9377035' },
+      { name: 'Shorts動画制作 一括パック10本', price: '39,800円（税別）／43,780円（税込）', href: 'https://tagtech-digital.booth.pm/items/9377085' },
+      { name: '字幕テンプレート集 全12スタイル', price: '1,480円（税別）／1,628円（税込）', href: 'https://tagtech-digital.booth.pm/items/9377130' },
+      { name: 'OBS配信画面素材パック', price: '2,980円（税別）／3,278円（税込）', href: 'https://tagtech-digital.booth.pm/items/9377766' },
+      { name: '配信収益・経費管理 Excelテンプレート', price: '2,980円（税別）／3,278円（税込）', href: 'https://tagtech-digital.booth.pm/items/9377782' },
+      { name: '星宮ゆい グッズパック', price: '2,480円（税別）／2,728円（税込）', href: 'https://tagtech-digital.booth.pm/items/9377800' },
+      { name: '企画特化 動く配信背景セット', price: '2,480円（税別）／2,728円（税込）', href: 'https://tagtech-digital.booth.pm/items/9377854' },
+      { name: '飲食店向けLINE公式AIチャットボット設定代行', price: '49,800円〜（税別）／54,780円〜（税込）', href: 'https://tagtech-digital.booth.pm/items/9408700' },
+    ],
+  },
+]
+
 const stats = [
   { to: 4, suffix: '', label: '公開中のプロダクト' },
   { to: 4, suffix: '', label: 'YouTubeチャンネル' },
@@ -1062,7 +1116,72 @@ export default function Home() {
             </article>
           </Reveal>
 
-          <NextCue href="#pricing" label="最後に、料金の話" />
+          <NextCue href="#commission" label="次は、請負制作のご相談" />
+        </div>
+      </section>
+
+
+      {/* ---------- Commission ---------- */}
+      <section id="commission" className="py-16 sm:py-20 lg:py-28 scroll-mt-16">
+        <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
+          <Reveal>
+            <Eyebrow>Commission</Eyebrow>
+            <SectionTitle><Seg text="請負制作のご相談" /></SectionTitle>
+            <SectionLead>
+              <Seg text="動画制作、業務自動化、調査レポートまで、自社プロダクトで使っている制作基盤で請け負います。AI制作体制であることを明記し、スポット契約のみで対応します。月額保守はありません。" />
+            </SectionLead>
+          </Reveal>
+
+          <Reveal>
+            <div className={`${card} mb-6 lg:mb-8`}>
+              <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow mb-3">
+                <Seg text="進め方" />
+              </h3>
+              <p className={`${body} text-ash`}>
+                <Seg text="オンライン打ち合わせは行わず、非同期のテキスト連絡と文書の往復で進めます。要件確認は質問リスト形式、進捗は文書レポート、説明は画面録画と手順書でお渡しします。まずは各出品ページから、内容と価格をご確認ください。" />
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid gap-6 lg:gap-8">
+            {commissionGroups.map(({ platform, note, items }) => (
+              <Reveal key={platform}>
+                <article className={card}>
+                  <div className="flex flex-wrap items-center gap-3 mb-4">
+                    <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow">
+                      <Seg text={platform} />
+                    </h3>
+                    <span className={`${chip} text-snow bg-electric-iris/20`}>
+                      <Seg text={note} />
+                    </span>
+                  </div>
+                  <ul className="grid sm:grid-cols-2 gap-4">
+                    {items.map(({ name, price, href }) => (
+                      <li key={name} className="rounded-lg border border-slate-edge bg-void/40 p-4">
+                        <p className={`${body} font-semibold text-snow mb-1`}>
+                          <Seg text={name} />
+                        </p>
+                        <p className="text-caption leading-caption tracking-caption text-ash mb-2">
+                          <Seg text={price} />
+                        </p>
+                        {href ? (
+                          <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
+                            <Seg text="出品ページを見る →" />
+                          </a>
+                        ) : (
+                          <span className="text-caption leading-caption tracking-caption text-smoke">
+                            <Seg text="出品準備中" />
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          <NextCue href="#pricing" label="次は、料金の話" />
         </div>
       </section>
 

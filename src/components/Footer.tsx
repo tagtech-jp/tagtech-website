@@ -103,6 +103,7 @@ function colsFor(lang: Lang): Col[] {
     {
       title: 'tagtech',
       items: [
+        { href: p('/#commission'), label: lang === 'ja' ? '請負制作のご相談' : 'Commission' },
         { href: p('/business'), label: t.business },
         { href: p('/about'), label: t.about },
         { href: 'https://x.com/tagtech_jp', label: 'X @tagtech_jp' },
