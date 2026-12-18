@@ -753,6 +753,19 @@ export default function Home() {
                   <Seg text="データの出典を明記し、掲載に関する削除窓口を設けています。" />
                 </p>
               </div>
+              <div className="mt-6 pt-6 border-t" style={{ borderColor: 'rgba(255,138,30,0.35)' }}>
+                <p className={`${body} text-ash mb-3`}>
+                  <Seg text="ふわっちイベント1件・配信者1名分の順位推移などをまとめるレポートです。BOOTHで¥2,980、対象イベント終了後または中間時点から48時間以内に納品します。" />
+                </p>
+                <a
+                  href="https://tagtech-digital.booth.pm/items/9428787"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${body} font-semibold text-[#ffb25e] underline underline-offset-4 hover:opacity-80`}
+                >
+                  <Seg text="BOOTHで商品ページを見る →" />
+                </a>
+              </div>
             </article>
           </Reveal>
 

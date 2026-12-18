@@ -643,6 +643,19 @@ export default function Home() {
                   Data sources are credited, and a contact point is provided for removal requests.
                 </p>
               </div>
+              <div className="mt-6 pt-6 border-t" style={{ borderColor: 'rgba(255,138,30,0.35)' }}>
+                <p className={`${body} text-ash mb-3`}>
+                  A report summarizing ranking trends and related data for one Fuwatch event and one streamer. Available on BOOTH for ¥2,980, delivered within 48 hours after the target event ends or from a mid-event checkpoint.
+                </p>
+                <a
+                  href="https://tagtech-digital.booth.pm/items/9428787"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${body} font-semibold text-[#ffb25e] underline underline-offset-4 hover:opacity-80`}
+                >
+                  View the product page on BOOTH →
+                </a>
+              </div>
             </article>
           </Reveal>
 
