@@ -4,7 +4,7 @@ import { Reveal, CountUp } from '@/components/motion'
 import { Slideshow, LiteYouTube } from '@/components/slideshow'
 
 const description =
-  'tagtech是一家与AI一起打造更快乐日常的个人事业。支柱包括财经YouTuber星宫由依（Hoshimiya Yui）、日本直播平台Whowatch的热门直播与排行榜网站Eruran、财报XBRL信息网站个别数字（Kobetsu no Suuji），以及面向想赢的主播的策略应用TagDeck。tagtech还运营占卜网站朦胧月（Oborozuki）并制作YouTube视频，打造让AI承担繁琐工作、把时间还给人们去享受所爱之事的产品。'
+  'tagtech是一家与AI一起打造更快乐日常的个人事业。支柱包括财经YouTuber星宫结衣（Hoshimiya Yui）、日本直播平台Whowatch的热门直播与排行榜网站Eruran、财报XBRL信息网站个别数字（Kobetsu no Suuji），以及面向想赢的主播的策略应用TagDeck。tagtech还运营占卜网站朦胧月（Oborozuki）并制作YouTube视频，打造让AI承担繁琐工作、把时间还给人们去享受所爱之事的产品。'
 
 export const metadata: Metadata = {
   title: { absolute: 'tagtech | 与AI一起，享受更快乐的每一天。' },
@@ -27,11 +27,11 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: '星宫由依',
+      name: '星宫结衣',
       url: 'https://yui.tagtech.jp',
       inLanguage: 'zh',
       description:
-        '银色双马尾、说关西腔的财经YouTuber星宫由依（Hoshimiya Yui）的官方页面。她从出处与机制出发讲解行情走势、财报与经济指标，也聊甜点、日本摇滚与书籍。',
+        '银色双马尾、说关西腔的财经YouTuber星宫结衣（Hoshimiya Yui）的官方页面。她从出处与机制出发讲解行情走势、财报与经济指标，也聊甜点、日本摇滚与书籍。',
       publisher: { '@id': 'https://tagtech.jp/#org' },
     },
     {
@@ -129,15 +129,15 @@ const stats = [
 
 const pillars = [
   {
-    name: '星宫由依',
+    name: '星宫结衣',
     img: '/images/products/yui-original.webp',
-    imgAlt: '星宫由依的原画',
+    imgAlt: '星宫结衣的原画',
     imgFit: 'contain',
     tagline: '财经YouTuber',
     status: '直播与视频更新中',
     desc: '银色双马尾、说关西腔的财经YouTuber。从出处与机制出发讲解行情走势、财报与经济指标，也聊甜点、日本摇滚与书籍。',
     links: [
-      { label: "星宫由依的页面", href: 'https://yui.tagtech.jp/' },
+      { label: "星宫结衣的页面", href: 'https://yui.tagtech.jp/' },
       { label: 'YouTube', href: 'https://www.youtube.com/@hoshimiya_yui77' },
       { label: '在note阅读🌰', href: 'https://note.com/hoshimiya_yui77' },
     ],
@@ -231,7 +231,7 @@ const eruranTabs = [
 ]
 
 /* 产品图片幻灯片（素材：public/images/products/*.webp）
- * 星宫由依以原画本身（不裁剪）大图展示于下方重点推荐区的方形框中；
+ * 星宫结衣以原画本身（不裁剪）大图展示于下方重点推荐区的方形框中；
  * 其余为真实截图幻灯片（拍摄于2026-12-16，各1280x720）。 */
 const eruranSlides = [
   { src: '/images/products/eruran-1.webp', alt: "Eruran的热门直播标签页，含热度上升的词条与汇总卡片" },
@@ -260,7 +260,7 @@ const urakickSlides = [
 ]
 
 const ticker = [
-  '财经YouTuber星宫由依🌰',
+  '财经YouTuber星宫结衣🌰',
   'Eruran——热门直播排行榜',
   '面向想赢的主播的策略应用',
   '减少无效直播时间',
@@ -308,10 +308,10 @@ const channels = [
     desc: '面向个体经营者与副业人群的事实性行情报道与实用AI工具解说。不做买卖判断，只讲数字与出处。',
   },
   {
-    name: '星宫由依',
+    name: '星宫结衣',
     handle: '@hoshimiya_yui77',
     href: 'https://www.youtube.com/@hoshimiya_yui77',
-    desc: "财经YouTuber星宫由依的专属频道。甜点深挖、日本摇滚解说与最新新闻解读正在制作中。",
+    desc: "财经YouTuber星宫结衣的专属频道。甜点深挖、日本摇滚解说与最新新闻解读正在制作中。",
   },
   {
     name: '个别数字│财报XBRL',
@@ -357,7 +357,7 @@ export default function Home() {
               </span>
             </p>
             <p className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow mb-1">
-              星宫由依 🌰 众筹将于12月24日上线
+              星宫结衣 🌰 众筹将于12月24日上线
             </p>
             <p className={`${body} text-ash`}>
               在CAMPFIRE收藏该项目，公开时即可收到通知。支持将于12月24日上线时开启。
@@ -410,7 +410,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200}>
             <p className="text-subheading leading-subheading tracking-subheading text-ash max-w-2xl mx-auto lg:mx-0 mb-10">
-              直播、占卜，以及把数字看明白。tagtech以四大支柱为基础——财经YouTuber星宫由依、日本直播平台Whowatch的排行榜网站Eruran、财报XBRL信息网站个别数字，以及面向想赢的主播的策略应用TagDeck——打造让AI承担繁琐工作、把时间还给人们去享受所爱之事的产品。
+              直播、占卜，以及把数字看明白。tagtech以四大支柱为基础——财经YouTuber星宫结衣、日本直播平台Whowatch的排行榜网站Eruran、财报XBRL信息网站个别数字，以及面向想赢的主播的策略应用TagDeck——打造让AI承担繁琐工作、把时间还给人们去享受所爱之事的产品。
             </p>
           </Reveal>
           <Reveal delay={300}>
@@ -420,7 +420,7 @@ export default function Home() {
                 className={`${body} btn-tap rounded-full px-7 py-3 font-semibold text-void transition hover:opacity-90 hover:-translate-y-0.5 w-full sm:w-auto`}
                 style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c9d8f5 100%)' }}
               >
-                看看星宫由依🌰 →
+                看看星宫结衣🌰 →
               </a>
               <a
                 href="https://eruran.tagtech.jp/"
@@ -454,13 +454,13 @@ export default function Home() {
           </Reveal></div>
           <div className="mt-12 lg:mt-16 text-center">
             <a href="#yui" className={`${body} text-smoke hover:text-snow transition-colors`}>
-              首先，星宫由依 <span className="cue-bounce inline-block">↓</span>
+              首先，星宫结衣 <span className="cue-bounce inline-block">↓</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* ---------- 星宫由依重点推荐 ---------- */}
+      {/* ---------- 星宫结衣重点推荐 ---------- */}
       <section id="yui" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
         <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal>
@@ -468,7 +468,7 @@ export default function Home() {
               重点推荐
             </p>
             <SectionTitle>
-              星宫由依🌰——财经YouTuber
+              星宫结衣🌰——财经YouTuber
             </SectionTitle>
             <SectionLead>
               银色双马尾，说关西腔。她从出处与机制出发，用通俗易懂的方式讲解行情走势、财报与经济指标，并把它们与日常生活中的数字联系起来，细到甜点的价格。
@@ -486,7 +486,7 @@ export default function Home() {
             >
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h3 className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow">
-                  星宫由依{' '}
+                  星宫结衣{' '}
                   <span className="text-ash font-medium">
                     ——财经YouTuber
                   </span>
@@ -507,7 +507,7 @@ export default function Home() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/products/yui-original.webp"
-                    alt="星宫由依的原画：银色双马尾，戴着耳机、穿着白衬衫，背景是缀有新月与城市灯火的星空"
+                    alt="星宫结衣的原画：银色双马尾，戴着耳机、穿着白衬衫，背景是缀有新月与城市灯火的星空"
                     width={1080}
                     height={1080}
                     loading="eager"
@@ -538,10 +538,10 @@ export default function Home() {
 
               <LiteYouTube
                 videoId="UKlD_p2_OdY"
-                title="星宫由依出道视频"
+                title="星宫结衣出道视频"
                 poster="/images/products/yui-original.webp"
                 posterFit="contain"
-                posterAlt="星宫由依的原画，出道视频海报"
+                posterAlt="星宫结衣的原画，出道视频海报"
                 className="mb-6 lg:mb-8"
                 lang="zh"
               />
@@ -552,7 +552,7 @@ export default function Home() {
                   className={`${bodyLg} btn-tap rounded-full px-9 py-4 font-semibold text-void text-center transition hover:opacity-90 hover:-translate-y-0.5 w-full sm:w-auto`}
                   style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c9d8f5 100%)' }}
                 >
-                  打开星宫由依的页面 →
+                  打开星宫结衣的页面 →
                 </a>
                 <div className="flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-2">
                   <a href="https://x.com/hoshimiya_yui77" className={link}>
@@ -897,7 +897,7 @@ export default function Home() {
           <Reveal>
             <article className={`${card} mb-6 lg:mb-8 text-center lg:text-left lg:p-10`}><div className="lg:grid lg:grid-cols-[1fr_auto] lg:gap-12 lg:items-center"><div>
               <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow mb-3">
-                财经YouTuber项目“星宫由依”
+                财经YouTuber项目“星宫结衣”
               </h3>
               <p className={`${body} text-ash mb-3`}>
                 银色双马尾的AI角色用关西腔与评论互动的直播项目。她最喜欢的甜点是蒙布朗🌰。
@@ -906,7 +906,7 @@ export default function Home() {
                 对评论的即时反应与真实的现场感，由tagtech的AI支援技术支撑。TagDeck的音效联动也正在这些直播中验证。
               </p>
               </div><div><a href="https://yui.tagtech.jp/" className={`${body} ${btnPrimary} w-full sm:w-auto`}>
-                看看星宫由依的页面 →
+                看看星宫结衣的页面 →
               </a></div></div>
             </article>
           </Reveal>
@@ -1062,7 +1062,7 @@ export default function Home() {
                 即将上线
               </span>
               <p className={`${body} text-ash mb-6`}>
-                以“完成星宫由依，稳定直播”为主题，我们的CAMPFIRE众筹——基础目标50万日元（All-or-Nothing，全有或全无）与延伸目标500万日元——将于圣诞夜12月24日启动。项目页面目前处于“即将上线”状态，还设有500日元的纯支持档位。收藏该项目，公开时即可收到邮件通知。
+                以“完成星宫结衣，稳定直播”为主题，我们的CAMPFIRE众筹——基础目标50万日元（All-or-Nothing，全有或全无）与延伸目标500万日元——将于圣诞夜12月24日启动。项目页面目前处于“即将上线”状态，还设有500日元的纯支持档位。收藏该项目，公开时即可收到邮件通知。
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a

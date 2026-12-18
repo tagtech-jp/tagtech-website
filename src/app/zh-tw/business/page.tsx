@@ -22,7 +22,7 @@ const pillars = [
   {
     no: '支柱 1',
     name: '直播與現場驗證',
-    desc: '在日本直播平台 Whowatch 上直播，並為三個 YouTube 頻道（AI試食會、AI副業實驗室與星宮由依）製作影片。我們從現場撿起真實的問題，再回饋到產品之中。影片製作流程與數據分析基礎建設每天都在推動這場驗證。',
+    desc: '在日本直播平台 Whowatch 上直播，並為三個 YouTube 頻道（AI試食會、AI副業實驗室與星宮結衣）製作影片。我們從現場撿起真實的問題，再回饋到產品之中。影片製作流程與數據分析基礎建設每天都在推動這場驗證。',
     link: { href: 'https://www.youtube.com/@aishishokukai', label: '觀看 AI試食會 →' },
   },
   {
@@ -95,7 +95,7 @@ export default function BusinessPage() {
               TagDeck 誕生於直播現場的一個困擾：不知道還差多少點數。我們的 YouTube 解說影片，是公開 AI 工具實測成果的場所。影片製作流程與數據分析基礎建設，則是每天推動這場驗證的製作根基。
             </p>
             <p className={`${body} text-ash`}>
-              財經 YouTuber 星宮由依是留言串接、音效連動等技術的驗證場。占卜網站朧月則作為公開產品，提供每日運勢與塔羅占卜。
+              財經 YouTuber 星宮結衣是留言串接、音效連動等技術的驗證場。占卜網站朧月則作為公開產品，提供每日運勢與塔羅占卜。
             </p>
           </div>
         </Reveal>

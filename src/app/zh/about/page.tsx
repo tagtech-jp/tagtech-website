@@ -56,7 +56,7 @@ export default function AboutPage() {
           <div className="flex gap-6">
             <dt className="w-28 shrink-0 text-smoke">业务内容</dt>
             <dd className="text-snow">
-              面向主播的AI工具TagDeck的开发与运营；占卜网站朦胧月的运营；财经YouTuber星宫由依的直播项目；以及视频制作与分析基础设施的开发
+              面向主播的AI工具TagDeck的开发与运营；占卜网站朦胧月的运营；财经YouTuber星宫结衣的直播项目；以及视频制作与分析基础设施的开发
             </dd>
           </div>
         </dl>

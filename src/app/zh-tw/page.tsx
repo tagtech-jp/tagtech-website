@@ -4,7 +4,7 @@ import { Reveal, CountUp } from '@/components/motion'
 import { Slideshow, LiteYouTube } from '@/components/slideshow'
 
 const description =
-  'tagtech 是與 AI 一起打造更快樂每一天的個人事業。事業支柱包括財經 YouTuber 星宮由依（Hoshimiya Yui）、日本直播平台 Whowatch 的熱門直播與排名網站 Eruran、財報 XBRL 資訊網站個別數字（Kobetsu no Suuji），以及為想贏的直播主打造的策略 App「TagDeck」。tagtech 也營運占卜網站朧月（Oborozuki）並製作 YouTube 影片，打造讓 AI 承擔繁瑣工作、讓人奪回享受喜愛事物之時間的產品。'
+  'tagtech 是與 AI 一起打造更快樂每一天的個人事業。事業支柱包括財經 YouTuber 星宮結衣（Hoshimiya Yui）、日本直播平台 Whowatch 的熱門直播與排名網站 Eruran、財報 XBRL 資訊網站個別數字（Kobetsu no Suuji），以及為想贏的直播主打造的策略 App「TagDeck」。tagtech 也營運占卜網站朧月（Oborozuki）並製作 YouTube 影片，打造讓 AI 承擔繁瑣工作、讓人奪回享受喜愛事物之時間的產品。'
 
 export const metadata: Metadata = {
   title: { absolute: 'tagtech | 與AI一起，享受更快樂的每一天。' },
@@ -27,11 +27,11 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: '星宮由依（Hoshimiya Yui）',
+      name: '星宮結衣（Hoshimiya Yui）',
       url: 'https://yui.tagtech.jp',
       inLanguage: 'zh-tw',
       description:
-        '銀髮雙馬尾、說關西腔的財經 YouTuber 星宮由依的官方頁面。她從出處與機制出發解說市場動向、財報與經濟指標，也談甜點、日本搖滾與書籍。',
+        '銀髮雙馬尾、說關西腔的財經 YouTuber 星宮結衣的官方頁面。她從出處與機制出發解說市場動向、財報與經濟指標，也談甜點、日本搖滾與書籍。',
       publisher: { '@id': 'https://tagtech.jp/#org' },
     },
     {
@@ -129,15 +129,15 @@ const stats = [
 
 const pillars = [
   {
-    name: '星宮由依（Hoshimiya Yui）',
+    name: '星宮結衣（Hoshimiya Yui）',
     img: '/images/products/yui-original.webp',
-    imgAlt: '星宮由依的原畫',
+    imgAlt: '星宮結衣的原畫',
     imgFit: 'contain',
     tagline: '財經 YouTuber',
     status: '直播與影片更新中',
     desc: '銀髮雙馬尾、說關西腔的財經 YouTuber。從出處與機制出發解說市場動向、財報與經濟指標，也談甜點、日本搖滾與書籍。',
     links: [
-      { label: '星宮由依的頁面', href: 'https://yui.tagtech.jp/' },
+      { label: '星宮結衣的頁面', href: 'https://yui.tagtech.jp/' },
       { label: 'YouTube', href: 'https://www.youtube.com/@hoshimiya_yui77' },
       { label: '在 note 閱讀🌰', href: 'https://note.com/hoshimiya_yui77' },
     ],
@@ -231,7 +231,7 @@ const eruranTabs = [
 ]
 
 /* 產品圖片幻燈片（素材：public/images/products/*.webp）
- * 星宮由依以原畫本身（不裁切）大圖呈現在下方精選區塊的方形框中；
+ * 星宮結衣以原畫本身（不裁切）大圖呈現在下方精選區塊的方形框中；
  * 其他則是真實螢幕截圖的幻燈片（2026-12-16 拍攝，各 1280x720）。 */
 const eruranSlides = [
   { src: '/images/products/eruran-1.webp', alt: 'Eruran 的熱門直播分頁，顯示快速上升的關鍵字與摘要卡片' },
@@ -260,7 +260,7 @@ const urakickSlides = [
 ]
 
 const ticker = [
-  '財經 YouTuber 星宮由依🌰',
+  '財經 YouTuber 星宮結衣🌰',
   'Eruran——熱門直播排名',
   '為想贏的直播主打造的策略 App',
   '削減無效的直播時間',
@@ -308,10 +308,10 @@ const channels = [
     desc: '以事實為本的市場報導，加上為個人事業主與副業者準備的實用 AI 工具解說。不做買賣判斷——只談數字與出處。',
   },
   {
-    name: '星宮由依（Hoshimiya Yui）',
+    name: '星宮結衣（Hoshimiya Yui）',
     handle: '@hoshimiya_yui77',
     href: 'https://www.youtube.com/@hoshimiya_yui77',
-    desc: '財經 YouTuber 星宮由依的專屬頻道。甜點深度專題、日本搖滾解說與最新新聞解說正在製作中。',
+    desc: '財經 YouTuber 星宮結衣的專屬頻道。甜點深度專題、日本搖滾解說與最新新聞解說正在製作中。',
   },
   {
     name: '個別數字 │ 財報 XBRL',
@@ -357,7 +357,7 @@ export default function Home() {
               </span>
             </p>
             <p className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow mb-1">
-              星宮由依 🌰 群眾募資將於 12月24日 啟動
+              星宮結衣 🌰 群眾募資將於 12月24日 啟動
             </p>
             <p className={`${body} text-ash`}>
               在 CAMPFIRE 將專案加入最愛，公開時就會收到通知。贊助將於 12月24日 啟動時開放。
@@ -410,7 +410,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200}>
             <p className="text-subheading leading-subheading tracking-subheading text-ash max-w-2xl mx-auto lg:mx-0 mb-10">
-              直播、占卜，以及讀懂數字。tagtech 以四大支柱為根基——財經 YouTuber 星宮由依、日本直播平台 Whowatch 的排名網站 Eruran、財報 XBRL 資訊網站個別數字，以及為想贏的直播主打造的策略 App「TagDeck」——打造讓 AI 承擔繁瑣工作、讓人奪回享受喜愛事物之時間的產品。
+              直播、占卜，以及讀懂數字。tagtech 以四大支柱為根基——財經 YouTuber 星宮結衣、日本直播平台 Whowatch 的排名網站 Eruran、財報 XBRL 資訊網站個別數字，以及為想贏的直播主打造的策略 App「TagDeck」——打造讓 AI 承擔繁瑣工作、讓人奪回享受喜愛事物之時間的產品。
             </p>
           </Reveal>
           <Reveal delay={300}>
@@ -420,7 +420,7 @@ export default function Home() {
                 className={`${body} btn-tap rounded-full px-7 py-3 font-semibold text-void transition hover:opacity-90 hover:-translate-y-0.5 w-full sm:w-auto`}
                 style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c9d8f5 100%)' }}
               >
-                查看星宮由依🌰 →
+                查看星宮結衣🌰 →
               </a>
               <a
                 href="https://eruran.tagtech.jp/"
@@ -454,13 +454,13 @@ export default function Home() {
           </Reveal></div>
           <div className="mt-12 lg:mt-16 text-center">
             <a href="#yui" className={`${body} text-smoke hover:text-snow transition-colors`}>
-              首先，星宮由依 <span className="cue-bounce inline-block">↓</span>
+              首先，星宮結衣 <span className="cue-bounce inline-block">↓</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* ---------- 星宮由依精選 ---------- */}
+      {/* ---------- 星宮結衣精選 ---------- */}
       <section id="yui" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
         <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal>
@@ -468,7 +468,7 @@ export default function Home() {
               精選推薦
             </p>
             <SectionTitle>
-              星宮由依🌰——財經 YouTuber
+              星宮結衣🌰——財經 YouTuber
             </SectionTitle>
             <SectionLead>
               銀髮雙馬尾，說著關西腔。她從出處與機制出發，以淺顯易懂的方式解說市場動向、財報與經濟指標——並將它們與日常生活中的數字連結起來，細到甜點的價格也不放過。
@@ -486,7 +486,7 @@ export default function Home() {
             >
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h3 className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow">
-                  星宮由依{' '}
+                  星宮結衣{' '}
                   <span className="text-ash font-medium">
                     ——財經 YouTuber
                   </span>
@@ -507,7 +507,7 @@ export default function Home() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/products/yui-original.webp"
-                    alt="星宮由依的原畫：銀髮雙馬尾、戴著耳機麥克風與白襯衫，背景是星空、弦月與城市燈火"
+                    alt="星宮結衣的原畫：銀髮雙馬尾、戴著耳機麥克風與白襯衫，背景是星空、弦月與城市燈火"
                     width={1080}
                     height={1080}
                     loading="eager"
@@ -538,10 +538,10 @@ export default function Home() {
 
               <LiteYouTube
                 videoId="UKlD_p2_OdY"
-                title="星宮由依出道影片"
+                title="星宮結衣出道影片"
                 poster="/images/products/yui-original.webp"
                 posterFit="contain"
-                posterAlt="星宮由依的原畫，出道影片海報"
+                posterAlt="星宮結衣的原畫，出道影片海報"
                 className="mb-6 lg:mb-8"
                 lang="zh-tw"
               />
@@ -552,7 +552,7 @@ export default function Home() {
                   className={`${bodyLg} btn-tap rounded-full px-9 py-4 font-semibold text-void text-center transition hover:opacity-90 hover:-translate-y-0.5 w-full sm:w-auto`}
                   style={{ background: 'linear-gradient(135deg, #ffffff 0%, #c9d8f5 100%)' }}
                 >
-                  開啟星宮由依的頁面 →
+                  開啟星宮結衣的頁面 →
                 </a>
                 <div className="flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-2">
                   <a href="https://x.com/hoshimiya_yui77" className={link}>
@@ -897,7 +897,7 @@ export default function Home() {
           <Reveal>
             <article className={`${card} mb-6 lg:mb-8 text-center lg:text-left lg:p-10`}><div className="lg:grid lg:grid-cols-[1fr_auto] lg:gap-12 lg:items-center"><div>
               <h3 className="text-subheading leading-subheading tracking-subheading font-semibold text-snow mb-3">
-                財經 YouTuber 專案「星宮由依」
+                財經 YouTuber 專案「星宮結衣」
               </h3>
               <p className={`${body} text-ash mb-3`}>
                 銀髮雙馬尾的角色以關西腔與留言互動的直播專案。她最喜歡的甜點第一名是蒙布朗🌰。
@@ -906,7 +906,7 @@ export default function Home() {
                 對留言的即時反應與真實的現場感，由 tagtech 的 AI 支援技術在背後支撐。TagDeck 的音效連動也正在這些直播中驗證。
               </p>
               </div><div><a href="https://yui.tagtech.jp/" className={`${body} ${btnPrimary} w-full sm:w-auto`}>
-                查看星宮由依的頁面 →
+                查看星宮結衣的頁面 →
               </a></div></div>
             </article>
           </Reveal>
@@ -1062,7 +1062,7 @@ export default function Home() {
                 即將推出
               </span>
               <p className={`${body} text-ash mb-6`}>
-                以「完成星宮由依，並穩定直播」為主題，我們在 CAMPFIRE 的群眾募資——基本目標 50 萬日圓（All-or-Nothing，未達標全額退款），延伸目標 500 萬日圓——將於平安夜 12月24日 啟動。專案頁面目前為「即將推出」狀態，也有 500 日圓的純支持方案。將專案加入最愛，公開時就會收到電子郵件通知。
+                以「完成星宮結衣，並穩定直播」為主題，我們在 CAMPFIRE 的群眾募資——基本目標 50 萬日圓（All-or-Nothing，未達標全額退款），延伸目標 500 萬日圓——將於平安夜 12月24日 啟動。專案頁面目前為「即將推出」狀態，也有 500 日圓的純支持方案。將專案加入最愛，公開時就會收到電子郵件通知。
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a

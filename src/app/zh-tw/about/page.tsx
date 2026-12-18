@@ -56,7 +56,7 @@ export default function AboutPage() {
           <div className="flex gap-6">
             <dt className="w-28 shrink-0 text-smoke">事業內容</dt>
             <dd className="text-snow">
-              直播主專用 AI 工具 TagDeck 的開發與營運；占卜網站朧月（Oborozuki）的營運；財經 YouTuber 星宮由依（Hoshimiya Yui）的直播專案；以及影片製作與數據分析基礎建設的開發
+              直播主專用 AI 工具 TagDeck 的開發與營運；占卜網站朧月（Oborozuki）的營運；財經 YouTuber 星宮結衣（Hoshimiya Yui）的直播專案；以及影片製作與數據分析基礎建設的開發
             </dd>
           </div>
         </dl>

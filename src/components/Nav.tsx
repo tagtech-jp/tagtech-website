@@ -73,7 +73,7 @@ const NAV_LABELS: Record<
   zh: {
     home: '首页',
     kobetsu: '个别数字',
-    yui: '星宫由依',
+    yui: '星宫结衣',
     oborozuki: '朦胧月',
     business: '业务结构',
     org: '组织体制',
@@ -85,7 +85,7 @@ const NAV_LABELS: Record<
   'zh-tw': {
     home: '首頁',
     kobetsu: '個別數字',
-    yui: '星宮由依',
+    yui: '星宮結衣',
     oborozuki: '朧月',
     business: '業務結構',
     org: '組織體制',
