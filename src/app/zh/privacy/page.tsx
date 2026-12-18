@@ -115,9 +115,19 @@ export default function PrivacyPage() {
       <section className="mb-10">
         <h2 className={`${h2} mb-3`}>访问信息与Cookie</h2>
         <p className={`${body} mb-3`}>
-          本网站使用Cloudflare Web Analytics来了解访问情况。它不使用Cookie，也不收集可识别个人的信息（
+          本网站使用Cloudflare Web Analytics和Google Analytics（GA4）来了解访问情况并改进网站。Cloudflare Web Analytics不使用Cookie，也不收集可识别个人的信息（
           <ExternalLink href="https://www.cloudflare.com/privacypolicy/">Cloudflare的隐私政策</ExternalLink>
-          ）。我们不使用Google Analytics等第三方分析工具，也不使用广告Cookie。
+          ）。
+        </p>
+        <p className={`${body} mb-3`}>
+          Google Analytics使用Cookie收集浏览页面、来源、设备与浏览器信息、大致地区等使用情况，并发送给Google。关于Google如何收集和处理这些数据，请参阅
+          <ExternalLink href="https://www.google.com/policies/privacy/partners/">Google在合作伙伴网站或应用中的数据使用方式</ExternalLink>
+          。我们不使用广告Cookie，也不将数据用于广告目的。对于来自欧洲经济区（EEA）、英国和瑞士的访问，未经同意我们不会进行基于Cookie的测量。
+        </p>
+        <p className={`${body} mb-3`}>
+          如需停止测量，请在浏览器设置中禁用Cookie，或使用
+          <ExternalLink href="https://tools.google.com/dlpage/gaoptout">Google Analytics停用浏览器插件</ExternalLink>
+          。
         </p>
         <p className={body}>
           为网站交付与安全防护（机器人对策），IP地址等通信信息将在Cloudflare网络上处理，Cloudflare可能会出于安全目的设置Cookie。

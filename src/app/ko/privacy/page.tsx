@@ -138,17 +138,31 @@ export default function PrivacyPage() {
       <section className="mb-10">
         <h2 className={`${h2} mb-3`}>접속 정보와 쿠키</h2>
         <p className={`${body} mb-3`}>
-          이 사이트는 접속 패턴을 파악하기 위해 Cloudflare Web
-          Analytics를 사용합니다. 쿠키를 사용하지 않으며 개인을
-          특정할 수 있는 정보를 수집하지 않습니다(
+          이 사이트는 접속 패턴을 파악하고 사이트를 개선하기 위해 Cloudflare
+          Web Analytics와 Google Analytics(GA4)를 사용합니다. Cloudflare Web
+          Analytics는 쿠키를 사용하지 않으며 개인을 특정할 수 있는 정보를
+          수집하지 않습니다(
           <ExternalLink href="https://www.cloudflare.com/privacypolicy/">Cloudflare 개인정보 처리방침</ExternalLink>
-          ). Google Analytics 같은 제3자 분석 도구나 광고용 쿠키는
-          사용하지 않습니다.
+          ).
+        </p>
+        <p className={`${body} mb-3`}>
+          Google Analytics는 쿠키를 사용해 조회한 페이지, 유입 경로, 기기 및
+          브라우저 정보, 대략적인 지역 등 이용 현황을 수집하여 Google에
+          전송합니다. Google이 이 데이터를 수집·처리하는 방식은{' '}
+          <ExternalLink href="https://www.google.com/policies/privacy/partners/">Google이 파트너 사이트나 앱을 사용할 때 데이터를 사용하는 방식</ExternalLink>
+          을 참고해 주세요. 광고용 쿠키는 사용하지 않으며 데이터를 광고
+          목적으로 이용하지 않습니다. EEA, 영국, 스위스에서의 접속에 대해서는
+          동의 없이 쿠키 기반 측정을 하지 않습니다.
+        </p>
+        <p className={`${body} mb-3`}>
+          측정을 중단하려면 브라우저 설정에서 쿠키를 비활성화하거나{' '}
+          <ExternalLink href="https://tools.google.com/dlpage/gaoptout">Google Analytics 차단 브라우저 부가기능</ExternalLink>
+          을 이용해 주세요.
         </p>
         <p className={body}>
-          사이트 전송과 보안 보호(봇 대책)를 위해 IP 주소 등 통신
-          정보가 Cloudflare 네트워크에서 처리되며, Cloudflare가 보안
-          목적으로 쿠키를 설정할 수 있습니다.
+          사이트 전송과 보안 보호(봇 대책)를 위해 IP 주소 등 통신 정보가
+          Cloudflare 네트워크에서 처리되며, Cloudflare가 보안 목적으로 쿠키를
+          설정할 수 있습니다.
         </p>
       </section>
 
