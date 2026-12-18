@@ -1074,7 +1074,7 @@ export default function Home() {
                   在 CAMPFIRE 加入最愛 →
                 </a>
                 <a
-                  href="https://forms.gle/dsPubLNbQHk6y3WH8"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSfXc9hGtVQSKDyfUOenCeJDta2Xlo2yWWIPGgbmwvkKYW0p7Q/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${body} ${btnGhost} inline-block w-full sm:w-auto`}
