@@ -114,6 +114,12 @@ body {
   word-break: normal;
 }
 
+/* 韓国語版（2026-12-18 多言語化）: 単語（어절）の途中で割らず空白で折る */
+html[lang='ko'] body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 h1, h2, h3 {
   text-wrap: balance;
 }

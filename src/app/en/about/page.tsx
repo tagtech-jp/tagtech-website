@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   alternates: {
     canonical: '/en/about/',
-    languages: { ja: '/about/', en: '/en/about/', 'x-default': '/about/' },
+    languages: { ja: '/about/', en: '/en/about/', zh: '/zh/about/', 'zh-tw': '/zh-tw/about/', ko: '/ko/about/', 'x-default': '/about/' },
   },
   title: 'About',
   description: 'About tagtech — mission, vision, and business overview. A sole proprietorship building enjoyable days together with AI.',

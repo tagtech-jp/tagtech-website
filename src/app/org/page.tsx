@@ -4,7 +4,7 @@ import { Reveal } from '@/components/motion'
 export const metadata: Metadata = {
   alternates: {
     canonical: '/org/',
-    languages: { ja: '/org/', en: '/en/org/', 'x-default': '/org/' },
+    languages: { ja: '/org/', en: '/en/org/', zh: '/zh/org/', 'zh-tw': '/zh-tw/org/', ko: '/ko/org/', 'x-default': '/org/' },
   },
   title: '組織体制',
   description:

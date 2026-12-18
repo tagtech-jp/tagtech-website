@@ -11,6 +11,56 @@ export type Slide = {
   height?: number
 }
 
+/* 多言語対応（2026-12-18）: aria-label の言語。既定は日本語 */
+export type Lang = 'ja' | 'en' | 'zh' | 'zh-tw' | 'ko'
+
+const ARIA: Record<
+  Lang,
+  {
+    carousel: string
+    prev: (label: string) => string
+    next: (label: string) => string
+    show: (label: string, i: number) => string
+    play: (title: string) => string
+  }
+> = {
+  ja: {
+    carousel: 'カルーセル',
+    prev: (label) => `${label}：前の画像`,
+    next: (label) => `${label}：次の画像`,
+    show: (label, i) => `${label}：${i + 1}枚目を表示`,
+    play: (title) => `${title}を再生する`,
+  },
+  en: {
+    carousel: 'carousel',
+    prev: (label) => `${label}: previous image`,
+    next: (label) => `${label}: next image`,
+    show: (label, i) => `${label}: show image ${i + 1}`,
+    play: (title) => `Play ${title}`,
+  },
+  zh: {
+    carousel: '轮播图',
+    prev: (label) => `${label}：上一张图片`,
+    next: (label) => `${label}：下一张图片`,
+    show: (label, i) => `${label}：显示第 ${i + 1} 张图片`,
+    play: (title) => `播放${title}`,
+  },
+  'zh-tw': {
+    carousel: '輪播圖',
+    prev: (label) => `${label}：上一張圖片`,
+    next: (label) => `${label}：下一張圖片`,
+    show: (label, i) => `${label}：顯示第 ${i + 1} 張圖片`,
+    play: (title) => `播放${title}`,
+  },
+  ko: {
+    carousel: '캐러셀',
+    prev: (label) => `${label}: 이전 이미지`,
+    next: (label) => `${label}: 다음 이미지`,
+    show: (label, i) => `${label}: ${i + 1}번째 이미지 표시`,
+    play: (title) => `${title} 재생`,
+  },
+}
+
 /**
  * プロダクト画像スライド（カルーセル）。
  * - スマホはスワイプ（scroll-snap）、ドットと前後矢印付き
@@ -30,7 +80,7 @@ export function Slideshow({
   priority?: boolean
   className?: string
   /* 多言語対応（2026-12-18）: aria-label の言語。既定は日本語 */
-  lang?: 'ja' | 'en'
+  lang?: Lang
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
@@ -87,7 +137,7 @@ export function Slideshow({
     <figure
       className={`relative ${className}`}
       role="group"
-      aria-roledescription={lang === 'en' ? 'carousel' : 'カルーセル'}
+      aria-roledescription={ARIA[lang].carousel}
       aria-label={label}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -126,7 +176,7 @@ export function Slideshow({
         <>
           <button
             type="button"
-            aria-label={lang === 'en' ? `${label}: previous image` : `${label}：前の画像`}
+            aria-label={ARIA[lang].prev(label)}
             onClick={() => goTo(index - 1)}
             className="absolute left-2 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-lg text-white backdrop-blur transition hover:bg-black/75"
           >
@@ -134,7 +184,7 @@ export function Slideshow({
           </button>
           <button
             type="button"
-            aria-label={lang === 'en' ? `${label}: next image` : `${label}：次の画像`}
+            aria-label={ARIA[lang].next(label)}
             onClick={() => goTo(index + 1)}
             className="absolute right-2 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-lg text-white backdrop-blur transition hover:bg-black/75"
           >
@@ -145,7 +195,7 @@ export function Slideshow({
               <button
                 key={slide.src}
                 type="button"
-                aria-label={lang === 'en' ? `${label}: show image ${i + 1}` : `${label}：${i + 1}枚目を表示`}
+                aria-label={ARIA[lang].show(label, i)}
                 aria-current={i === index}
                 onClick={() => goTo(i)}
                 className={`h-2 rounded-full transition-all ${
@@ -179,7 +229,7 @@ export function LiteYouTube({
   posterFit?: 'cover' | 'contain'
   className?: string
   /* 多言語対応（2026-12-18）: aria-label の言語。既定は日本語 */
-  lang?: 'ja' | 'en'
+  lang?: Lang
 }) {
   const [playing, setPlaying] = useState(false)
   return (
@@ -196,7 +246,7 @@ export function LiteYouTube({
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          aria-label={lang === 'en' ? `Play ${title}` : `${title}を再生する`}
+          aria-label={ARIA[lang].play(title)}
           className="group absolute inset-0 h-full w-full cursor-pointer"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

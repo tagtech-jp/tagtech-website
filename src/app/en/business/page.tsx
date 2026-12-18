@@ -5,7 +5,7 @@ import { Reveal } from '@/components/motion'
 export const metadata: Metadata = {
   alternates: {
     canonical: '/en/business/',
-    languages: { ja: '/business/', en: '/en/business/', 'x-default': '/business/' },
+    languages: { ja: '/business/', en: '/en/business/', zh: '/zh/business/', 'zh-tw': '/zh-tw/business/', ko: '/ko/business/', 'x-default': '/business/' },
   },
   title: 'Business Structure',
   description:

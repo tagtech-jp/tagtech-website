@@ -7,7 +7,7 @@ import { Slideshow, LiteYouTube } from '@/components/slideshow'
 export const metadata: Metadata = {
   alternates: {
     canonical: '/',
-    languages: { ja: '/', en: '/en/', 'x-default': '/' },
+    languages: { ja: '/', en: '/en/', zh: '/zh/', 'zh-tw': '/zh-tw/', ko: '/ko/', 'x-default': '/' },
   },
   title: 'tagtech | AIと一緒に、楽しい毎日を。',
   description:

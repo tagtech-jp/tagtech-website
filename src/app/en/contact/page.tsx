@@ -4,7 +4,7 @@ import ContactForm from '@/components/ContactForm'
 export const metadata: Metadata = {
   alternates: {
     canonical: '/en/contact/',
-    languages: { ja: '/contact/', en: '/en/contact/', 'x-default': '/contact/' },
+    languages: { ja: '/contact/', en: '/en/contact/', zh: '/zh/contact/', 'zh-tw': '/zh-tw/contact/', ko: '/ko/contact/', 'x-default': '/contact/' },
   },
   title: 'Contact',
   description: 'Contact TagTech',
