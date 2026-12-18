@@ -114,7 +114,7 @@ export default function PrivacyPage() {
         </p>
         <p className={`${body} mb-3`}>
           <span className="keep">Google アナリティクスは</span><wbr/><span className="keep">Cookie を使って、</span><wbr/><span className="keep">閲覧ページ、</span><wbr/><span className="keep">参照元、</span><wbr/><span className="keep">デバイス・</span><wbr/><span className="keep">ブラウザ情報、</span><wbr/><span className="keep">おおよその</span><wbr/><span className="keep">地域などの</span><wbr/><span className="keep">利用状況を</span><wbr/><span className="keep">収集し、</span><wbr/><span className="keep">Google へ</span><wbr/><span className="keep">送信します。</span><wbr/><span className="keep">Google による</span><wbr/><span className="keep">データの</span><wbr/><span className="keep">収集・処理については、</span>
-          <ExternalLink href="https://www.google.com/policies/privacy/partners/"><span className="keep">Google の</span><wbr/><span className="keep">パートナーサイトに</span><wbr/><span className="keep">おける</span><wbr/><span className="keep">データ使用に</span><wbr/><span className="keep">ついて</span></ExternalLink>
+          <ExternalLink href="https://www.google.com/policies/privacy/partners/"><span className="keep">Google の</span><wbr/><span className="keep">パートナーサイトにおける</span><wbr/><span className="keep">データ使用について</span></ExternalLink>
           <span className="keep">を</span><wbr/><span className="keep">ご覧ください。</span><wbr/><span className="keep">広告用の</span><wbr/><span className="keep">Cookie や</span><wbr/><span className="keep">広告目的の</span><wbr/><span className="keep">データ利用は</span><wbr/><span className="keep">行いません。</span><wbr/><span className="keep">EEA・英国・</span><wbr/><span className="keep">スイスからの</span><wbr/><span className="keep">アクセスに</span><wbr/><span className="keep">ついては、</span><wbr/><span className="keep">同意が</span><wbr/><span className="keep">ないため</span><wbr/><span className="keep">Cookie による</span><wbr/><span className="keep">計測を</span><wbr/><span className="keep">行いません。</span>
         </p>
         <p className={`${body} mb-3`}>
@@ -130,11 +130,11 @@ export default function PrivacyPage() {
       <section className="mb-10">
         <h2 className={`${h2} mb-3`}><span className="keep">Google </span><wbr/><span className="keep"><span className="keep">API サービスの</span></span><wbr/><span className="keep">ユーザーデータに関する</span><wbr/><span className="keep">ポリシー</span></h2>
         <p className={body}>
-          <span className="keep">当ツールに</span><wbr/><span className="keep">よる</span><wbr/><span className="keep">Google </span><wbr/><span className="keep"><span className="keep">API から</span></span><wbr/><span className="keep">取得した</span><wbr/><span className="keep">情報の</span><wbr/><span className="keep"><span className="keep">利用および他アプリへ</span></span><wbr/><span className="keep">の</span><wbr/><span className="keep">移転は、</span><wbr/><span className="keep">制限付き</span><wbr/><span className="keep">使用要件を</span><wbr/><span className="keep">含む</span><wbr/><span className="keep">「</span>
+          <span className="keep">当ツールに</span><wbr/><span className="keep">よる</span><wbr/><span className="keep">Google </span><wbr/><span className="keep"><span className="keep">API から</span></span><wbr/><span className="keep">取得した</span><wbr/><span className="keep">情報の</span><wbr/><span className="keep"><span className="keep">利用および他アプリへ</span></span><wbr/><span className="keep">の</span><wbr/><span className="keep">移転は、</span><wbr/><span className="keep">制限付き</span><wbr/><span className="keep">使用要件を</span><wbr/><span className="keep">含む「</span>
           <ExternalLink href="https://developers.google.com/terms/api-services-user-data-policy">
             <span className="keep">Google </span><wbr/><span className="keep"><span className="keep">API サービスの</span></span><wbr/><span className="keep">ユーザーデータに関する</span><wbr/><span className="keep">ポリシー」</span>
           </ExternalLink>
-          <span className="keep">に</span><wbr/><span className="keep"><span className="keep">準拠します。</span></span>
+          <span className="keep">に準拠します。</span>
         </p>
       </section>
 
