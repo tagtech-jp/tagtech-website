@@ -67,7 +67,7 @@ function Seg({ text }: { text: string }) {
     <>
       {finalPhrases.map((phrase, i) => (
         <span key={i}>
-          <span className="keep">{phrase}</span>
+          <span className="keep">{phrase.replace(/ /g, '\u00a0')}</span>
           {i < finalPhrases.length - 1 && <wbr />}
         </span>
       ))}
