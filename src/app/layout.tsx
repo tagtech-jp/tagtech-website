@@ -91,7 +91,7 @@ export default function RootLayout({
   return (
     <html lang="ja" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        {/* Google tag (gtag.js) with Consent Mode v2: EEA/GB/CH analytics denied, ads denied everywhere */}
+        {/* Google tag (gtag.js) with Consent Mode v2: consent defaults first, then loader, then config (single inline script keeps order; Next hoists async script tags to head) */}
         <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent', 'default', {
@@ -106,9 +106,12 @@ gtag('consent', 'default', {
   'ad_user_data': 'denied',
   'ad_personalization': 'denied',
   'analytics_storage': 'granted'
-});` }} />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-R1BWEQRTGP" />
-        <script dangerouslySetInnerHTML={{ __html: `gtag('js', new Date());
+});
+var gaScript = document.createElement('script');
+gaScript.async = true;
+gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-R1BWEQRTGP';
+document.head.appendChild(gaScript);
+gtag('js', new Date());
 gtag('config', 'G-R1BWEQRTGP');` }} />
         <script
           type="application/ld+json"
