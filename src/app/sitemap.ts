@@ -12,6 +12,7 @@ const routes = [
   { path: '/about', priority: 0.6 },
   { path: '/contact', priority: 0.6 },
   { path: '/privacy', priority: 0.3 },
+  { path: '/terms', priority: 0.3 },
 ]
 
 /* 多言語対応（2026-12-18）: 日本語（既定）・英語（/en/）・簡体字（/zh/）・
