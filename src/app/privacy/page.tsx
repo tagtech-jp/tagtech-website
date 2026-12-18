@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     'TagTech のプライバシーポリシー — お問い合わせフォームと TagTech Growth Collector で取得する情報・利用目的・委託先・保管と削除について',
   alternates: {
     canonical: '/privacy/',
-    languages: { ja: '/privacy/', en: '/en/privacy/', 'x-default': '/privacy/' },
+    languages: { ja: '/privacy/', en: '/en/privacy/', zh: '/zh/privacy/', 'zh-tw': '/zh-tw/privacy/', ko: '/ko/privacy/', 'x-default': '/privacy/' },
   },
 }
 

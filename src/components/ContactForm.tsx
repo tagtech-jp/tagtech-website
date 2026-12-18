@@ -55,6 +55,66 @@ const TEXT = {
     locale: 'en-US',
     turnstileLang: 'en',
   },
+  zh: {
+    genericError: '发送失败。请稍等片刻后重试。',
+    networkError: '发生网络错误。请稍等片刻后重试。',
+    successTitle: '已收到您的咨询。',
+    successBody: '我们确认内容后会依次回复。',
+    again: '发送新的咨询',
+    name: '姓名',
+    email: '电子邮箱',
+    subject: '主题',
+    message: '留言内容',
+    chars: '字',
+    privacyBefore: '关于您提交内容的处理方式，请查看',
+    privacyLink: '隐私政策',
+    privacyAfter: '。',
+    privacyHref: '/zh/privacy/',
+    submitting: '发送中...',
+    submit: '发送',
+    locale: 'zh-CN',
+    turnstileLang: 'zh-cn',
+  },
+  'zh-tw': {
+    genericError: '傳送失敗。請稍等片刻後重試。',
+    networkError: '發生網路錯誤。請稍等片刻後重試。',
+    successTitle: '已收到您的諮詢。',
+    successBody: '我們確認內容後會依序回覆。',
+    again: '傳送新的諮詢',
+    name: '姓名',
+    email: '電子郵件',
+    subject: '主旨',
+    message: '留言內容',
+    chars: '字',
+    privacyBefore: '關於您提交內容的處理方式，請查看',
+    privacyLink: '隱私權政策',
+    privacyAfter: '。',
+    privacyHref: '/zh-tw/privacy/',
+    submitting: '傳送中...',
+    submit: '傳送',
+    locale: 'zh-TW',
+    turnstileLang: 'zh-tw',
+  },
+  ko: {
+    genericError: '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.',
+    networkError: '네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+    successTitle: '문의가 접수되었습니다.',
+    successBody: '내용을 확인한 뒤 순서대로 답변드리겠습니다.',
+    again: '새 문의 보내기',
+    name: '이름',
+    email: '이메일 주소',
+    subject: '제목',
+    message: '메시지',
+    chars: '자',
+    privacyBefore: '제출하신 내용의 처리 방식은 ',
+    privacyLink: '개인정보 처리방침',
+    privacyAfter: '을 확인해 주세요.',
+    privacyHref: '/ko/privacy/',
+    submitting: '전송 중...',
+    submit: '보내기',
+    locale: 'ko-KR',
+    turnstileLang: 'ko',
+  },
 } as const
 
 const body = 'text-body leading-body tracking-body'
@@ -63,7 +123,7 @@ const input =
   'w-full rounded-md border border-slate-edge bg-charcoal-card text-snow px-3 py-2 text-body leading-body tracking-body focus:border-electric-iris focus:outline-none focus:ring-1 focus:ring-electric-iris'
 const IRIS_20 = 'bg-[linear-gradient(rgba(86,131,218,0.2),rgba(86,131,218,0.2))]'
 
-export default function ContactForm({ lang = 'ja' }: { lang?: 'ja' | 'en' }) {
+export default function ContactForm({ lang = 'ja' }: { lang?: 'ja' | 'en' | 'zh' | 'zh-tw' | 'ko' }) {
   const t = TEXT[lang]
   const [status, setStatus] = useState<Status>('idle')
   const [errorMsg, setErrorMsg] = useState('')

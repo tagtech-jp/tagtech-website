@@ -6,7 +6,7 @@ import { Reveal } from '@/components/motion'
 export const metadata: Metadata = {
   alternates: {
     canonical: '/tagdeck/',
-    languages: { ja: '/tagdeck/', en: '/en/tagdeck/', 'x-default': '/tagdeck/' },
+    languages: { ja: '/tagdeck/', en: '/en/tagdeck/', zh: '/zh/tagdeck/', 'zh-tw': '/zh-tw/tagdeck/', ko: '/ko/tagdeck/', 'x-default': '/tagdeck/' },
   },
   title: 'TagDeck — 配信で勝ちたい人のための戦略アプリ',
   description:

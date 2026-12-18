@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description,
   alternates: {
     canonical: '/en/',
-    languages: { ja: '/', en: '/en/', 'x-default': '/' },
+    languages: { ja: '/', en: '/en/', zh: '/zh/', 'zh-tw': '/zh-tw/', ko: '/ko/', 'x-default': '/' },
   },
   openGraph: {
     title: 'tagtech | A happier everyday, together with AI.',
