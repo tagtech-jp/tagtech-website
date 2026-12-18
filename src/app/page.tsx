@@ -192,9 +192,9 @@ const commissionGroups = [
       { name: 'GAS・スプレッドシート業務自動化', price: '50,000円〜（税別）／55,000円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1362735' },
       { name: 'Excelマクロ・VBA・データ整形', price: '10,000円〜（税別）／11,000円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1361460' },
       { name: '飲食店向けLINE公式AIチャットボット設定代行', price: '49,800円〜（税別）／54,780円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1362656' },
-      { name: '配信切り抜きShorts制作', price: '12,000円〜（税別）／13,200円〜（税込）', href: null },
-      { name: 'LP制作', price: '49,800円〜（税別）／54,780円〜（税込）', href: null },
-      { name: 'ショート自動生成システム構築', price: '50,000円〜（税別）／55,000円〜（税込）', href: null },
+      { name: '配信切り抜きShorts制作', price: '12,000円〜（税別）／13,200円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1363216' },
+      { name: 'LP制作', price: '49,800円〜（税別）／54,780円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1363232' },
+      { name: 'ショート自動生成システム構築', price: '50,000円〜（税別）／55,000円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1363229' },
     ],
   },
   {
@@ -214,7 +214,7 @@ const commissionGroups = [
       { name: 'Notion・シート業務基盤構築', price: '33,000円〜（税込）', href: 'https://coconala.com/services/4593758' },
       { name: '議事録・文字起こし', price: '3,500円〜（税込）', href: 'https://coconala.com/services/4593766' },
       { name: '飲食店LINE公式AI自動返信設定代行', price: '55,000円〜（税込）', href: 'https://coconala.com/services/4589250' },
-      { name: '配信切り抜きShorts制作', price: '13,200円〜（税込）', href: null },
+      { name: '配信切り抜きShorts制作', price: '13,000円〜（税込）', href: 'https://coconala.com/services/4594526' },
     ],
   },
   {
