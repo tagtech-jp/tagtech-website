@@ -7,7 +7,7 @@ const description =
   'tagtech is a solo business building a happier everyday together with AI. Its pillars are finance YouTuber Hoshimiya Yui, Eruran — a site for trending streams and rankings on Whowatch, a Japanese live-streaming platform — Kobetsu no Suuji, an information site for earnings XBRL data, and TagDeck, a strategy app for streamers who want to win. tagtech also runs the fortune-telling site Oborozuki and produces YouTube videos, building products that let AI take on the tedious work so people can win back time for the things they enjoy.'
 
 export const metadata: Metadata = {
-  title: 'tagtech | A happier everyday, together with AI.',
+  title: { absolute: 'tagtech | A happier everyday, together with AI.' },
   description,
   alternates: {
     canonical: '/en/',
