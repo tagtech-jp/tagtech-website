@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Reveal, CountUp } from '@/components/motion'
-import { Slideshow, LiteYouTube } from '@/components/slideshow'
+import { Slideshow } from '@/components/slideshow'
 import { CrowdfundingCountdown } from '@/components/countdown'
 
 const description =
@@ -131,7 +131,7 @@ const stats = [
 const pillars = [
   {
     name: '호시미야 유이',
-    img: '/images/products/yui-original.webp',
+    img: '/images/products/yui-original.webp?v=20261220',
     imgAlt: '호시미야 유이의 원화',
     imgFit: 'contain',
     tagline: '금융 YouTuber',
@@ -342,6 +342,13 @@ export default function Home() {
       {/* ---------- クラファン・カウントダウン（最上部） ----------
           CAMPFIRE 2026-12-24開始予定。開始後は開始中表示に自動切替。詳細は下部#crowdfunding。 */}
       <CrowdfundingCountdown lang="ko" />
+      <div className="px-5 sm:px-8 lg:px-10 pt-4">
+        <div className="max-w-[var(--page-max-width)] mx-auto">
+          <p className={`${body} text-ash mt-2`}>
+            CAMPFIRE 프로젝트는 일본 국내 후원자를 대상으로 합니다. 일본 외 지역에서 후원하시는 분은 Kickstarter［링크／준비 중］를 이용해 주세요. Kickstarter 리워드는 모두 디지털이며 실물 배송은 없습니다. EU 지역 후원자는 VAT가 별도로 부과될 수 있습니다.
+          </p>
+        </div>
+      </div>
 
       {/* ---------- 히어로 ---------- */}
       <section className="relative overflow-hidden px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16 lg:pt-24 pb-16 lg:pb-28">
@@ -472,7 +479,7 @@ export default function Home() {
                   {/* 정적 내보내기이므로 next/image 대신 일반 img 사용 (WebP 최적화, 원화 무수정) */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/products/yui-original.webp"
+                    src="/images/products/yui-original.webp?v=20261220"
                     alt="호시미야 유이의 원화: 별하늘과 초승달, 도시 불빛을 배경으로 헤드셋과 흰 셔츠 차림의 은발 트윈테일"
                     width={1080}
                     height={1080}
@@ -501,16 +508,6 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-
-              <LiteYouTube
-                videoId="UKlD_p2_OdY"
-                title="호시미야 유이 데뷔 영상"
-                poster="/images/products/yui-original.webp"
-                posterFit="contain"
-                posterAlt="호시미야 유이 데뷔 영상 포스터인 원화"
-                className="mb-6 lg:mb-8"
-                lang="ko"
-              />
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <a
@@ -605,19 +602,6 @@ export default function Home() {
                 <p className="text-caption leading-caption tracking-caption text-smoke text-center sm:text-left">
                   데이터 출처를 표기하고 있으며, 삭제 요청을 위한 연락 창구도 마련되어 있습니다.
                 </p>
-              </div>
-              <div className="mt-6 pt-6 border-t" style={{ borderColor: 'rgba(255,138,30,0.35)' }}>
-                <p className={`${body} text-ash mb-3`}>
-                  후왓치 이벤트 1건, 스트리머 1명의 순위 추이 등을 정리한 리포트입니다. BOOTH에서 ¥2,980이며, 대상 이벤트 종료 후 또는 중간 시점부터 48시간 이내에 납품합니다.
-                </p>
-                <a
-                  href="https://tagtech-digital.booth.pm/items/9428787"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${body} font-semibold text-[#ffb25e] underline underline-offset-4 hover:opacity-80`}
-                >
-                  BOOTH에서 상품 페이지 보기 →
-                </a>
               </div>
             </article>
           </Reveal>
@@ -1043,6 +1027,9 @@ export default function Home() {
               </span>
               <p className={`${body} text-ash mb-6`}>
                 “호시미야 유이의 완성과 안정적인 방송”을 주제로, 기본 목표 50만 엔(All-or-Nothing), 스트레치 목표 500만 엔의 CAMPFIRE 크라우드펀딩이 크리스마스이브인 12월 24일에 시작됩니다. 프로젝트 페이지는 “곧 공개” 상태이며, 500엔 순수 응원 코스도 있습니다. 프로젝트를 찜하면 공개 시 이메일 알림을 받을 수 있습니다.
+              </p>
+              <p className={`${body} text-ash mb-6`}>
+                CAMPFIRE 프로젝트는 일본 국내 후원자를 대상으로 합니다. 일본 외 지역에서 후원하시는 분은 Kickstarter［링크／준비 중］를 이용해 주세요. Kickstarter 리워드는 모두 디지털이며 실물 배송은 없습니다. EU 지역 후원자는 VAT가 별도로 부과될 수 있습니다.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a

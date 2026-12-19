@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Reveal, CountUp } from '@/components/motion'
-import { Slideshow, LiteYouTube } from '@/components/slideshow'
+import { Slideshow } from '@/components/slideshow'
 import { CrowdfundingCountdown } from '@/components/countdown'
 
 const description =
@@ -131,7 +131,7 @@ const stats = [
 const pillars = [
   {
     name: 'Hoshimiya Yui',
-    img: '/images/products/yui-original.webp',
+    img: '/images/products/yui-original.webp?v=20261220',
     imgAlt: 'Original artwork of Hoshimiya Yui',
     imgFit: 'contain',
     tagline: 'Finance YouTuber',
@@ -342,6 +342,13 @@ export default function Home() {
       {/* ---------- クラファン・カウントダウン（最上部） ----------
           CAMPFIRE 2026-12-24開始予定。開始後は開始中表示に自動切替。詳細は下部#crowdfunding。 */}
       <CrowdfundingCountdown lang="en" />
+      <div className="px-5 sm:px-8 lg:px-10 pt-4">
+        <div className="max-w-[var(--page-max-width)] mx-auto">
+          <p className={`${body} text-ash mt-2`}>
+            The CAMPFIRE campaign is for supporters in Japan. If you are outside Japan, please support us on Kickstarter [link / coming soon]. All Kickstarter rewards are digital — there is no physical shipping. For backers in the EU, VAT may be charged separately.
+          </p>
+        </div>
+      </div>
 
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16 lg:pt-24 pb-16 lg:pb-28">
@@ -472,7 +479,7 @@ export default function Home() {
                   {/* Static export, so a plain img instead of next/image (WebP-optimized, artwork unmodified) */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/products/yui-original.webp"
+                    src="/images/products/yui-original.webp?v=20261220"
                     alt="Original artwork of Hoshimiya Yui: silver twintails with a headset and a white shirt, against a starry sky with a crescent moon and city lights"
                     width={1080}
                     height={1080}
@@ -501,16 +508,6 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-
-              <LiteYouTube
-                videoId="UKlD_p2_OdY"
-                title="Hoshimiya Yui debut video"
-                poster="/images/products/yui-original.webp"
-                posterFit="contain"
-                posterAlt="Original artwork of Hoshimiya Yui, poster for her debut video"
-                className="mb-6 lg:mb-8"
-                lang="en"
-              />
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <a
@@ -605,19 +602,6 @@ export default function Home() {
                 <p className="text-caption leading-caption tracking-caption text-smoke text-center sm:text-left">
                   Data sources are credited, and a contact point is provided for removal requests.
                 </p>
-              </div>
-              <div className="mt-6 pt-6 border-t" style={{ borderColor: 'rgba(255,138,30,0.35)' }}>
-                <p className={`${body} text-ash mb-3`}>
-                  A report summarizing ranking trends and related data for one Fuwatch event and one streamer. Available on BOOTH for ¥2,980, delivered within 48 hours after the target event ends or from a mid-event checkpoint.
-                </p>
-                <a
-                  href="https://tagtech-digital.booth.pm/items/9428787"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${body} font-semibold text-[#ffb25e] underline underline-offset-4 hover:opacity-80`}
-                >
-                  View the product page on BOOTH →
-                </a>
               </div>
             </article>
           </Reveal>
@@ -1043,6 +1027,9 @@ export default function Home() {
               </span>
               <p className={`${body} text-ash mb-6`}>
                 Under the theme &ldquo;Completing Hoshimiya Yui and streaming steadily,&rdquo; our CAMPFIRE crowdfunding campaign — with a ¥500,000 base goal (All-or-Nothing) and a ¥5,000,000 stretch goal — starts on Christmas Eve, December 24. The project page is in &ldquo;coming soon&rdquo; status, and there is also a ¥500 pure-support tier. Favorite the project and you will get an email notification when it goes public.
+              </p>
+              <p className={`${body} text-ash mb-6`}>
+                The CAMPFIRE campaign is for supporters in Japan. If you are outside Japan, please support us on Kickstarter [link / coming soon]. All Kickstarter rewards are digital — there is no physical shipping. For backers in the EU, VAT may be charged separately.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a

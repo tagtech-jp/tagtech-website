@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Reveal, CountUp } from '@/components/motion'
-import { Slideshow, LiteYouTube } from '@/components/slideshow'
+import { Slideshow } from '@/components/slideshow'
 import { CrowdfundingCountdown } from '@/components/countdown'
 
 const description =
@@ -131,7 +131,7 @@ const stats = [
 const pillars = [
   {
     name: '星宮結衣（Hoshimiya Yui）',
-    img: '/images/products/yui-original.webp',
+    img: '/images/products/yui-original.webp?v=20261220',
     imgAlt: '星宮結衣的原畫',
     imgFit: 'contain',
     tagline: '財經 YouTuber',
@@ -341,6 +341,13 @@ export default function Home() {
       {/* ---------- クラファン・カウントダウン（最上部） ----------
           CAMPFIRE 2026-12-24開始予定。開始後は開始中表示に自動切替。詳細は下部#crowdfunding。 */}
       <CrowdfundingCountdown lang="zh-tw" />
+      <div className="px-5 sm:px-8 lg:px-10 pt-4">
+        <div className="max-w-[var(--page-max-width)] mx-auto">
+          <p className={`${body} text-ash mt-2`}>
+            <span className="keep">CAMPFIRE </span><wbr/><span className="keep">群眾募資</span><wbr/><span className="keep">面向日本國內的</span><wbr/><span className="keep">贊助者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">贊助者請透過 </span><wbr/><span className="keep">Kickstarter </span><wbr/><span className="keep">支持我們</span><wbr/><span className="keep">［連結／準備中］。</span><wbr/><span className="keep">Kickstarter 的</span><wbr/><span className="keep">回饋均為</span><wbr/><span className="keep">數位內容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">實體配送。</span><wbr/><span className="keep">歐盟地區的</span><wbr/><span className="keep">贊助者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值稅（VAT）。</span>
+          </p>
+        </div>
+      </div>
 
       {/* ---------- 主視覺 ---------- */}
       <section className="relative overflow-hidden px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16 lg:pt-24 pb-16 lg:pb-28">
@@ -469,7 +476,7 @@ export default function Home() {
                   {/* 靜態匯出，因此使用一般 img 而非 next/image（WebP 最佳化，原畫未修改） */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/products/yui-original.webp"
+                    src="/images/products/yui-original.webp?v=20261220"
                     alt="星宮結衣的原畫：銀髮雙馬尾、戴著耳機麥克風與白襯衫，背景是星空、弦月與城市燈火"
                     width={1080}
                     height={1080}
@@ -498,16 +505,6 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-
-              <LiteYouTube
-                videoId="UKlD_p2_OdY"
-                title="星宮結衣出道影片"
-                poster="/images/products/yui-original.webp"
-                posterFit="contain"
-                posterAlt="星宮結衣的原畫，出道影片海報"
-                className="mb-6 lg:mb-8"
-                lang="zh-tw"
-              />
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <a
@@ -602,19 +599,6 @@ export default function Home() {
                 <p className="text-caption leading-caption tracking-caption text-smoke text-center sm:text-left">
                   資料來源均有註明出處，並提供移除申請的聯絡窗口。
                 </p>
-              </div>
-              <div className="mt-6 pt-6 border-t" style={{ borderColor: 'rgba(255,138,30,0.35)' }}>
-                <p className={`${body} text-ash mb-3`}>
-                  <span className="keep">本報告彙總</span><wbr/><span className="keep">1場</span><wbr/><span className="keep">Fuwatch活動、</span><wbr/><span className="keep">1名直播主的</span><wbr/><span className="keep">排名變化等</span><wbr/><span className="keep">資料。</span><wbr/><span className="keep">BOOTH售價</span><wbr/><span className="keep">¥2,980，</span><wbr/><span className="keep">於目標活動</span><wbr/><span className="keep">結束後</span><wbr/><span className="keep">或中途節點起</span><wbr/><span className="keep">48小時內</span><wbr/><span className="keep">交付。</span>
-                </p>
-                <a
-                  href="https://tagtech-digital.booth.pm/items/9428787"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${body} font-semibold text-[#ffb25e] underline underline-offset-4 hover:opacity-80`}
-                >
-                  <span className="keep">在 BOOTH</span><wbr/><span className="keep">查看商品頁面 →</span>
-                </a>
               </div>
             </article>
           </Reveal>
@@ -1039,6 +1023,9 @@ export default function Home() {
               </span>
               <p className={`${body} text-ash mb-6`}>
                 以「完成星宮結衣，並穩定直播」為主題，我們在 CAMPFIRE 的群眾募資——基本目標 50 萬日圓（All-or-Nothing，未達標全額退款），延伸目標 500 萬日圓——將於平安夜 12月24日 啟動。專案頁面目前為「即將推出」狀態，也有 500 日圓的純支持方案。將專案加入最愛，公開時就會收到電子郵件通知。
+              </p>
+              <p className={`${body} text-ash mb-6`}>
+                <span className="keep">CAMPFIRE </span><wbr/><span className="keep">群眾募資</span><wbr/><span className="keep">面向日本國內的</span><wbr/><span className="keep">贊助者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">贊助者請透過 </span><wbr/><span className="keep">Kickstarter </span><wbr/><span className="keep">支持我們</span><wbr/><span className="keep">［連結／準備中］。</span><wbr/><span className="keep">Kickstarter 的</span><wbr/><span className="keep">回饋均為</span><wbr/><span className="keep">數位內容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">實體配送。</span><wbr/><span className="keep">歐盟地區的</span><wbr/><span className="keep">贊助者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值稅（VAT）。</span>
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a
