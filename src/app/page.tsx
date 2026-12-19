@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { loadDefaultJapaneseParser } from 'budoux'
 import { Reveal, CountUp } from '@/components/motion'
-import { Slideshow, LiteYouTube } from '@/components/slideshow'
+import { Slideshow } from '@/components/slideshow'
 import { CrowdfundingCountdown } from '@/components/countdown'
 
 export const metadata: Metadata = {
@@ -53,21 +53,7 @@ function Seg({ text }: { text: string }) {
         const m = window.match(/^.*[はがをにのでとへも]/)
         cut = m ? m[0].length - 1 : -1
       }
-      if (cut < 2) {
-        // 複合名詞（例: 飲食店向けLINE公式AIチャットボット設定代行）は
-        // 文字種の切れ目（漢字/かな/英字/カタカナ）で割る。溢れ防止が優先
-        const cls = (c: string) =>
-          /[A-Za-z0-9]/.test(c) ? 'latin' : /[ァ-ヶー]/.test(c) ? 'kata' : /[ぁ-ん]/.test(c) ? 'hira' : 'kanji'
-        for (let i = window.length - 1; i >= 3; i--) {
-          const a = cls(window[i - 1]); const b = cls(window[i])
-          // 英字/カタカナが絡む切れ目だけ（読み方のような漢字+送り仮名は割らない）
-          if (a !== b && (a === 'latin' || b === 'latin' || a === 'kata' || b === 'kata')) { cut = i - 1; break }
-        }
-      }
-      if (cut < 2) {
-        if (rest.length <= 18) break // 収まる長さは割らない
-        cut = 9 // 最終手段: 溢れるより割る
-      }
+      if (cut < 2) break
       while (cut + 1 < rest.length && /[）。、」]/.test(rest[cut + 1])) cut += 1
       parts.push(rest.slice(0, cut + 1))
       rest = rest.slice(cut + 1)
@@ -193,9 +179,9 @@ const commissionGroups = [
       { name: 'GAS・スプレッドシート業務自動化', price: '50,000円〜（税別）／55,000円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1362735' },
       { name: 'Excelマクロ・VBA・データ整形', price: '10,000円〜（税別）／11,000円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1361460' },
       { name: '飲食店向けLINE公式AIチャットボット設定代行', price: '49,800円〜（税別）／54,780円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1362656' },
-      { name: '配信切り抜きShorts制作', price: '12,000円〜（税別）／13,200円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1363216' },
-      { name: 'LP制作', price: '49,800円〜（税別）／54,780円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1363232' },
-      { name: 'ショート自動生成システム構築', price: '50,000円〜（税別）／55,000円〜（税込）', href: 'https://www.lancers.jp/menu/detail/1363229' },
+      { name: '配信切り抜きShorts制作', price: '12,000円〜（税別）／13,200円〜（税込）', href: null },
+      { name: 'LP制作', price: '49,800円〜（税別）／54,780円〜（税込）', href: null },
+      { name: 'ショート自動生成システム構築', price: '50,000円〜（税別）／55,000円〜（税込）', href: null },
     ],
   },
   {
@@ -215,7 +201,7 @@ const commissionGroups = [
       { name: 'Notion・シート業務基盤構築', price: '33,000円〜（税込）', href: 'https://coconala.com/services/4593758' },
       { name: '議事録・文字起こし', price: '3,500円〜（税込）', href: 'https://coconala.com/services/4593766' },
       { name: '飲食店LINE公式AI自動返信設定代行', price: '55,000円〜（税込）', href: 'https://coconala.com/services/4589250' },
-      { name: '配信切り抜きShorts制作', price: '13,000円〜（税込）', href: 'https://coconala.com/services/4594526' },
+      { name: '配信切り抜きShorts制作', price: '13,200円〜（税込）', href: null },
     ],
   },
   {
@@ -244,7 +230,7 @@ const stats = [
 const pillars = [
   {
     name: '星宮ゆい',
-    img: '/images/products/yui-original.webp',
+    img: '/images/products/yui-original.webp?v=20261220',
     imgAlt: '星宮ゆいの原画',
     imgFit: 'contain',
     tagline: '金融YouTuber',
@@ -583,7 +569,7 @@ export default function Home() {
                   {/* 静的書き出しのため next/image ではなく素の img（WebP最適化済み・原画無加工） */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/products/yui-original.webp"
+                    src="/images/products/yui-original.webp?v=20261220"
                     alt="星宮ゆいの原画。銀髪ツインテールにヘッドセット、白いシャツ姿。星空と三日月、街の灯りの背景"
                     width={1080}
                     height={1080}
@@ -612,15 +598,6 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-
-              <LiteYouTube
-                videoId="UKlD_p2_OdY"
-                title="星宮ゆい デビュー動画"
-                poster="/images/products/yui-original.webp"
-                posterFit="contain"
-                posterAlt="星宮ゆいの原画。デビュー動画のポスター"
-                className="mb-6 lg:mb-8"
-              />
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <a
@@ -715,19 +692,6 @@ export default function Home() {
                 <p className="text-caption leading-caption tracking-caption text-smoke text-center sm:text-left">
                   <Seg text="データの出典を明記し、掲載に関する削除窓口を設けています。" />
                 </p>
-              </div>
-              <div className="mt-6 pt-6 border-t" style={{ borderColor: 'rgba(255,138,30,0.35)' }}>
-                <p className={`${body} text-ash mb-3`}>
-                  <Seg text="ふわっちイベント1件・配信者1名分の順位推移などをまとめるレポートです。BOOTHで¥2,980、対象イベント終了後または中間時点から48時間以内に納品します。" />
-                </p>
-                <a
-                  href="https://tagtech-digital.booth.pm/items/9428787"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${body} font-semibold text-[#ffb25e] underline underline-offset-4 hover:opacity-80`}
-                >
-                  <Seg text="BOOTHで商品ページを見る →" />
-                </a>
               </div>
             </article>
           </Reveal>
@@ -1128,7 +1092,7 @@ export default function Home() {
                 <Seg text="進め方" />
               </h3>
               <p className={`${body} text-ash`}>
-                <Seg text="原則は非同期のテキスト連絡と文書の往復で進めます。要件確認は質問リスト形式、進捗は文書レポート、説明は画面録画と手順書でお渡しします。打ち合わせが必要な場合は、カメラ任意・1回30分まで・月2回まで・事前質問票ありで対応可能です（録画と議事録で内容を文書確定します。カメラON必須の形はお受けできません）。まずは各出品ページから、内容と価格をご確認ください。" />
+                <Seg text="オンライン打ち合わせは行わず、非同期のテキスト連絡と文書の往復で進めます。要件確認は質問リスト形式、進捗は文書レポート、説明は画面録画と手順書でお渡しします。まずは各出品ページから、内容と価格をご確認ください。" />
               </p>
             </div>
           </Reveal>
