@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Reveal, CountUp } from '@/components/motion'
 import { Slideshow, LiteYouTube } from '@/components/slideshow'
+import { CrowdfundingCountdown } from '@/components/countdown'
 
 const description =
   'tagtech is a solo business building a happier everyday together with AI. Its pillars are finance YouTuber Hoshimiya Yui, Eruran — a site for trending streams and rankings on Whowatch, a Japanese live-streaming platform — Kobetsu no Suuji, an information site for earnings XBRL data, and TagDeck, a strategy app for streamers who want to win. tagtech also runs the fortune-telling site Oborozuki and produces YouTube videos, building products that let AI take on the tedious work so people can win back time for the things they enjoy.'
@@ -338,47 +339,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* ---------- Crowdfunding announcement banner (top) ----------
-          CAMPFIRE "coming soon" page, launching December 24.
-          Do not use wording that suggests support is already open. Details below at #crowdfunding. */}
-      <section
-        aria-label="Crowdfunding launch announcement"
-        className="border-b"
-        style={{
-          borderColor: 'rgba(255,138,30,0.55)',
-          background:
-            'linear-gradient(90deg, rgba(86,131,218,0.38) 0%, rgba(86,131,218,0.16) 45%, rgba(255,138,30,0.30) 100%), #0d1526',
-        }}
-      >
-        <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10 py-5 lg:py-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
-          <div className="flex-1 text-center lg:text-left">
-            <p className="mb-2">
-              <span className={`${chip} text-[#2a1503] font-semibold`} style={{ background: '#ff8a1e' }}>
-                Coming soon
-              </span>
-            </p>
-            <p className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow mb-1">
-              Hoshimiya Yui 🌰 crowdfunding launches December 24
-            </p>
-            <p className={`${body} text-ash`}>
-              Favorite the project on CAMPFIRE and you will be notified when it goes public. Support opens at the December 24 launch.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 shrink-0">
-            <a
-              href="https://camp-fire.jp/projects/1004715/view"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${body} ${btnPrimary} inline-block w-full sm:w-auto text-center font-semibold`}
-            >
-              Favorite it on CAMPFIRE →
-            </a>
-            <a href="#crowdfunding" className={`${body} ${btnGhost} inline-block w-full sm:w-auto text-center`}>
-              Learn more
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* ---------- クラファン・カウントダウン（最上部） ----------
+          CAMPFIRE 2026-12-24開始予定。開始後は開始中表示に自動切替。詳細は下部#crowdfunding。 */}
+      <CrowdfundingCountdown lang="en" />
 
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16 lg:pt-24 pb-16 lg:pb-28">

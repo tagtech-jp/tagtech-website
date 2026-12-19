@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Reveal, CountUp } from '@/components/motion'
 import { Slideshow, LiteYouTube } from '@/components/slideshow'
+import { CrowdfundingCountdown } from '@/components/countdown'
 
 const description =
   'tagtech是一家与AI一起打造更快乐日常的个人事业。支柱包括财经YouTuber星宫结衣（Hoshimiya Yui）、日本直播平台Whowatch的热门直播与排行榜网站Eruran、财报XBRL信息网站个别数字（Kobetsu no Suuji），以及面向想赢的主播的策略应用TagDeck。tagtech还运营占卜网站朦胧月（Oborozuki）并制作YouTube视频，打造让AI承担繁琐工作、把时间还给人们去享受所爱之事的产品。'
@@ -337,47 +338,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* ---------- 众筹上线公告横幅（顶部） ----------
-          CAMPFIRE“即将上线”页面，12月24日上线。
-          不要使用暗示支持已经开启的措辞。详情见下方 #crowdfunding。 */}
-      <section
-        aria-label="众筹上线公告"
-        className="border-b"
-        style={{
-          borderColor: 'rgba(255,138,30,0.55)',
-          background:
-            'linear-gradient(90deg, rgba(86,131,218,0.38) 0%, rgba(86,131,218,0.16) 45%, rgba(255,138,30,0.30) 100%), #0d1526',
-        }}
-      >
-        <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10 py-5 lg:py-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
-          <div className="flex-1 text-center lg:text-left">
-            <p className="mb-2">
-              <span className={`${chip} text-[#2a1503] font-semibold`} style={{ background: '#ff8a1e' }}>
-                即将上线
-              </span>
-            </p>
-            <p className="text-subheading leading-subheading tracking-subheading md:text-heading-sm md:leading-heading-sm font-semibold text-snow mb-1">
-              星宫结衣 🌰 众筹将于12月24日上线
-            </p>
-            <p className={`${body} text-ash`}>
-              在CAMPFIRE收藏该项目，公开时即可收到通知。支持将于12月24日上线时开启。
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 shrink-0">
-            <a
-              href="https://camp-fire.jp/projects/1004715/view"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${body} ${btnPrimary} inline-block w-full sm:w-auto text-center font-semibold`}
-            >
-              在CAMPFIRE收藏 →
-            </a>
-            <a href="#crowdfunding" className={`${body} ${btnGhost} inline-block w-full sm:w-auto text-center`}>
-              了解更多
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* ---------- クラファン・カウントダウン（最上部） ----------
+          CAMPFIRE 2026-12-24開始予定。開始後は開始中表示に自動切替。詳細は下部#crowdfunding。 */}
+      <CrowdfundingCountdown lang="zh" />
 
       {/* ---------- 主视觉 ---------- */}
       <section className="relative overflow-hidden px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16 lg:pt-24 pb-16 lg:pb-28">
