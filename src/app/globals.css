@@ -292,3 +292,15 @@ img, svg, video { max-width: 100%; }
   -webkit-overflow-scrolling: touch;
 }
 .slideshow-track::-webkit-scrollbar { display: none; }
+
+/* クラファン・カウントダウン（2026-12-20）: 金の光のゆっくりした呼吸 */
+@keyframes cd-glow-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+.cd-glow {
+  animation: cd-glow-pulse 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-glow { animation: none; }
+}
