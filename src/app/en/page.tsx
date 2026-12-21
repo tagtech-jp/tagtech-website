@@ -131,7 +131,7 @@ const stats = [
 const pillars = [
   {
     name: 'Hoshimiya Yui',
-    img: '/images/products/yui-original.webp?v=20261220',
+    img: '/images/products/yui-original.webp?v=20261221',
     imgAlt: 'Original artwork of Hoshimiya Yui',
     imgFit: 'contain',
     tagline: 'Finance YouTuber',
@@ -473,14 +473,14 @@ export default function Home() {
                   on phones the artwork stacks large on top. */}
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8 items-stretch">
                 <figure
-                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-[#0a1a38]"
+                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-white"
                   style={{ borderColor: 'rgba(143,176,236,0.35)' }}
                 >
                   {/* Static export, so a plain img instead of next/image (WebP-optimized, artwork unmodified) */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/products/yui-original.webp?v=20261220"
-                    alt="Original artwork of Hoshimiya Yui: silver twintails with a headset and a white shirt, against a starry sky with a crescent moon and city lights"
+                    src="/images/products/yui-original.webp?v=20261221"
+                    alt="Original artwork of Hoshimiya Yui standing full-body on a white background: silver twintails, headset, white shirt, black shorts and black knee-high socks"
                     width={1080}
                     height={1080}
                     loading="eager"
@@ -637,7 +637,7 @@ export default function Home() {
                     decoding="async"
                     draggable={false}
                     className={`mb-4 aspect-video w-full rounded-lg border border-slate-edge ${
-                      imgFit === 'contain' ? 'object-contain bg-[#0a1a38]' : 'object-cover'
+                      imgFit === 'contain' ? 'object-contain bg-white' : 'object-cover'
                     }`}
                   />
                   <div className="flex items-center justify-between gap-3 mb-3">

@@ -131,7 +131,7 @@ const stats = [
 const pillars = [
   {
     name: '星宫结衣',
-    img: '/images/products/yui-original.webp?v=20261220',
+    img: '/images/products/yui-original.webp?v=20261221',
     imgAlt: '星宫结衣的原画',
     imgFit: 'contain',
     tagline: '财经YouTuber',
@@ -470,14 +470,14 @@ export default function Home() {
                   电脑端原画在左、话题卡片在右；手机端原画大图堆叠在上方。 */}
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8 items-stretch">
                 <figure
-                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-[#0a1a38]"
+                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-white"
                   style={{ borderColor: 'rgba(143,176,236,0.35)' }}
                 >
                   {/* 静态导出，故使用普通img而非next/image（WebP优化，原画不修改） */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/products/yui-original.webp?v=20261220"
-                    alt="星宫结衣的原画：银色双马尾，戴着耳机、穿着白衬衫，背景是缀有新月与城市灯火的星空"
+                    src="/images/products/yui-original.webp?v=20261221"
+                    alt="星宫结衣的原画：白背景全身站姿，银色双马尾，戴着耳机，穿着白衬衫、黑色短裤与黑色过膝袜"
                     width={1080}
                     height={1080}
                     loading="eager"
@@ -634,7 +634,7 @@ export default function Home() {
                     decoding="async"
                     draggable={false}
                     className={`mb-4 aspect-video w-full rounded-lg border border-slate-edge ${
-                      imgFit === 'contain' ? 'object-contain bg-[#0a1a38]' : 'object-cover'
+                      imgFit === 'contain' ? 'object-contain bg-white' : 'object-cover'
                     }`}
                   />
                   <div className="flex items-center justify-between gap-3 mb-3">
