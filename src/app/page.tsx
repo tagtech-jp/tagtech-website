@@ -230,7 +230,7 @@ const stats = [
 const pillars = [
   {
     name: '星宮ゆい',
-    img: '/images/products/yui-original.webp?v=20261220',
+    img: '/images/products/yui-original.webp?v=20261221',
     imgAlt: '星宮ゆいの原画',
     imgFit: 'contain',
     tagline: '金融YouTuber',
@@ -563,14 +563,14 @@ export default function Home() {
                   PCは左に原画・右に紹介カード、スマホは原画を大きく上部に縦積み */}
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8 items-stretch">
                 <figure
-                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-[#0a1a38]"
+                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-white"
                   style={{ borderColor: 'rgba(143,176,236,0.35)' }}
                 >
                   {/* 静的書き出しのため next/image ではなく素の img（WebP最適化済み・原画無加工） */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/products/yui-original.webp?v=20261220"
-                    alt="星宮ゆいの原画。銀髪ツインテールにヘッドセット、白いシャツ姿。星空と三日月、街の灯りの背景"
+                    src="/images/products/yui-original.webp?v=20261221"
+                    alt="星宮ゆいの原画。白背景に立つ全身姿。銀髪ツインテールにヘッドセット、白いシャツと黒いショートパンツ、黒いニーハイソックス"
                     width={1080}
                     height={1080}
                     loading="eager"
@@ -727,7 +727,7 @@ export default function Home() {
                     decoding="async"
                     draggable={false}
                     className={`mb-4 aspect-video w-full rounded-lg border border-slate-edge ${
-                      imgFit === 'contain' ? 'object-contain bg-[#0a1a38]' : 'object-cover'
+                      imgFit === 'contain' ? 'object-contain bg-white' : 'object-cover'
                     }`}
                   />
                   <div className="flex items-center justify-between gap-3 mb-3">

@@ -131,7 +131,7 @@ const stats = [
 const pillars = [
   {
     name: '호시미야 유이',
-    img: '/images/products/yui-original.webp?v=20261220',
+    img: '/images/products/yui-original.webp?v=20261221',
     imgAlt: '호시미야 유이의 원화',
     imgFit: 'contain',
     tagline: '금융 YouTuber',
@@ -473,14 +473,14 @@ export default function Home() {
                   휴대폰에서는 원화가 위에 크게 쌓인다. */}
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8 items-stretch">
                 <figure
-                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-[#0a1a38]"
+                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-white"
                   style={{ borderColor: 'rgba(143,176,236,0.35)' }}
                 >
                   {/* 정적 내보내기이므로 next/image 대신 일반 img 사용 (WebP 최적화, 원화 무수정) */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/products/yui-original.webp?v=20261220"
-                    alt="호시미야 유이의 원화: 별하늘과 초승달, 도시 불빛을 배경으로 헤드셋과 흰 셔츠 차림의 은발 트윈테일"
+                    src="/images/products/yui-original.webp?v=20261221"
+                    alt="호시미야 유이의 원화: 흰 배경에 선 전신 모습, 은발 트윈테일에 헤드셋, 흰 셔츠와 검은 반바지, 검은 니하이 양말"
                     width={1080}
                     height={1080}
                     loading="eager"
@@ -637,7 +637,7 @@ export default function Home() {
                     decoding="async"
                     draggable={false}
                     className={`mb-4 aspect-video w-full rounded-lg border border-slate-edge ${
-                      imgFit === 'contain' ? 'object-contain bg-[#0a1a38]' : 'object-cover'
+                      imgFit === 'contain' ? 'object-contain bg-white' : 'object-cover'
                     }`}
                   />
                   <div className="flex items-center justify-between gap-3 mb-3">

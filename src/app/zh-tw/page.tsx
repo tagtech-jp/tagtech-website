@@ -131,7 +131,7 @@ const stats = [
 const pillars = [
   {
     name: '星宮結衣（Hoshimiya Yui）',
-    img: '/images/products/yui-original.webp?v=20261220',
+    img: '/images/products/yui-original.webp?v=20261221',
     imgAlt: '星宮結衣的原畫',
     imgFit: 'contain',
     tagline: '財經 YouTuber',
@@ -470,14 +470,14 @@ export default function Home() {
                   電腦版原畫在左、主題卡片在右；手機版原畫在上方大圖堆疊。 */}
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8 items-stretch">
                 <figure
-                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-[#0a1a38]"
+                  className="relative aspect-square w-full overflow-hidden rounded-xl border bg-white"
                   style={{ borderColor: 'rgba(143,176,236,0.35)' }}
                 >
                   {/* 靜態匯出，因此使用一般 img 而非 next/image（WebP 最佳化，原畫未修改） */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/products/yui-original.webp?v=20261220"
-                    alt="星宮結衣的原畫：銀髮雙馬尾、戴著耳機麥克風與白襯衫，背景是星空、弦月與城市燈火"
+                    src="/images/products/yui-original.webp?v=20261221"
+                    alt="星宮結衣的原畫：白背景全身站姿，銀髮雙馬尾，戴著耳機麥克風，穿著白襯衫、黑色短褲與黑色膝上襪"
                     width={1080}
                     height={1080}
                     loading="eager"
@@ -634,7 +634,7 @@ export default function Home() {
                     decoding="async"
                     draggable={false}
                     className={`mb-4 aspect-video w-full rounded-lg border border-slate-edge ${
-                      imgFit === 'contain' ? 'object-contain bg-[#0a1a38]' : 'object-cover'
+                      imgFit === 'contain' ? 'object-contain bg-white' : 'object-cover'
                     }`}
                   />
                   <div className="flex items-center justify-between gap-3 mb-3">
