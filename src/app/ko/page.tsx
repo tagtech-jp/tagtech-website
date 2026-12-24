@@ -340,7 +340,7 @@ export default function Home() {
       />
 
       {/* ---------- クラファン・カウントダウン（最上部） ----------
-          CAMPFIRE 2026-12-24開始予定。開始後は開始中表示に自動切替。詳細は下部#crowdfunding。 */}
+          CAMPFIRE公開済み（日本国内向け）。海外CTAはKickstarterのみ。詳細は下部#crowdfunding。 */}
       <CrowdfundingCountdown lang="ko" />
       <div className="px-5 sm:px-8 lg:px-10 pt-4">
         <div className="max-w-[var(--page-max-width)] mx-auto">
@@ -1007,50 +1007,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- 크라우드펀딩 곧 시작 ----------
-          CAMPFIRE “곧 공개” 페이지(2026-12-17 확인), 2026-12-24 시작.
-          메인 버튼은 CAMPFIRE 프로젝트 페이지로 이동(찜하면 시작 알림),
-          응원 설문은 보조 버튼. 시작 전에는 후원이 이미 열렸다는
-          인상을 주는 표현을 쓰지 않는다. */}
+      {/* ---------- 크라우드펀딩 일본에서 진행 중 ----------
+          CAMPFIRE 2026-12-24 공개(일본 국내 한정, 2027-02-06까지).
+          해외 CTA는 Kickstarter만 사용하고 이 페이지에 CAMPFIRE 링크는 두지 않는다. */}
       <section id="crowdfunding" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
         <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal>
             <Eyebrow>크라우드펀딩</Eyebrow>
             <SectionTitle>
-              크라우드펀딩 12월 24일 18시 이후 시작
+              크라우드펀딩 일본에서 진행 중
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
               <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
-                곧 공개
+                일본에서 진행 중
               </span>
               <p className={`${body} text-ash mb-6`}>
-                “호시미야 유이의 완성과 안정적인 방송”을 주제로, 기본 목표 50만 엔(All-or-Nothing), 스트레치 목표 500만 엔의 CAMPFIRE 크라우드펀딩이 크리스마스이브인 12월 24일 18시 이후에 시작됩니다. 프로젝트 페이지는 “곧 공개” 상태이며, 500엔 순수 응원 코스도 있습니다. 프로젝트를 찜하면 공개 시 이메일 알림을 받을 수 있습니다.
+                “호시미야 유이의 완성과 안정적인 방송”을 주제로, 기본 목표 50만 엔(All-or-Nothing), 스트레치 목표 500만 엔의 CAMPFIRE 크라우드펀딩이 일본에서 진행 중이며 2027년 2월 6일까지 모집합니다. 500엔 순수 응원 코스도 있습니다.
               </p>
               <p className={`${body} text-ash mb-6`}>
                 CAMPFIRE 프로젝트는 일본 국내 후원자를 대상으로 합니다. 일본 외 지역에서 후원하시는 분은 <a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a>를 이용해 주세요. Kickstarter 리워드는 모두 디지털이며 실물 배송은 없습니다. EU 지역 후원자는 VAT가 별도로 부과될 수 있습니다.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a
-                  href="https://camp-fire.jp/projects/1004715/view"
+                  href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${body} ${btnPrimary} inline-block w-full sm:w-auto`}
                 >
-                  CAMPFIRE에서 찜하기 →
-                </a>
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSfXc9hGtVQSKDyfUOenCeJDta2Xlo2yWWIPGgbmwvkKYW0p7Q/viewform"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${body} ${btnGhost} inline-block w-full sm:w-auto`}
-                >
-                  1분 응원 설문에 답하기
+                  Kickstarter 팔로우하기 →
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                후원은 12월 24일 18시 이후 시작과 함께 열립니다. 시작 시간은 준비 상황에 따라 바뀔 수 있습니다.
+                Kickstarter는 사전 공개 중입니다. 페이지를 팔로우하면 시작 알림을 받을 수 있습니다.
               </p>
             </div>
           </Reveal>

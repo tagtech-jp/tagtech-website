@@ -339,7 +339,7 @@ export default function Home() {
       />
 
       {/* ---------- クラファン・カウントダウン（最上部） ----------
-          CAMPFIRE 2026-12-24開始予定。開始後は開始中表示に自動切替。詳細は下部#crowdfunding。 */}
+          CAMPFIRE公開済み（日本国内向け）。海外CTAはKickstarterのみ。詳細は下部#crowdfunding。 */}
       <CrowdfundingCountdown lang="zh" />
       <div className="px-5 sm:px-8 lg:px-10 pt-4">
         <div className="max-w-[var(--page-max-width)] mx-auto">
@@ -1004,49 +1004,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- 众筹即将上线 ----------
-          CAMPFIRE“即将上线”页面（2026-12-17确认），2026-12-24上线。
-          主按钮前往CAMPFIRE项目页面（收藏以接收上线通知）；
-          支持意向问卷为次按钮。上线前不要使用暗示支持已经开启的措辞。 */}
+      {/* ---------- 众筹已在日本上线 ----------
+          CAMPFIRE已于2026-12-24上线（仅限日本国内，募集至2027-02-06）。
+          海外CTA仅为Kickstarter，本页不放CAMPFIRE链接。 */}
       <section id="crowdfunding" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
         <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal>
             <Eyebrow>众筹</Eyebrow>
             <SectionTitle>
-              众筹将于12月24日18时（日本时间）后上线
+              众筹已在日本上线
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
               <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
-                即将上线
+                日本国内已上线
               </span>
               <p className={`${body} text-ash mb-6`}>
-                以“完成星宫结衣，稳定直播”为主题，我们的CAMPFIRE众筹——基础目标50万日元（All-or-Nothing，全有或全无）与延伸目标500万日元——将于圣诞夜12月24日18时（日本时间）后启动。项目页面目前处于“即将上线”状态，还设有500日元的纯支持档位。收藏该项目，公开时即可收到邮件通知。
+                以“完成星宫结衣，稳定直播”为主题，我们的CAMPFIRE众筹——基础目标50万日元（All-or-Nothing，全有或全无）与延伸目标500万日元——已在日本上线，募集至2027年2月6日，还设有500日元的纯支持档位。
               </p>
               <p className={`${body} text-ash mb-6`}>
                 <span className="keep">CAMPFIRE众筹</span><wbr/><span className="keep">面向日本国内的</span><wbr/><span className="keep">支持者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">支持者请通过</span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a></span><wbr/><span className="keep">支持我们</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter的</span><wbr/><span className="keep">回报均为</span><wbr/><span className="keep">数字内容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">实物配送。</span><wbr/><span className="keep">欧盟地区的</span><wbr/><span className="keep">支持者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值税（VAT）。</span>
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a
-                  href="https://camp-fire.jp/projects/1004715/view"
+                  href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${body} ${btnPrimary} inline-block w-full sm:w-auto`}
                 >
-                  在CAMPFIRE收藏 →
-                </a>
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSfXc9hGtVQSKDyfUOenCeJDta2Xlo2yWWIPGgbmwvkKYW0p7Q/viewform"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${body} ${btnGhost} inline-block w-full sm:w-auto`}
-                >
-                  填写1分钟支持意向问卷
+                  在Kickstarter关注 →
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                支持将于12月24日18时（日本时间）后上线时开启。开始时间可能因准备情况而变更。
+                Kickstarter目前处于预上线阶段，关注页面即可在上线时收到通知。
               </p>
             </div>
           </Reveal>

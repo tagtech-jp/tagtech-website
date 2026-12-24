@@ -340,7 +340,7 @@ export default function Home() {
       />
 
       {/* ---------- クラファン・カウントダウン（最上部） ----------
-          CAMPFIRE 2026-12-24開始予定。開始後は開始中表示に自動切替。詳細は下部#crowdfunding。 */}
+          CAMPFIRE公開済み（日本国内向け）。海外CTAはKickstarterのみ。詳細は下部#crowdfunding。 */}
       <CrowdfundingCountdown lang="en" />
       <div className="px-5 sm:px-8 lg:px-10 pt-4">
         <div className="max-w-[var(--page-max-width)] mx-auto">
@@ -1007,50 +1007,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Crowdfunding launching soon ----------
-          CAMPFIRE "coming soon" page (confirmed 2026-12-17), launching 2026-12-24.
-          Main button goes to the CAMPFIRE project page (favorite for a launch
-          notification); the support survey is the secondary button. Before launch,
-          do not use wording that suggests support is already open. */}
+      {/* ---------- Crowdfunding now live in Japan ----------
+          CAMPFIRE launched 2026-12-24 (Japan only, until 2027-02-06).
+          Overseas CTA is Kickstarter only; no CAMPFIRE link on this page. */}
       <section id="crowdfunding" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
         <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal>
             <Eyebrow>Crowdfunding</Eyebrow>
             <SectionTitle>
-              Crowdfunding launches December 24 after 6 PM JST
+              Crowdfunding now live in Japan
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
               <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
-                Coming soon
+                Now live in Japan
               </span>
               <p className={`${body} text-ash mb-6`}>
-                Under the theme &ldquo;Completing Hoshimiya Yui and streaming steadily,&rdquo; our CAMPFIRE crowdfunding campaign — with a ¥500,000 base goal (All-or-Nothing) and a ¥5,000,000 stretch goal — starts on Christmas Eve, December 24, after 6 PM JST. The project page is in &ldquo;coming soon&rdquo; status, and there is also a ¥500 pure-support tier. Favorite the project and you will get an email notification when it goes public.
+                Under the theme &ldquo;Completing Hoshimiya Yui and streaming steadily,&rdquo; our CAMPFIRE crowdfunding campaign — with a ¥500,000 base goal (All-or-Nothing) and a ¥5,000,000 stretch goal — is now live in Japan until February 6, 2027, with a ¥500 pure-support tier.
               </p>
               <p className={`${body} text-ash mb-6`}>
                 The CAMPFIRE campaign is for supporters in Japan. If you are outside Japan, please support us on <a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a>. All Kickstarter rewards are digital — there is no physical shipping. For backers in the EU, VAT may be charged separately.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a
-                  href="https://camp-fire.jp/projects/1004715/view"
+                  href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${body} ${btnPrimary} inline-block w-full sm:w-auto`}
                 >
-                  Favorite it on CAMPFIRE →
-                </a>
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSfXc9hGtVQSKDyfUOenCeJDta2Xlo2yWWIPGgbmwvkKYW0p7Q/viewform"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${body} ${btnGhost} inline-block w-full sm:w-auto`}
-                >
-                  Answer the 1-minute support survey
+                  Follow on Kickstarter →
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                Support opens at the December 24 launch (after 6 PM JST). The start time may change depending on preparations.
+                The Kickstarter campaign is in pre-launch. Follow the page to be notified when it launches.
               </p>
             </div>
           </Reveal>
