@@ -4,15 +4,15 @@ import { useEffect, useState } from 'react'
 
 /**
  * クラウドファンディング開始カウントダウン（2026-12-20 指示「lpにも豪華にカウントダウンだそか」）
- * - 開始: 2026-12-24（CAMPFIRE「もうすぐ公開」）。正確な開始時刻は未確認のため
- *   2026-12-24T00:00:00+09:00 を想定して刻む。表示文言は「12月24日開始予定」と日付単位を正とする。
+ * - 開始: 2026-12-24 18:00以降（CAMPFIRE再審査完了・公開可能を2026-12-24 08:25確認）。
+ *   2026-12-24T18:00:00+09:00 を目標に刻む。表示文言は「12月24日18:00以降開始予定」を正とする。
  * - 開始時刻を過ぎたら自動で「開始中」表示に切り替わる。
  * - デザイン: 深紺×クリーム×金、ダークガラスパネル、金の細線（豪華仕様の恒久基準）。
  */
 
 export type CountdownLang = 'ja' | 'en' | 'zh' | 'zh-tw' | 'ko'
 
-const START = new Date('2026-12-24T00:00:00+09:00').getTime()
+const START = new Date('2026-12-24T18:00:00+09:00').getTime()
 const CAMPFIRE_URL = 'https://camp-fire.jp/projects/1004715/view'
 const SURVEY_JA = 'https://forms.gle/dsPubLNbQHk6y3WH8'
 const SURVEY_EN =
@@ -39,11 +39,11 @@ const COPY: Record<CountdownLang, Copy> = {
     aria: 'クラウドファンディング開始までのカウントダウン',
     chipSoon: 'もうすぐ公開',
     chipLive: '開始中',
-    title: ['星宮ゆい🌰', 'クラウドファンディング', '12月24日', '開始予定'],
-    sub: ['CAMPFIREで', 'お気に入り登録すると、', '公開されたときに', '通知が届きます。', '支援の受付は', '12月24日の', '開始からです。'],
+    title: ['星宮ゆい🌰', 'クラウドファンディング', '12月24日', '18:00以降', '開始予定'],
+    sub: ['CAMPFIREで', 'お気に入り登録すると、', '公開されたときに', '通知が届きます。', '支援の受付は', '12月24日', '18:00以降の', '開始からです。'],
     label: ['クラウドファンディング', '開始まで'],
     units: ['日', '時間', '分', '秒'],
-    note: ['12月24日開始予定・', '基本目標50万円', '（All-or-Nothing）・', 'ストレッチ目標500万円'],
+    note: ['12月24日18:00以降開始予定・', '基本目標50万円', '（All-or-Nothing）・', 'ストレッチ目標500万円'],
     liveTitle: ['クラウドファンディング', '開始中🌰'],
     campfire: 'CAMPFIREでお気に入り登録 →',
     campfireLive: 'CAMPFIREプロジェクトを見る →',
@@ -54,11 +54,11 @@ const COPY: Record<CountdownLang, Copy> = {
     aria: 'Countdown to the crowdfunding launch',
     chipSoon: 'Coming soon',
     chipLive: 'Now live',
-    title: ['Hoshimiya Yui 🌰', 'crowdfunding', 'launches', 'December 24'],
-    sub: ['Favorite the project on CAMPFIRE', 'and you will be notified', 'when it goes public.', 'Support opens at', 'the December 24 launch.'],
+    title: ['Hoshimiya Yui 🌰', 'crowdfunding', 'launches', 'December 24', 'after 6 PM JST'],
+    sub: ['Favorite the project on CAMPFIRE', 'and you will be notified', 'when it goes public.', 'Support opens at', 'the December 24 launch,', 'after 6 PM JST.'],
     label: ['Crowdfunding', 'starts in'],
     units: ['Days', 'Hours', 'Min', 'Sec'],
-    note: ['Launching December 24', '¥500,000 base goal', '(All-or-Nothing)', '¥5,000,000 stretch goal'],
+    note: ['Launching Dec 24 after 6 PM JST', '¥500,000 base goal', '(All-or-Nothing)', '¥5,000,000 stretch goal'],
     liveTitle: ['Crowdfunding', 'now live 🌰'],
     campfire: 'Favorite it on CAMPFIRE →',
     campfireLive: 'View the CAMPFIRE project →',
@@ -69,11 +69,11 @@ const COPY: Record<CountdownLang, Copy> = {
     aria: '众筹上线倒计时',
     chipSoon: '即将上线',
     chipLive: '已上线',
-    title: ['星宫结衣 🌰', '众筹将于', '12月24日', '上线'],
-    sub: ['在CAMPFIRE收藏该项目，', '公开时即可收到通知。', '支持将于12月24日', '上线时开启。'],
+    title: ['星宫结衣 🌰', '众筹将于', '12月24日', '18时（日本时间）后', '上线'],
+    sub: ['在CAMPFIRE收藏该项目，', '公开时即可收到通知。', '支持将于12月24日', '18时（日本时间）后', '上线时开启。'],
     label: ['距离众筹', '上线还有'],
     units: ['天', '小时', '分', '秒'],
-    note: ['12月24日上线・', '基本目标50万日元', '（All-or-Nothing）・', '延伸目标500万日元'],
+    note: ['12月24日18时（日本时间）后上线・', '基本目标50万日元', '（All-or-Nothing）・', '延伸目标500万日元'],
     liveTitle: ['众筹', '已上线 🌰'],
     campfire: '在CAMPFIRE收藏 →',
     campfireLive: '查看CAMPFIRE项目 →',
@@ -84,11 +84,11 @@ const COPY: Record<CountdownLang, Copy> = {
     aria: '群眾募資啟動倒數',
     chipSoon: '即將推出',
     chipLive: '已啟動',
-    title: ['星宮結衣 🌰', '群眾募資將於', '12月24日', '啟動'],
-    sub: ['在 CAMPFIRE 將專案加入最愛，', '公開時就會收到通知。', '贊助將於 12月24日', '啟動時開放。'],
+    title: ['星宮結衣 🌰', '群眾募資將於', '12月24日', '18時（日本時間）後', '啟動'],
+    sub: ['在 CAMPFIRE 將專案加入最愛，', '公開時就會收到通知。', '贊助將於 12月24日', '18時（日本時間）後', '啟動時開放。'],
     label: ['距離群眾募資', '啟動還有'],
     units: ['天', '小時', '分', '秒'],
-    note: ['12月24日啟動・', '基本目標50萬日圓', '（All-or-Nothing）・', '延伸目標500萬日圓'],
+    note: ['12月24日18時（日本時間）後啟動・', '基本目標50萬日圓', '（All-or-Nothing）・', '延伸目標500萬日圓'],
     liveTitle: ['群眾募資', '已啟動 🌰'],
     campfire: '在 CAMPFIRE 加入最愛 →',
     campfireLive: '查看 CAMPFIRE 專案 →',
@@ -99,11 +99,11 @@ const COPY: Record<CountdownLang, Copy> = {
     aria: '크라우드펀딩 시작 카운트다운',
     chipSoon: '곧 공개',
     chipLive: '진행 중',
-    title: ['호시미야 유이 🌰', '크라우드펀딩', '12월 24일', '시작'],
-    sub: ['CAMPFIRE에서', '프로젝트를 찜하면', '공개 시 알림을', '받을 수 있습니다.', '후원은 12월 24일', '시작과 함께 열립니다.'],
+    title: ['호시미야 유이 🌰', '크라우드펀딩', '12월 24일', '18시 이후', '시작'],
+    sub: ['CAMPFIRE에서', '프로젝트를 찜하면', '공개 시 알림을', '받을 수 있습니다.', '후원은 12월 24일', '18시 이후', '시작과 함께 열립니다.'],
     label: ['크라우드펀딩', '시작까지'],
     units: ['일', '시간', '분', '초'],
-    note: ['12월 24일 시작', '기본 목표 50만 엔', '(All-or-Nothing)', '스트레치 목표 500만 엔'],
+    note: ['12월 24일 18시 이후 시작', '기본 목표 50만 엔', '(All-or-Nothing)', '스트레치 목표 500만 엔'],
     liveTitle: ['크라우드펀딩', '진행 중 🌰'],
     campfire: 'CAMPFIRE에서 찜하기 →',
     campfireLive: 'CAMPFIRE 프로젝트 보기 →',

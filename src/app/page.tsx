@@ -1171,7 +1171,7 @@ export default function Home() {
           <Reveal>
             <Eyebrow>Crowdfunding</Eyebrow>
             <SectionTitle>
-              <Seg text="12月24日、クラウドファンディング開始予定" />
+              <Seg text="12月24日18:00以降、クラウドファンディング開始予定" />
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
@@ -1180,7 +1180,7 @@ export default function Home() {
                 <Seg text="もうすぐ公開" />
               </span>
               <p className={`${body} text-ash mb-6`}>
-                <Seg text="「星宮ゆいの完成と安定配信」をテーマに、CAMPFIREで基本目標50万円（All-or-Nothing）、ストレッチ目標500万円のクラウドファンディングを12月24日クリスマスイブから始めます。プロジェクトページは「もうすぐ公開」で、500円の純応援コースもあります。お気に入り登録をすると、公開された際にメールで通知が届きます。" />
+                <Seg text="「星宮ゆいの完成と安定配信」をテーマに、CAMPFIREで基本目標50万円（All-or-Nothing）、ストレッチ目標500万円のクラウドファンディングを12月24日クリスマスイブ18:00以降から始めます。プロジェクトページは「もうすぐ公開」で、500円の純応援コースもあります。お気に入り登録をすると、公開された際にメールで通知が届きます。" />
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a
@@ -1201,7 +1201,7 @@ export default function Home() {
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                <Seg text="支援の受付は12月24日の開始からです。準備状況により、開始日が変わる場合があります。" />
+                <Seg text="支援の受付は12月24日18:00以降の開始からです。開始時刻は変わる場合があります。" />
               </p>
             </div>
           </Reveal>

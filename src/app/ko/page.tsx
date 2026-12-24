@@ -1017,7 +1017,7 @@ export default function Home() {
           <Reveal>
             <Eyebrow>크라우드펀딩</Eyebrow>
             <SectionTitle>
-              크라우드펀딩 12월 24일 시작
+              크라우드펀딩 12월 24일 18시 이후 시작
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
@@ -1026,7 +1026,7 @@ export default function Home() {
                 곧 공개
               </span>
               <p className={`${body} text-ash mb-6`}>
-                “호시미야 유이의 완성과 안정적인 방송”을 주제로, 기본 목표 50만 엔(All-or-Nothing), 스트레치 목표 500만 엔의 CAMPFIRE 크라우드펀딩이 크리스마스이브인 12월 24일에 시작됩니다. 프로젝트 페이지는 “곧 공개” 상태이며, 500엔 순수 응원 코스도 있습니다. 프로젝트를 찜하면 공개 시 이메일 알림을 받을 수 있습니다.
+                “호시미야 유이의 완성과 안정적인 방송”을 주제로, 기본 목표 50만 엔(All-or-Nothing), 스트레치 목표 500만 엔의 CAMPFIRE 크라우드펀딩이 크리스마스이브인 12월 24일 18시 이후에 시작됩니다. 프로젝트 페이지는 “곧 공개” 상태이며, 500엔 순수 응원 코스도 있습니다. 프로젝트를 찜하면 공개 시 이메일 알림을 받을 수 있습니다.
               </p>
               <p className={`${body} text-ash mb-6`}>
                 CAMPFIRE 프로젝트는 일본 국내 후원자를 대상으로 합니다. 일본 외 지역에서 후원하시는 분은 <a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a>를 이용해 주세요. Kickstarter 리워드는 모두 디지털이며 실물 배송은 없습니다. EU 지역 후원자는 VAT가 별도로 부과될 수 있습니다.
@@ -1050,7 +1050,7 @@ export default function Home() {
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                후원은 12월 24일 시작과 함께 열립니다. 시작일은 준비 상황에 따라 바뀔 수 있습니다.
+                후원은 12월 24일 18시 이후 시작과 함께 열립니다. 시작 시간은 준비 상황에 따라 바뀔 수 있습니다.
               </p>
             </div>
           </Reveal>
