@@ -3,117 +3,105 @@
 import { useEffect, useState } from 'react'
 
 /**
- * クラウドファンディング開始カウントダウン（2026-12-20 指示「lpにも豪華にカウントダウンだそか」）
- * - 開始: 2026-12-24 18:00以降（CAMPFIRE再審査完了・公開可能を2026-12-24 08:25確認）。
- *   2026-12-24T18:00:00+09:00 を目標に刻む。表示文言は「12月24日18:00以降開始予定」を正とする。
- * - 開始時刻を過ぎたら自動で「開始中」表示に切り替わる。
+ * クラウドファンディング公開中パネル（2026-12-25 GO「両LPとも公開中表示に直して実測までやって」）
+ * - CAMPFIREは2026-12-24公開済み・支援受付中。募集終了2027-02-06 23:59 JSTまでの
+ *   残り時間を表示する（旧: 開始までのカウントダウン）。
+ * - CTAは言語で分離する: 日本語版はCAMPFIRE支援ボタンのみ、他言語版は
+ *   Kickstarter（海外向け）のみ。同一画面に両リンクを置かない。
  * - デザイン: 深紺×クリーム×金、ダークガラスパネル、金の細線（豪華仕様の恒久基準）。
  */
 
 export type CountdownLang = 'ja' | 'en' | 'zh' | 'zh-tw' | 'ko'
 
-const START = new Date('2026-12-24T18:00:00+09:00').getTime()
+const END = new Date('2027-02-06T23:59:00+09:00').getTime()
 const CAMPFIRE_URL = 'https://camp-fire.jp/projects/1004715/view'
-const SURVEY_JA = 'https://forms.gle/dsPubLNbQHk6y3WH8'
-const SURVEY_EN =
-  'https://docs.google.com/forms/d/e/1FAIpQLSfXc9hGtVQSKDyfUOenCeJDta2Xlo2yWWIPGgbmwvkKYW0p7Q/viewform'
+const KICKSTARTER_URL =
+  'https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live'
 
 type Copy = {
   aria: string
-  chipSoon: string
-  chipLive: string
+  chip: string
+  chipEnded: string
   title: string[]
   sub: string[]
   label: string[]
   units: [string, string, string, string]
   note: string[]
-  liveTitle: string[]
-  campfire: string
-  campfireLive: string
-  survey: string
+  endedTitle: string[]
+  cta: string
   more: string
 }
 
 const COPY: Record<CountdownLang, Copy> = {
   ja: {
-    aria: 'クラウドファンディング開始までのカウントダウン',
-    chipSoon: 'もうすぐ公開',
-    chipLive: '開始中',
-    title: ['星宮ゆい🌰', 'クラウドファンディング', '12月24日', '18:00以降', '開始予定'],
-    sub: ['CAMPFIREで', 'お気に入り登録すると、', '公開されたときに', '通知が届きます。', '支援の受付は', '12月24日', '18:00以降の', '開始からです。'],
-    label: ['クラウドファンディング', '開始まで'],
+    aria: 'クラウドファンディング募集終了までの残り時間',
+    chip: '支援受付中',
+    chipEnded: '募集終了',
+    title: ['星宮ゆい🌰', 'クラウドファンディング', 'CAMPFIREで', '公開中'],
+    sub: ['基本目標50万円、', '500円の', '純応援コースから', '支援できます。', '募集は', '2027年2月6日', '23:59までです。'],
+    label: ['募集終了まで'],
     units: ['日', '時間', '分', '秒'],
-    note: ['12月24日18:00以降開始予定・', '基本目標50万円', '（All-or-Nothing）・', 'ストレッチ目標500万円'],
-    liveTitle: ['クラウドファンディング', '開始中🌰'],
-    campfire: 'CAMPFIREでお気に入り登録 →',
-    campfireLive: 'CAMPFIREプロジェクトを見る →',
-    survey: '支援意向アンケートに答える（1分）',
+    note: ['基本目標50万円', '（All-or-Nothing）・', 'ストレッチ目標500万円・', '2027年2月6日23:59まで'],
+    endedTitle: ['ご支援', 'ありがとうございました🌰'],
+    cta: 'CAMPFIREで支援する →',
     more: '詳しく見る',
   },
   en: {
-    aria: 'Countdown to the crowdfunding launch',
-    chipSoon: 'Coming soon',
-    chipLive: 'Now live',
-    title: ['Hoshimiya Yui 🌰', 'crowdfunding', 'launches', 'December 24', 'after 6 PM JST'],
-    sub: ['Favorite the project on CAMPFIRE', 'and you will be notified', 'when it goes public.', 'Support opens at', 'the December 24 launch,', 'after 6 PM JST.'],
-    label: ['Crowdfunding', 'starts in'],
+    aria: 'Time left in the crowdfunding campaign in Japan',
+    chip: 'Now live in Japan',
+    chipEnded: 'Campaign ended',
+    title: ['Hoshimiya Yui 🌰', 'crowdfunding', 'now live', 'in Japan'],
+    sub: ['The CAMPFIRE campaign in Japan', 'is open until', 'February 6, 2027.', 'Outside Japan,', 'follow us on Kickstarter', 'to be notified at launch.'],
+    label: ['Japan campaign', 'ends in'],
     units: ['Days', 'Hours', 'Min', 'Sec'],
-    note: ['Launching Dec 24 after 6 PM JST', '¥500,000 base goal', '(All-or-Nothing)', '¥5,000,000 stretch goal'],
-    liveTitle: ['Crowdfunding', 'now live 🌰'],
-    campfire: 'Favorite it on CAMPFIRE →',
-    campfireLive: 'View the CAMPFIRE project →',
-    survey: 'Answer the support survey (1 min)',
+    note: ['¥500,000 base goal', '(All-or-Nothing)', '¥5,000,000 stretch goal', 'until Feb 6, 2027'],
+    endedTitle: ['Thank you', 'for your support 🌰'],
+    cta: 'Follow on Kickstarter →',
     more: 'Learn more',
   },
   zh: {
-    aria: '众筹上线倒计时',
-    chipSoon: '即将上线',
-    chipLive: '已上线',
-    title: ['星宫结衣 🌰', '众筹将于', '12月24日', '18时（日本时间）后', '上线'],
-    sub: ['在CAMPFIRE收藏该项目，', '公开时即可收到通知。', '支持将于12月24日', '18时（日本时间）后', '上线时开启。'],
-    label: ['距离众筹', '上线还有'],
+    aria: '日本国内众筹募集结束倒计时',
+    chip: '日本国内已上线',
+    chipEnded: '募集已结束',
+    title: ['星宫结衣 🌰', '众筹已在日本', '上线'],
+    sub: ['CAMPFIRE众筹', '面向日本国内支持者，', '募集至2027年2月6日。', '日本以外的支持者', '请在Kickstarter关注，', '上线时即可收到通知。'],
+    label: ['距离日本国内', '募集结束还有'],
     units: ['天', '小时', '分', '秒'],
-    note: ['12月24日18时（日本时间）后上线・', '基本目标50万日元', '（All-or-Nothing）・', '延伸目标500万日元'],
-    liveTitle: ['众筹', '已上线 🌰'],
-    campfire: '在CAMPFIRE收藏 →',
-    campfireLive: '查看CAMPFIRE项目 →',
-    survey: '回答支持意向问卷（1分钟）',
+    note: ['基本目标50万日元', '（All-or-Nothing）・', '延伸目标500万日元・', '募集至2027年2月6日'],
+    endedTitle: ['感谢', '您的支持 🌰'],
+    cta: '在Kickstarter关注 →',
     more: '了解更多',
   },
   'zh-tw': {
-    aria: '群眾募資啟動倒數',
-    chipSoon: '即將推出',
-    chipLive: '已啟動',
-    title: ['星宮結衣 🌰', '群眾募資將於', '12月24日', '18時（日本時間）後', '啟動'],
-    sub: ['在 CAMPFIRE 將專案加入最愛，', '公開時就會收到通知。', '贊助將於 12月24日', '18時（日本時間）後', '啟動時開放。'],
-    label: ['距離群眾募資', '啟動還有'],
+    aria: '日本國內群眾募資募集結束倒數',
+    chip: '日本國內已啟動',
+    chipEnded: '募集已結束',
+    title: ['星宮結衣 🌰', '群眾募資已在日本', '啟動'],
+    sub: ['CAMPFIRE 群眾募資', '面向日本國內贊助者，', '募集至2027年2月6日。', '日本以外的贊助者', '請在 Kickstarter 追蹤，', '啟動時即可收到通知。'],
+    label: ['距離日本國內', '募集結束還有'],
     units: ['天', '小時', '分', '秒'],
-    note: ['12月24日18時（日本時間）後啟動・', '基本目標50萬日圓', '（All-or-Nothing）・', '延伸目標500萬日圓'],
-    liveTitle: ['群眾募資', '已啟動 🌰'],
-    campfire: '在 CAMPFIRE 加入最愛 →',
-    campfireLive: '查看 CAMPFIRE 專案 →',
-    survey: '回答支持意向問卷（1分鐘）',
+    note: ['基本目標50萬日圓', '（All-or-Nothing）・', '延伸目標500萬日圓・', '募集至2027年2月6日'],
+    endedTitle: ['感謝', '您的支持 🌰'],
+    cta: '在 Kickstarter 追蹤 →',
     more: '進一步了解',
   },
   ko: {
-    aria: '크라우드펀딩 시작 카운트다운',
-    chipSoon: '곧 공개',
-    chipLive: '진행 중',
-    title: ['호시미야 유이 🌰', '크라우드펀딩', '12월 24일', '18시 이후', '시작'],
-    sub: ['CAMPFIRE에서', '프로젝트를 찜하면', '공개 시 알림을', '받을 수 있습니다.', '후원은 12월 24일', '18시 이후', '시작과 함께 열립니다.'],
-    label: ['크라우드펀딩', '시작까지'],
+    aria: '일본 크라우드펀딩 모집 종료까지 남은 시간',
+    chip: '일본에서 진행 중',
+    chipEnded: '모집 종료',
+    title: ['호시미야 유이 🌰', '크라우드펀딩', '일본에서', '진행 중'],
+    sub: ['CAMPFIRE 프로젝트는', '일본 국내 후원자 대상이며', '2027년 2월 6일까지', '진행됩니다.', '일본 외 지역에서는', 'Kickstarter를 팔로우하면', '시작 알림을 받을 수 있습니다.'],
+    label: ['일본 모집', '종료까지'],
     units: ['일', '시간', '분', '초'],
-    note: ['12월 24일 18시 이후 시작', '기본 목표 50만 엔', '(All-or-Nothing)', '스트레치 목표 500만 엔'],
-    liveTitle: ['크라우드펀딩', '진행 중 🌰'],
-    campfire: 'CAMPFIRE에서 찜하기 →',
-    campfireLive: 'CAMPFIRE 프로젝트 보기 →',
-    survey: '지원 의향 설문에 답하기 (1분)',
+    note: ['기본 목표 50만 엔', '(All-or-Nothing)', '스트레치 목표 500만 엔', '2027년 2월 6일까지'],
+    endedTitle: ['후원해 주셔서', '감사합니다 🌰'],
+    cta: 'Kickstarter 팔로우하기 →',
     more: '자세히 보기',
   },
 }
 
 function remaining(now: number) {
-  const diff = START - now
+  const diff = END - now
   if (diff <= 0) return null
   const sec = Math.floor(diff / 1000)
   return {
@@ -151,9 +139,9 @@ export function CrowdfundingCountdown({ lang = 'ja' }: { lang?: CountdownLang })
     return () => clearInterval(id)
   }, [])
 
-  const live = left === null
+  const ended = left === null
   const values = left ? [left.d, left.h, left.m, left.s] : [0, 0, 0, 0]
-  const surveyUrl = lang === 'ja' ? SURVEY_JA : SURVEY_EN
+  const ctaUrl = lang === 'ja' ? CAMPFIRE_URL : KICKSTARTER_URL
   const spaced = lang === 'en' || lang === 'ko'
 
   return (
@@ -194,7 +182,7 @@ export function CrowdfundingCountdown({ lang = 'ja' }: { lang?: CountdownLang })
                 letterSpacing: '0.08em',
               }}
             >
-              {live ? c.chipLive : c.chipSoon}
+              {ended ? c.chipEnded : c.chip}
             </span>
           </p>
 
@@ -212,7 +200,7 @@ export function CrowdfundingCountdown({ lang = 'ja' }: { lang?: CountdownLang })
             style={{ background: 'linear-gradient(90deg, transparent, rgba(212,175,55,0.8), transparent)' }}
           />
 
-          {live ? (
+          {ended ? (
             <p
               className="text-display-sm leading-[1.2] font-semibold mb-3 [text-wrap:balance]"
               style={{
@@ -222,7 +210,7 @@ export function CrowdfundingCountdown({ lang = 'ja' }: { lang?: CountdownLang })
                 color: 'transparent',
               }}
             >
-              <Phrases parts={c.liveTitle} spaced={spaced} />
+              <Phrases parts={c.endedTitle} spaced={spaced} />
             </p>
           ) : (
             <>
@@ -274,7 +262,7 @@ export function CrowdfundingCountdown({ lang = 'ja' }: { lang?: CountdownLang })
 
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
             <a
-              href={CAMPFIRE_URL}
+              href={ctaUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-tap rounded-full px-7 py-3 text-body leading-body font-semibold w-full sm:w-auto transition hover:opacity-90 hover:-translate-y-0.5"
@@ -284,20 +272,7 @@ export function CrowdfundingCountdown({ lang = 'ja' }: { lang?: CountdownLang })
                 boxShadow: '0 10px 28px rgba(212,175,55,0.28), inset 0 1px 0 rgba(255,255,255,0.55)',
               }}
             >
-              {live ? c.campfireLive : c.campfire}
-            </a>
-            <a
-              href={surveyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-tap rounded-full px-7 py-3 text-body leading-body font-semibold w-full sm:w-auto transition hover:-translate-y-0.5"
-              style={{
-                color: CREAM,
-                border: '1px solid rgba(212,175,55,0.7)',
-                background: 'rgba(212,175,55,0.08)',
-              }}
-            >
-              {c.survey}
+              {c.cta}
             </a>
             <a
               href="#crowdfunding"

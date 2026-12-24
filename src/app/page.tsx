@@ -439,7 +439,7 @@ export default function Home() {
       />
 
       {/* ---------- クラファン・カウントダウン（最上部） ----------
-          CAMPFIRE 2026-12-24開始予定。開始後は開始中表示に自動切替。詳細は下部#crowdfunding。 */}
+          CAMPFIRE 2026-12-24公開済み・支援受付中（2027-02-06 23:59まで）。詳細は下部#crowdfunding。 */}
       <CrowdfundingCountdown lang="ja" />
 
       {/* ---------- Hero ---------- */}
@@ -1162,25 +1162,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- クラウドファンディング開始予定 ----------
-          CAMPFIRE「もうすぐ公開」（2026-12-17確認）、2026-12-24開始予定。
-          主ボタンはCAMPFIREプロジェクトページ（お気に入り登録で公開通知）、
-          支援意向アンケートは副ボタン。開始前は支援受付中の表現にしない。 */}
+      {/* ---------- クラウドファンディング公開中 ----------
+          CAMPFIRE 2026-12-24公開済み・支援受付中（2027-02-06 23:59まで）。
+          日本語版のCTAはCAMPFIRE支援ボタンのみ。 */}
       <section id="crowdfunding" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
         <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal>
             <Eyebrow>Crowdfunding</Eyebrow>
             <SectionTitle>
-              <Seg text="12月24日18:00以降、クラウドファンディング開始予定" />
+              <span className="keep">クラウドファンディング</span><wbr/><span className="keep">公開中・</span><wbr/><span className="keep">支援受付中</span>
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
               <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
-                <Seg text="もうすぐ公開" />
+                <Seg text="支援受付中" />
               </span>
               <p className={`${body} text-ash mb-6`}>
-                <Seg text="「星宮ゆいの完成と安定配信」をテーマに、CAMPFIREで基本目標50万円（All-or-Nothing）、ストレッチ目標500万円のクラウドファンディングを12月24日クリスマスイブ18:00以降から始めます。プロジェクトページは「もうすぐ公開」で、500円の純応援コースもあります。お気に入り登録をすると、公開された際にメールで通知が届きます。" />
+                <Seg text="「星宮ゆいの完成と安定配信」をテーマに、CAMPFIREで基本目標50万円（All-or-Nothing）、ストレッチ目標500万円のクラウドファンディングを公開中です。500円の純応援コースから支援できます。募集は2027年2月6日23:59までです。" />
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a
@@ -1189,19 +1188,11 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className={`${body} ${btnPrimary} inline-block w-full sm:w-auto`}
                 >
-                  <Seg text="CAMPFIREでお気に入り登録 →" />
-                </a>
-                <a
-                  href="https://forms.gle/dsPubLNbQHk6y3WH8"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${body} ${btnGhost} inline-block w-full sm:w-auto`}
-                >
-                  <Seg text="支援意向アンケートに答える（1分）" />
+                  <Seg text="CAMPFIREで支援する →" />
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                <Seg text="支援の受付は12月24日18:00以降の開始からです。開始時刻は変わる場合があります。" />
+                <Seg text="基本目標に届かなかった場合は、支援金は返金されます（All-or-Nothing）。" />
               </p>
             </div>
           </Reveal>

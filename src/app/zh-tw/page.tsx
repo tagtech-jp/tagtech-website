@@ -339,7 +339,7 @@ export default function Home() {
       />
 
       {/* ---------- クラファン・カウントダウン（最上部） ----------
-          CAMPFIRE 2026-12-24開始予定。開始後は開始中表示に自動切替。詳細は下部#crowdfunding。 */}
+          CAMPFIRE公開済み（日本国内向け）。海外CTAはKickstarterのみ。詳細は下部#crowdfunding。 */}
       <CrowdfundingCountdown lang="zh-tw" />
       <div className="px-5 sm:px-8 lg:px-10 pt-4">
         <div className="max-w-[var(--page-max-width)] mx-auto">
@@ -1004,49 +1004,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- 群眾募資即將啟動 ----------
-          CAMPFIRE「即將推出」頁面（2026-12-17 確認），2026-12-24 啟動。
-          主按鈕前往 CAMPFIRE 專案頁面（加入最愛以接收啟動通知）；
-          支持意願問卷為次要按鈕。啟動前不要使用暗示贊助已開放的措辭。 */}
+      {/* ---------- 群眾募資已在日本啟動 ----------
+          CAMPFIRE 已於 2026-12-24 啟動（僅限日本國內，募集至 2027-02-06）。
+          海外 CTA 僅為 Kickstarter，本頁不放 CAMPFIRE 連結。 */}
       <section id="crowdfunding" className="py-16 sm:py-20 lg:py-24 scroll-mt-16">
         <div className="max-w-[var(--page-max-width)] mx-auto px-5 sm:px-8 lg:px-10">
           <Reveal>
             <Eyebrow>群眾募資</Eyebrow>
             <SectionTitle>
-              群眾募資將於 12月24日 18時（日本時間）後啟動
+              群眾募資已在日本啟動
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
               <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
-                即將推出
+                日本國內已啟動
               </span>
               <p className={`${body} text-ash mb-6`}>
-                以「完成星宮結衣，並穩定直播」為主題，我們在 CAMPFIRE 的群眾募資——基本目標 50 萬日圓（All-or-Nothing，未達標全額退款），延伸目標 500 萬日圓——將於平安夜 12月24日 18時（日本時間）後啟動。專案頁面目前為「即將推出」狀態，也有 500 日圓的純支持方案。將專案加入最愛，公開時就會收到電子郵件通知。
+                以「完成星宮結衣，並穩定直播」為主題，我們在 CAMPFIRE 的群眾募資——基本目標 50 萬日圓（All-or-Nothing，未達標全額退款），延伸目標 500 萬日圓——已在日本啟動，募集至 2027年2月6日，也有 500 日圓的純支持方案。
               </p>
               <p className={`${body} text-ash mb-6`}>
                 <span className="keep">CAMPFIRE </span><wbr/><span className="keep">群眾募資</span><wbr/><span className="keep">面向日本國內的</span><wbr/><span className="keep">贊助者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">贊助者請透過 </span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a> </span><wbr/><span className="keep">支持我們</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter 的</span><wbr/><span className="keep">回饋均為</span><wbr/><span className="keep">數位內容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">實體配送。</span><wbr/><span className="keep">歐盟地區的</span><wbr/><span className="keep">贊助者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值稅（VAT）。</span>
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a
-                  href="https://camp-fire.jp/projects/1004715/view"
+                  href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${body} ${btnPrimary} inline-block w-full sm:w-auto`}
                 >
-                  在 CAMPFIRE 加入最愛 →
-                </a>
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSfXc9hGtVQSKDyfUOenCeJDta2Xlo2yWWIPGgbmwvkKYW0p7Q/viewform"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${body} ${btnGhost} inline-block w-full sm:w-auto`}
-                >
-                  回答 1 分鐘支持意願問卷
+                  在 Kickstarter 追蹤 →
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                贊助將於 12月24日 18時（日本時間）後啟動時開放。開始時間可能依準備狀況而變動。
+                Kickstarter 目前處於預啟動階段，追蹤頁面即可在啟動時收到通知。
               </p>
             </div>
           </Reveal>
