@@ -1017,7 +1017,7 @@ export default function Home() {
           <Reveal>
             <Eyebrow>Crowdfunding</Eyebrow>
             <SectionTitle>
-              Crowdfunding launches December 24
+              Crowdfunding launches December 24 after 6 PM JST
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
@@ -1026,7 +1026,7 @@ export default function Home() {
                 Coming soon
               </span>
               <p className={`${body} text-ash mb-6`}>
-                Under the theme &ldquo;Completing Hoshimiya Yui and streaming steadily,&rdquo; our CAMPFIRE crowdfunding campaign — with a ¥500,000 base goal (All-or-Nothing) and a ¥5,000,000 stretch goal — starts on Christmas Eve, December 24. The project page is in &ldquo;coming soon&rdquo; status, and there is also a ¥500 pure-support tier. Favorite the project and you will get an email notification when it goes public.
+                Under the theme &ldquo;Completing Hoshimiya Yui and streaming steadily,&rdquo; our CAMPFIRE crowdfunding campaign — with a ¥500,000 base goal (All-or-Nothing) and a ¥5,000,000 stretch goal — starts on Christmas Eve, December 24, after 6 PM JST. The project page is in &ldquo;coming soon&rdquo; status, and there is also a ¥500 pure-support tier. Favorite the project and you will get an email notification when it goes public.
               </p>
               <p className={`${body} text-ash mb-6`}>
                 The CAMPFIRE campaign is for supporters in Japan. If you are outside Japan, please support us on <a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a>. All Kickstarter rewards are digital — there is no physical shipping. For backers in the EU, VAT may be charged separately.
@@ -1050,7 +1050,7 @@ export default function Home() {
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                Support opens at the December 24 launch. The start date may change depending on preparations.
+                Support opens at the December 24 launch (after 6 PM JST). The start time may change depending on preparations.
               </p>
             </div>
           </Reveal>

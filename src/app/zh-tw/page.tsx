@@ -1013,7 +1013,7 @@ export default function Home() {
           <Reveal>
             <Eyebrow>群眾募資</Eyebrow>
             <SectionTitle>
-              群眾募資將於 12月24日 啟動
+              群眾募資將於 12月24日 18時（日本時間）後啟動
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
@@ -1022,7 +1022,7 @@ export default function Home() {
                 即將推出
               </span>
               <p className={`${body} text-ash mb-6`}>
-                以「完成星宮結衣，並穩定直播」為主題，我們在 CAMPFIRE 的群眾募資——基本目標 50 萬日圓（All-or-Nothing，未達標全額退款），延伸目標 500 萬日圓——將於平安夜 12月24日 啟動。專案頁面目前為「即將推出」狀態，也有 500 日圓的純支持方案。將專案加入最愛，公開時就會收到電子郵件通知。
+                以「完成星宮結衣，並穩定直播」為主題，我們在 CAMPFIRE 的群眾募資——基本目標 50 萬日圓（All-or-Nothing，未達標全額退款），延伸目標 500 萬日圓——將於平安夜 12月24日 18時（日本時間）後啟動。專案頁面目前為「即將推出」狀態，也有 500 日圓的純支持方案。將專案加入最愛，公開時就會收到電子郵件通知。
               </p>
               <p className={`${body} text-ash mb-6`}>
                 <span className="keep">CAMPFIRE </span><wbr/><span className="keep">群眾募資</span><wbr/><span className="keep">面向日本國內的</span><wbr/><span className="keep">贊助者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">贊助者請透過 </span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a> </span><wbr/><span className="keep">支持我們</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter 的</span><wbr/><span className="keep">回饋均為</span><wbr/><span className="keep">數位內容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">實體配送。</span><wbr/><span className="keep">歐盟地區的</span><wbr/><span className="keep">贊助者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值稅（VAT）。</span>
@@ -1046,7 +1046,7 @@ export default function Home() {
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                贊助將於 12月24日 啟動時開放。開始日期可能依準備狀況而變動。
+                贊助將於 12月24日 18時（日本時間）後啟動時開放。開始時間可能依準備狀況而變動。
               </p>
             </div>
           </Reveal>

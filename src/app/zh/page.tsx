@@ -1013,7 +1013,7 @@ export default function Home() {
           <Reveal>
             <Eyebrow>众筹</Eyebrow>
             <SectionTitle>
-              众筹将于12月24日上线
+              众筹将于12月24日18时（日本时间）后上线
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
@@ -1022,7 +1022,7 @@ export default function Home() {
                 即将上线
               </span>
               <p className={`${body} text-ash mb-6`}>
-                以“完成星宫结衣，稳定直播”为主题，我们的CAMPFIRE众筹——基础目标50万日元（All-or-Nothing，全有或全无）与延伸目标500万日元——将于圣诞夜12月24日启动。项目页面目前处于“即将上线”状态，还设有500日元的纯支持档位。收藏该项目，公开时即可收到邮件通知。
+                以“完成星宫结衣，稳定直播”为主题，我们的CAMPFIRE众筹——基础目标50万日元（All-or-Nothing，全有或全无）与延伸目标500万日元——将于圣诞夜12月24日18时（日本时间）后启动。项目页面目前处于“即将上线”状态，还设有500日元的纯支持档位。收藏该项目，公开时即可收到邮件通知。
               </p>
               <p className={`${body} text-ash mb-6`}>
                 <span className="keep">CAMPFIRE众筹</span><wbr/><span className="keep">面向日本国内的</span><wbr/><span className="keep">支持者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">支持者请通过</span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a></span><wbr/><span className="keep">支持我们</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter的</span><wbr/><span className="keep">回报均为</span><wbr/><span className="keep">数字内容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">实物配送。</span><wbr/><span className="keep">欧盟地区的</span><wbr/><span className="keep">支持者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值税（VAT）。</span>
@@ -1046,7 +1046,7 @@ export default function Home() {
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                支持将于12月24日上线时开启。开始日期可能因准备情况而变更。
+                支持将于12月24日18时（日本时间）后上线时开启。开始时间可能因准备情况而变更。
               </p>
             </div>
           </Reveal>
