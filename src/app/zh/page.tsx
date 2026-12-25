@@ -811,7 +811,7 @@ export default function Home() {
                   <span className={`${chip} text-snow bg-electric-iris/20`}>已上线</span>
                 </div>
                 <p className={`${body} text-ash mb-4`}>
-                  提供十二星座每日运势与塔罗占卜的网站。以免费的星座运势与塔罗吸引访客，并销售付费占卜（2,980日元）。电脑与手机上都易于阅读。
+                  提供十二星座每日运势与塔罗占卜的网站。以免费的星座运势与塔罗吸引访客，并销售付费占卜（年末价格1,980日元，通常2,980日元，至2027年1月7日）。电脑与手机上都易于阅读。
                 </p>
                 <Slideshow slides={oborozukiSlides} label="朦胧月截图" className="mb-4" lang="zh" />
                 <a href="https://oborozuki.jp/" className={link}>

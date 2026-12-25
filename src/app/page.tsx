@@ -904,7 +904,7 @@ export default function Home() {
                   <span className={`${chip} text-snow bg-electric-iris/20`}>公開中</span>
                 </div>
                 <p className={`${body} text-ash mb-4`}>
-                  <span className="keep">12星座×毎日の</span><wbr/><span className="keep">運勢と</span><wbr/><span className="keep"><span className="keep"><span className="keep">タロット占いの</span></span></span><wbr/><span className="keep">サイト。</span><wbr/><span className="keep">無料の</span><wbr/><span className="keep">星座運勢と</span><wbr/><span className="keep">タロットで</span><wbr/><span className="keep">集客し、</span><wbr/><span className="keep">有料鑑定</span><wbr/><span className="keep"><span className="keep"><span className="keep">（¥2,980）を</span></span></span><wbr/><span className="keep">販売中。</span><wbr/><Seg text="PC・スマホどちらでも読みやすい表示に対応しています。" />
+                  <span className="keep">12星座×毎日の</span><wbr/><span className="keep">運勢と</span><wbr/><span className="keep"><span className="keep"><span className="keep">タロット占いの</span></span></span><wbr/><span className="keep">サイト。</span><wbr/><span className="keep">無料の</span><wbr/><span className="keep">星座運勢と</span><wbr/><span className="keep">タロットで</span><wbr/><span className="keep">集客し、</span><wbr/><span className="keep">有料鑑定</span><wbr/><span className="keep">（年末価格¥1,980、</span><wbr/><span className="keep">通常¥2,980、</span><wbr/><span className="keep">〜2027年1月7日）を</span><wbr/><span className="keep">販売中。</span><wbr/><Seg text="PC・スマホどちらでも読みやすい表示に対応しています。" />
                 </p>
                 <Slideshow slides={oborozukiSlides} label="朧月の画面" className="mb-4" />
                 <a href="https://oborozuki.jp/" className={link}>

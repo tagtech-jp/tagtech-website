@@ -34,7 +34,7 @@ const pillars = [
   {
     no: 'Pillar 3',
     name: 'Oborozuki',
-    desc: 'A site for daily horoscopes across the 12 zodiac signs and tarot readings. Free zodiac horoscopes and tarot bring visitors in, and paid readings (¥2,980) are on sale.',
+    desc: 'A site for daily horoscopes across the 12 zodiac signs and tarot readings. Free zodiac horoscopes and tarot bring visitors in, and paid readings (year-end price ¥1,980, regular ¥2,980, through Jan 7, 2027) are on sale.',
     link: { href: 'https://oborozuki.jp/', label: 'Open Oborozuki →' },
   },
 ]
