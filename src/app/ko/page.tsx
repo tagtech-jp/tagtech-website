@@ -814,7 +814,7 @@ export default function Home() {
                   <span className={`${chip} text-snow bg-electric-iris/20`}>운영 중</span>
                 </div>
                 <p className={`${body} text-ash mb-4`}>
-                  12별자리 오늘의 운세와 타로를 제공하는 사이트입니다. 무료 별자리 운세와 타로로 방문자를 모으고, 유료 리딩(2,980엔)을 판매하고 있습니다. PC와 스마트폰 모두에서 읽기 쉽게 표시됩니다.
+                  12별자리 오늘의 운세와 타로를 제공하는 사이트입니다. 무료 별자리 운세와 타로로 방문자를 모으고, 유료 리딩(연말 가격 1,980엔, 정가 2,980엔, 2027년 1월 7일까지)을 판매하고 있습니다. PC와 스마트폰 모두에서 읽기 쉽게 표시됩니다.
                 </p>
                 <Slideshow slides={oborozukiSlides} label="오보로즈키 스크린샷" className="mb-4" lang="ko" />
                 <a href="https://oborozuki.jp/" className={link}>

@@ -814,7 +814,7 @@ export default function Home() {
                   <span className={`${chip} text-snow bg-electric-iris/20`}>Live</span>
                 </div>
                 <p className={`${body} text-ash mb-4`}>
-                  A site for daily horoscopes for all 12 zodiac signs and tarot readings. Free zodiac horoscopes and tarot draw visitors in, and paid readings (¥2,980) are on sale. The display is easy to read on both PC and phone.
+                  A site for daily horoscopes for all 12 zodiac signs and tarot readings. Free zodiac horoscopes and tarot draw visitors in, and paid readings (year-end price ¥1,980, regular ¥2,980, through Jan 7, 2027) are on sale. The display is easy to read on both PC and phone.
                 </p>
                 <Slideshow slides={oborozukiSlides} label="Oborozuki screenshots" className="mb-4" lang="en" />
                 <a href="https://oborozuki.jp/" className={link}>
