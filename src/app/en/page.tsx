@@ -800,6 +800,22 @@ export default function Home() {
                   Read on note
                 </a>
               </div>
+              <div className="rounded-lg border border-slate-edge bg-void/40 p-4 lg:p-6 mt-6 lg:mt-8">
+                <h4 className={`${body} font-semibold text-snow mb-2`}>
+                  Japan Earnings Fact Pack (English)
+                </h4>
+                <p className={`${body} text-ash mb-4`}>
+                  Summaries of Japanese listed companies&apos; earnings, translated from their official EDINET filings. Origin, why the numbers moved, key figures, and what to verify in the next filing — facts only, every figure sourced. The complete 49-company edition (41 transport-equipment companies plus 8 food-retail companies) is written; this free sample covers 10 companies.
+                </p>
+                <a
+                  href="https://ko-fi.com/s/ea61db15e4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${body} ${btnGhost} inline-block w-full sm:w-auto text-center`}
+                >
+                  Free sample (10 companies) →
+                </a>
+              </div>
             </article>
           </Reveal>
 
