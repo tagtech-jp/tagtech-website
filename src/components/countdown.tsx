@@ -13,10 +13,11 @@ import { useEffect, useState } from 'react'
 
 export type CountdownLang = 'ja' | 'en' | 'zh' | 'zh-tw' | 'ko'
 
-const END = new Date('2027-02-06T23:59:00+09:00').getTime()
+const END_JA = new Date('2027-02-06T23:59:00+09:00').getTime()
+const END_KS = new Date('2027-01-25T11:54:00+09:00').getTime()
 const CAMPFIRE_URL = 'https://camp-fire.jp/projects/1004715/view'
-const KICKSTARTER_URL =
-  'https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live'
+const KICKSTARTER_URL = (lang: CountdownLang) =>
+  `https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live?utm_source=lp&utm_medium=referral&utm_campaign=ks_launch&utm_content=tagtech_lp_${lang}`
 
 type Copy = {
   aria: string
@@ -47,61 +48,61 @@ const COPY: Record<CountdownLang, Copy> = {
     more: '詳しく見る',
   },
   en: {
-    aria: 'Time left in the crowdfunding campaign in Japan',
-    chip: 'Now live in Japan',
+    aria: 'Time left in the Kickstarter campaign',
+    chip: 'Now live on Kickstarter',
     chipEnded: 'Campaign ended',
-    title: ['Hoshimiya Yui 🌰', 'crowdfunding', 'now live', 'in Japan'],
-    sub: ['The CAMPFIRE campaign in Japan', 'is open until', 'February 6, 2027.', 'Outside Japan,', 'follow us on Kickstarter', 'to be notified at launch.'],
-    label: ['Japan campaign', 'ends in'],
+    title: ['Now live', 'on Kickstarter 🌰'],
+    sub: ["Hoshimiya Yui's First Global Live", '— an English-subtitled live show,', 'built with you.', 'Digital rewards from ¥1,500.', 'All-or-nothing: funded only if it reaches', '¥1,800,000 in 30 days.'],
+    label: ['Funding', 'ends in'],
     units: ['Days', 'Hours', 'Min', 'Sec'],
-    note: ['¥500,000 base goal', '(All-or-Nothing)', '¥5,000,000 stretch goal', 'until Feb 6, 2027'],
+    note: ['Funding ends', 'January 25, 2027.', 'Every share helps!'],
     endedTitle: ['Thank you', 'for your support 🌰'],
-    cta: 'Follow on Kickstarter →',
+    cta: 'Back this project on Kickstarter →',
     more: 'Learn more',
   },
   zh: {
-    aria: '日本国内众筹募集结束倒计时',
-    chip: '日本国内已上线',
+    aria: 'Kickstarter众筹募集结束倒计时',
+    chip: 'Kickstarter已上线',
     chipEnded: '募集已结束',
-    title: ['星宫结衣 🌰', '众筹已在日本', '上线'],
-    sub: ['CAMPFIRE众筹', '面向日本国内支持者，', '募集至2027年2月6日。', '日本以外的支持者', '请在Kickstarter关注，', '上线时即可收到通知。'],
-    label: ['距离日本国内', '募集结束还有'],
+    title: ['Kickstarter', '已上线 🌰'],
+    sub: ['星宫结衣的首次全球直播', '——带英文字幕的直播演出，', '与您共同打造。', '数字回报1,500日元起。', '全有或全无：', '30天内达到180万日元才算成功。'],
+    label: ['距离募集', '结束还有'],
     units: ['天', '小时', '分', '秒'],
-    note: ['基本目标50万日元', '（All-or-Nothing）・', '延伸目标500万日元・', '募集至2027年2月6日'],
+    note: ['募集截止', '2027年1月25日。', '每一次分享都是帮助！'],
     endedTitle: ['感谢', '您的支持 🌰'],
-    cta: '在Kickstarter关注 →',
+    cta: '在Kickstarter支持这个项目 →',
     more: '了解更多',
   },
   'zh-tw': {
-    aria: '日本國內群眾募資募集結束倒數',
-    chip: '日本國內已啟動',
+    aria: 'Kickstarter群眾募資募集結束倒數',
+    chip: 'Kickstarter已上線',
     chipEnded: '募集已結束',
-    title: ['星宮結衣 🌰', '群眾募資已在日本', '啟動'],
-    sub: ['CAMPFIRE 群眾募資', '面向日本國內贊助者，', '募集至2027年2月6日。', '日本以外的贊助者', '請在 Kickstarter 追蹤，', '啟動時即可收到通知。'],
-    label: ['距離日本國內', '募集結束還有'],
+    title: ['Kickstarter', '已上線 🌰'],
+    sub: ['星宮結衣的首次全球直播', '——附英文字幕的直播演出，', '與您共同打造。', '數位回饋1,500日圓起。', '全有或全無：', '30天內達到180萬日圓才算成功。'],
+    label: ['距離募集', '結束還有'],
     units: ['天', '小時', '分', '秒'],
-    note: ['基本目標50萬日圓', '（All-or-Nothing）・', '延伸目標500萬日圓・', '募集至2027年2月6日'],
+    note: ['募集截止', '2027年1月25日。', '每一次分享都是幫助！'],
     endedTitle: ['感謝', '您的支持 🌰'],
-    cta: '在 Kickstarter 追蹤 →',
+    cta: '在 Kickstarter 支持這個專案 →',
     more: '進一步了解',
   },
   ko: {
-    aria: '일본 크라우드펀딩 모집 종료까지 남은 시간',
-    chip: '일본에서 진행 중',
+    aria: 'Kickstarter 크라우드펀딩 모집 종료까지 남은 시간',
+    chip: 'Kickstarter에서 진행 중',
     chipEnded: '모집 종료',
-    title: ['호시미야 유이 🌰', '크라우드펀딩', '일본에서', '진행 중'],
-    sub: ['CAMPFIRE 프로젝트는', '일본 국내 후원자 대상이며', '2027년 2월 6일까지', '진행됩니다.', '일본 외 지역에서는', 'Kickstarter를 팔로우하면', '시작 알림을 받을 수 있습니다.'],
-    label: ['일본 모집', '종료까지'],
+    title: ['Kickstarter에서', '진행 중 🌰'],
+    sub: ['호시미야 유이의 첫 글로벌 라이브', '— 영어 자막 라이브 공연을', '여러분과 함께 만듭니다.', '디지털 리워드 1,500엔부터.', 'All-or-Nothing:', '30일 안에 180만 엔을 달성해야 성립합니다.'],
+    label: ['모집', '종료까지'],
     units: ['일', '시간', '분', '초'],
-    note: ['기본 목표 50만 엔', '(All-or-Nothing)', '스트레치 목표 500만 엔', '2027년 2월 6일까지'],
+    note: ['모집 종료', '2027년 1월 25일.', '공유해 주시면 큰 힘이 됩니다!'],
     endedTitle: ['후원해 주셔서', '감사합니다 🌰'],
-    cta: 'Kickstarter 팔로우하기 →',
+    cta: 'Kickstarter에서 이 프로젝트 후원하기 →',
     more: '자세히 보기',
   },
 }
 
-function remaining(now: number) {
-  const diff = END - now
+function remaining(now: number, end: number) {
+  const diff = end - now
   if (diff <= 0) return null
   const sec = Math.floor(diff / 1000)
   return {
@@ -130,10 +131,11 @@ const CREAM = '#f7ecd2'
 
 export function CrowdfundingCountdown({ lang = 'ja' }: { lang?: CountdownLang }) {
   const c = COPY[lang]
-  const [left, setLeft] = useState(() => remaining(Date.now()))
+  const end = lang === 'ja' ? END_JA : END_KS
+  const [left, setLeft] = useState(() => remaining(Date.now(), end))
 
   useEffect(() => {
-    const tick = () => setLeft(remaining(Date.now()))
+    const tick = () => setLeft(remaining(Date.now(), end))
     tick()
     const id = setInterval(tick, 1000)
     return () => clearInterval(id)
@@ -141,7 +143,7 @@ export function CrowdfundingCountdown({ lang = 'ja' }: { lang?: CountdownLang })
 
   const ended = left === null
   const values = left ? [left.d, left.h, left.m, left.s] : [0, 0, 0, 0]
-  const ctaUrl = lang === 'ja' ? CAMPFIRE_URL : KICKSTARTER_URL
+  const ctaUrl = lang === 'ja' ? CAMPFIRE_URL : KICKSTARTER_URL(lang)
   const spaced = lang === 'en' || lang === 'ko'
 
   return (
