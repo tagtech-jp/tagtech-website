@@ -345,7 +345,7 @@ export default function Home() {
       <div className="px-5 sm:px-8 lg:px-10 pt-4">
         <div className="max-w-[var(--page-max-width)] mx-auto">
           <p className={`${body} text-ash mt-2`}>
-            CAMPFIRE 프로젝트는 일본 국내 후원자를 대상으로 합니다. 일본 외 지역에서 후원하시는 분은 <a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a>를 이용해 주세요. Kickstarter 리워드는 모두 디지털이며 실물 배송은 없습니다. EU 지역 후원자는 VAT가 별도로 부과될 수 있습니다.
+            CAMPFIRE 프로젝트는 일본 국내 후원자를 대상으로 합니다. 일본 외 지역에서 후원하시는 분은 <a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live?utm_source=lp&utm_medium=referral&utm_campaign=ks_launch&utm_content=tagtech_lp_ko" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a>를 이용해 주세요. Kickstarter 리워드는 모두 디지털이며 실물 배송은 없습니다. EU 지역 후원자는 VAT가 별도로 부과될 수 있습니다.
           </p>
         </div>
       </div>
@@ -814,7 +814,7 @@ export default function Home() {
                   <span className={`${chip} text-snow bg-electric-iris/20`}>운영 중</span>
                 </div>
                 <p className={`${body} text-ash mb-4`}>
-                  12별자리 오늘의 운세와 타로를 제공하는 사이트입니다. 무료 별자리 운세와 타로로 방문자를 모으고, 유료 리딩(연말 가격 1,980엔, 정가 2,980엔, 2027년 1월 7일까지)을 판매하고 있습니다. PC와 스마트폰 모두에서 읽기 쉽게 표시됩니다.
+                  12별자리 오늘의 운세와 타로를 제공하는 사이트입니다. 무료 별자리 운세와 타로로 방문자를 모으고, 유료 리딩(2,980엔)을 판매하고 있습니다. PC와 스마트폰 모두에서 읽기 쉽게 표시됩니다.
                 </p>
                 <Slideshow slides={oborozukiSlides} label="오보로즈키 스크린샷" className="mb-4" lang="ko" />
                 <a href="https://oborozuki.jp/" className={link}>
@@ -1015,32 +1015,32 @@ export default function Home() {
           <Reveal>
             <Eyebrow>크라우드펀딩</Eyebrow>
             <SectionTitle>
-              크라우드펀딩 일본에서 진행 중
+              Kickstarter에서 진행 중 🌰
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
               <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
-                일본에서 진행 중
+                Kickstarter에서 진행 중
               </span>
               <p className={`${body} text-ash mb-6`}>
-                “호시미야 유이의 완성과 안정적인 방송”을 주제로, 기본 목표 50만 엔(All-or-Nothing), 스트레치 목표 500만 엔의 CAMPFIRE 크라우드펀딩이 일본에서 진행 중이며 2027년 2월 6일까지 모집합니다. 500엔 순수 응원 코스도 있습니다.
+                호시미야 유이의 첫 글로벌 라이브 — 영어 자막 라이브 공연을 여러분과 함께 만듭니다. 디지털 리워드 1,500엔부터. All-or-Nothing: 30일 안에 180만 엔을 달성해야 프로젝트가 성립합니다.
               </p>
               <p className={`${body} text-ash mb-6`}>
-                CAMPFIRE 프로젝트는 일본 국내 후원자를 대상으로 합니다. 일본 외 지역에서 후원하시는 분은 <a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a>를 이용해 주세요. Kickstarter 리워드는 모두 디지털이며 실물 배송은 없습니다. EU 지역 후원자는 VAT가 별도로 부과될 수 있습니다.
+                CAMPFIRE 프로젝트는 일본 국내 후원자를 대상으로 합니다. 일본 외 지역에서 후원하시는 분은 <a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live?utm_source=lp&utm_medium=referral&utm_campaign=ks_launch&utm_content=tagtech_lp_ko" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a>를 이용해 주세요. Kickstarter 리워드는 모두 디지털이며 실물 배송은 없습니다. EU 지역 후원자는 VAT가 별도로 부과될 수 있습니다.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a
-                  href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live"
+                  href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live?utm_source=lp&utm_medium=referral&utm_campaign=ks_launch&utm_content=tagtech_lp_ko"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${body} ${btnPrimary} inline-block w-full sm:w-auto`}
                 >
-                  Kickstarter 팔로우하기 →
+                  Kickstarter에서 이 프로젝트 후원하기 →
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                Kickstarter는 사전 공개 중입니다. 페이지를 팔로우하면 시작 알림을 받을 수 있습니다.
+                모집 종료 2027년 1월 25일. 공유해 주시면 큰 힘이 됩니다!
               </p>
             </div>
           </Reveal>

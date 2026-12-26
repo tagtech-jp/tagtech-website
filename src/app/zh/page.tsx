@@ -344,7 +344,7 @@ export default function Home() {
       <div className="px-5 sm:px-8 lg:px-10 pt-4">
         <div className="max-w-[var(--page-max-width)] mx-auto">
           <p className={`${body} text-ash mt-2`}>
-            <span className="keep">CAMPFIRE众筹</span><wbr/><span className="keep">面向日本国内的</span><wbr/><span className="keep">支持者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">支持者请通过</span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a></span><wbr/><span className="keep">支持我们</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter的</span><wbr/><span className="keep">回报均为</span><wbr/><span className="keep">数字内容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">实物配送。</span><wbr/><span className="keep">欧盟地区的</span><wbr/><span className="keep">支持者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值税（VAT）。</span>
+            <span className="keep">CAMPFIRE众筹</span><wbr/><span className="keep">面向日本国内的</span><wbr/><span className="keep">支持者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">支持者请通过</span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live?utm_source=lp&utm_medium=referral&utm_campaign=ks_launch&utm_content=tagtech_lp_zh" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a></span><wbr/><span className="keep">支持我们</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter的</span><wbr/><span className="keep">回报均为</span><wbr/><span className="keep">数字内容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">实物配送。</span><wbr/><span className="keep">欧盟地区的</span><wbr/><span className="keep">支持者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值税（VAT）。</span>
           </p>
         </div>
       </div>
@@ -811,7 +811,7 @@ export default function Home() {
                   <span className={`${chip} text-snow bg-electric-iris/20`}>已上线</span>
                 </div>
                 <p className={`${body} text-ash mb-4`}>
-                  提供十二星座每日运势与塔罗占卜的网站。以免费的星座运势与塔罗吸引访客，并销售付费占卜（年末价格1,980日元，通常2,980日元，至2027年1月7日）。电脑与手机上都易于阅读。
+                  提供十二星座每日运势与塔罗占卜的网站。以免费的星座运势与塔罗吸引访客，并销售付费占卜（2,980日元）。电脑与手机上都易于阅读。
                 </p>
                 <Slideshow slides={oborozukiSlides} label="朦胧月截图" className="mb-4" lang="zh" />
                 <a href="https://oborozuki.jp/" className={link}>
@@ -1012,32 +1012,32 @@ export default function Home() {
           <Reveal>
             <Eyebrow>众筹</Eyebrow>
             <SectionTitle>
-              众筹已在日本上线
+              Kickstarter已上线 🌰
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
               <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
-                日本国内已上线
+                Kickstarter已上线
               </span>
               <p className={`${body} text-ash mb-6`}>
-                以“完成星宫结衣，稳定直播”为主题，我们的CAMPFIRE众筹——基础目标50万日元（All-or-Nothing，全有或全无）与延伸目标500万日元——已在日本上线，募集至2027年2月6日，还设有500日元的纯支持档位。
+                星宫结衣的首次全球直播——带英文字幕的直播演出，与您共同打造。数字回报1,500日元起。全有或全无：30天内达到180万日元，项目才算成功。
               </p>
               <p className={`${body} text-ash mb-6`}>
-                <span className="keep">CAMPFIRE众筹</span><wbr/><span className="keep">面向日本国内的</span><wbr/><span className="keep">支持者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">支持者请通过</span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a></span><wbr/><span className="keep">支持我们</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter的</span><wbr/><span className="keep">回报均为</span><wbr/><span className="keep">数字内容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">实物配送。</span><wbr/><span className="keep">欧盟地区的</span><wbr/><span className="keep">支持者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值税（VAT）。</span>
+                <span className="keep">CAMPFIRE众筹</span><wbr/><span className="keep">面向日本国内的</span><wbr/><span className="keep">支持者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">支持者请通过</span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live?utm_source=lp&utm_medium=referral&utm_campaign=ks_launch&utm_content=tagtech_lp_zh" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a></span><wbr/><span className="keep">支持我们</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter的</span><wbr/><span className="keep">回报均为</span><wbr/><span className="keep">数字内容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">实物配送。</span><wbr/><span className="keep">欧盟地区的</span><wbr/><span className="keep">支持者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值税（VAT）。</span>
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a
-                  href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live"
+                  href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live?utm_source=lp&utm_medium=referral&utm_campaign=ks_launch&utm_content=tagtech_lp_zh"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${body} ${btnPrimary} inline-block w-full sm:w-auto`}
                 >
-                  在Kickstarter关注 →
+                  在Kickstarter支持这个项目 →
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                Kickstarter目前处于预上线阶段，关注页面即可在上线时收到通知。
+                募集截止2027年1月25日。每一次分享都是帮助！
               </p>
             </div>
           </Reveal>

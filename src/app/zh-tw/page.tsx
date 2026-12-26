@@ -344,7 +344,7 @@ export default function Home() {
       <div className="px-5 sm:px-8 lg:px-10 pt-4">
         <div className="max-w-[var(--page-max-width)] mx-auto">
           <p className={`${body} text-ash mt-2`}>
-            <span className="keep">CAMPFIRE </span><wbr/><span className="keep">群眾募資</span><wbr/><span className="keep">面向日本國內的</span><wbr/><span className="keep">贊助者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">贊助者請透過 </span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a> </span><wbr/><span className="keep">支持我們</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter 的</span><wbr/><span className="keep">回饋均為</span><wbr/><span className="keep">數位內容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">實體配送。</span><wbr/><span className="keep">歐盟地區的</span><wbr/><span className="keep">贊助者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值稅（VAT）。</span>
+            <span className="keep">CAMPFIRE </span><wbr/><span className="keep">群眾募資</span><wbr/><span className="keep">面向日本國內的</span><wbr/><span className="keep">贊助者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">贊助者請透過 </span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live?utm_source=lp&utm_medium=referral&utm_campaign=ks_launch&utm_content=tagtech_lp_zh-tw" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a> </span><wbr/><span className="keep">支持我們</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter 的</span><wbr/><span className="keep">回饋均為</span><wbr/><span className="keep">數位內容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">實體配送。</span><wbr/><span className="keep">歐盟地區的</span><wbr/><span className="keep">贊助者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值稅（VAT）。</span>
           </p>
         </div>
       </div>
@@ -811,7 +811,7 @@ export default function Home() {
                   <span className={`${chip} text-snow bg-electric-iris/20`}>已上線</span>
                 </div>
                 <p className={`${body} text-ash mb-4`}>
-                  提供 12 星座每日運勢與塔羅占卜的網站。以免費的星座運勢與塔羅吸引訪客，並販售付費占卜（年末價格 1,980 日圓，通常 2,980 日圓，至 2027 年 1 月 7 日）。在電腦與手機上都清晰易讀。
+                  提供 12 星座每日運勢與塔羅占卜的網站。以免費的星座運勢與塔羅吸引訪客，並販售付費占卜（2,980 日圓）。在電腦與手機上都清晰易讀。
                 </p>
                 <Slideshow slides={oborozukiSlides} label="朧月螢幕截圖" className="mb-4" lang="zh-tw" />
                 <a href="https://oborozuki.jp/" className={link}>
@@ -1012,32 +1012,32 @@ export default function Home() {
           <Reveal>
             <Eyebrow>群眾募資</Eyebrow>
             <SectionTitle>
-              群眾募資已在日本啟動
+              Kickstarter已上線 🌰
             </SectionTitle>
           </Reveal>
           <Reveal delay={80}>
             <div className={`${card} max-w-2xl lg:max-w-3xl mx-auto text-center lg:p-12`}>
               <span className={`${chip} text-snow bg-electric-iris/20 mb-4`}>
-                日本國內已啟動
+                Kickstarter已上線
               </span>
               <p className={`${body} text-ash mb-6`}>
-                以「完成星宮結衣，並穩定直播」為主題，我們在 CAMPFIRE 的群眾募資——基本目標 50 萬日圓（All-or-Nothing，未達標全額退款），延伸目標 500 萬日圓——已在日本啟動，募集至 2027年2月6日，也有 500 日圓的純支持方案。
+                星宮結衣的首次全球直播——附英文字幕的直播演出，與您共同打造。數位回饋1,500日圓起。全有或全無：30天內達到180萬日圓，專案才算成功。
               </p>
               <p className={`${body} text-ash mb-6`}>
-                <span className="keep">CAMPFIRE </span><wbr/><span className="keep">群眾募資</span><wbr/><span className="keep">面向日本國內的</span><wbr/><span className="keep">贊助者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">贊助者請透過 </span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a> </span><wbr/><span className="keep">支持我們</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter 的</span><wbr/><span className="keep">回饋均為</span><wbr/><span className="keep">數位內容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">實體配送。</span><wbr/><span className="keep">歐盟地區的</span><wbr/><span className="keep">贊助者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值稅（VAT）。</span>
+                <span className="keep">CAMPFIRE </span><wbr/><span className="keep">群眾募資</span><wbr/><span className="keep">面向日本國內的</span><wbr/><span className="keep">贊助者。</span><wbr/><span className="keep">日本以外的</span><wbr/><span className="keep">贊助者請透過 </span><wbr/><span className="keep"><a href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live?utm_source=lp&utm_medium=referral&utm_campaign=ks_launch&utm_content=tagtech_lp_zh-tw" target="_blank" rel="noopener noreferrer" className="text-electric-iris underline underline-offset-4 hover:opacity-80">Kickstarter</a> </span><wbr/><span className="keep">支持我們</span><wbr/><span className="keep">。</span><wbr/><span className="keep">Kickstarter 的</span><wbr/><span className="keep">回饋均為</span><wbr/><span className="keep">數位內容，</span><wbr/><span className="keep">不涉及</span><wbr/><span className="keep">實體配送。</span><wbr/><span className="keep">歐盟地區的</span><wbr/><span className="keep">贊助者可能需</span><wbr/><span className="keep">另行支付</span><wbr/><span className="keep">增值稅（VAT）。</span>
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
                 <a
-                  href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live"
+                  href="https://www.kickstarter.com/projects/tagtech/hoshimiya-yuis-first-global-live?utm_source=lp&utm_medium=referral&utm_campaign=ks_launch&utm_content=tagtech_lp_zh-tw"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${body} ${btnPrimary} inline-block w-full sm:w-auto`}
                 >
-                  在 Kickstarter 追蹤 →
+                  在 Kickstarter 支持這個專案 →
                 </a>
               </div>
               <p className="text-caption leading-caption tracking-caption text-smoke">
-                Kickstarter 目前處於預啟動階段，追蹤頁面即可在啟動時收到通知。
+                募集截止2027年1月25日。每一次分享都是幫助！
               </p>
             </div>
           </Reveal>
